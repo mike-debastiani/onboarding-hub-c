@@ -28,7 +28,7 @@ Abgeleitet aus dem [Product Brief](../product-brief.md#5-scope-für-vier-tage), 
 - 2 Testpersonen mit unterschiedlicher Sichtbarkeit (Fallback: Rollenwechsel per Auswahl statt echtem Login)
 - Builder-Agent erstellt einen Draft live im Chat (Demo-Moment)
 - Mitarbeitenden-Agent in einfacher Form: ein Rollen-Prompt und Lesezugriff auf die Demo-Wissensbasis
-- Demo-Wissensbasis in Notion mit rund 10 fiktiven Nordvik-Seiten
+- Demo-Wissensbasis in Notion: erste Version mit 60 fiktiven Wissensartikeln, 20 Ansprechpersonen, 8 Standorten und 11 Trainings ([knowledge-base.md](../knowledge-base.md))
 - **Nicht im MVP:** Fortschritt speichern, Quiz, Kompetenz-Check, Team-Übersicht, Workshop-Empfehlungen, SSO und HR-Anbindung, Mehrsprachigkeit, Vektor-Sync
 
 Die Phasen 1 bis 6 oben passen in den Tagesplan des Product Briefs: Tag 1 = Phase 1, Tag 2 = Phase 2, Tag 3 = Phasen 3 bis 5, Tag 4 = Phase 6 und Durchstich.
@@ -45,7 +45,7 @@ Getroffene Entscheidungen mit Begründung stehen im [Entscheidungslog](06-entsch
 | 4 | Fortschritt speichern | gar nicht · Sanity · Supabase | Erst nach MVP entscheiden |
 | 5 | Wo läuft der Onboarding-Agent? | Claude-Projekt in der Claude-App · Claude Code | Claude-Projekt: kein Terminal nötig, niedrigere Hürde für neue Personen |
 | 6 | Haben neue Personen einen Claude-Zugang? | Team-Plan · eigener Account · nur in der Demo | Für das Bootcamp klären |
-| 7 | Notion-Struktur | ein Teamspace · Datenbank mit Tags | Eine Datenbank «Onboarding-Wissen» mit Tags pro Rolle |
+| 7 | ~~Notion-Struktur~~ | ein Teamspace · Datenbank mit Tags | **Entschieden:** vier Datenbanken mit Wiki-Seiten, siehe [ENT-21](06-entscheidungen.md#ent-21--knowledge-base-mit-vier-notion-datenbanken) und [knowledge-base.md](../knowledge-base.md) |
 
 ## Risiken
 

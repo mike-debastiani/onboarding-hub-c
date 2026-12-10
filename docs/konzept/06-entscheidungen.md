@@ -25,6 +25,8 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-15 | Der Agent legt Onboardings nur als Draft an, ein Mensch publiziert | Agent | 10.12.2026 | gilt, bestätigt | CMS-05, BLD-07 |
 | ENT-16 | Umgang mit Secrets: nur Variablennamen teilen, Werte als «Sensitive» | Security | 10.12.2026 | gilt | SEC-05 |
 | ENT-17 | Git-Workflow: Feature-Branch, Commits mit Requirement-IDs, Merge-Commit | Prozess | 10.12.2026 | gilt | VER-01 |
+| ENT-21 | Knowledge Base: vier Notion-Datenbanken, Wiki-Seiten mit gefilterten Ansichten | Wissensbasis | 11.12.2026 | gilt | KB-01, KB-02, KB-04 bis KB-06, Entscheidung 7 |
+| ENT-22 | Knowledge Base als private Seite bis zur Freigabe | Wissensbasis | 11.12.2026 | gilt, vorläufig | AST-04, Sicherheitsregeln 5 und 6 |
 
 ## Repo und Werkzeuge
 
@@ -194,3 +196,24 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 - **Entscheid:** Der Agent legt Inhalte per Sanity MCP nur als Draft an (`drafts.*`). Publizieren tut immer ein Mensch im Studio.
 - **Beleg (E):** Das Beispiel-Onboarding wurde am 10.12.2026 per MCP als Draft angelegt, im Studio geprüft und von Hand publiziert. Die Validierung per MCP prüft nur eingebaute Regeln. Eigene Regeln wie die Pflicht-Rolle oder die eindeutige E-Mail greifen nur im Studio.
 - **Konsequenzen:** Der Builder-Harness muss das technisch durchsetzen, ein Hinweis im Prompt reicht nicht (CMS-05, SEC-08).
+
+## Wissensbasis
+
+### ENT-21 · Knowledge Base mit vier Notion-Datenbanken
+
+- **Kontext:** Offene Entscheidung 7 (Teamspace oder Datenbank mit Tags). Die Wissensbasis soll für Menschen navigierbar und für zwei Agenten per Notion MCP filterbar sein.
+- **Entscheid:** Vier Datenbanken (Wissensartikel, Ansprechpersonen, Standorte, Trainings) mit Relationen. Startseite, «Neu hier?», 6 Bereichsseiten und «Für Abteilungsleitende» zeigen nur gefilterte Ansichten, Inhalte liegen einmal in der Datenbank. Aufbau und Werte in [knowledge-base.md](../knowledge-base.md).
+- **Begründung:**
+  - Eigenschaften wie Rollen, Haus, Status und «Für Agenten geeignet» lassen sich per MCP abfragen. Der Agent findet rollenpassende Artikel, ohne jede Seite zu lesen.
+  - Zusätzliche Felder für Agenten: Artikel-ID zum Zitieren, Kurzantwort, Stichworte (die Notion-Suche arbeitet mit Schlüsselwörtern) und «Ersetzt durch» für veraltete Artikel.
+  - Ansprechpersonen als eigene Datenbank, damit der Agent bei Lücken weiterleiten kann (AST-03).
+  - Der Notion MCP kann Datenbanken, Relationen, Ansichten und eingebettete Ansichten anlegen (E, 11.12.2026). Eingebettete Ansichten landen immer am Seitenende, darum steht der Text oben.
+- **Konsequenzen:** Umfang der ersten Version 60 Artikel statt rund 10 (KB-01 angepasst). Pflegeregeln und Agentenregeln stehen in [knowledge-base.md](../knowledge-base.md).
+
+### ENT-22 · Knowledge Base als private Seite bis zur Freigabe
+
+- **Kontext:** Das verbundene Notion-Konto enthält viele private Seiten. Der Agent soll nichts ausserhalb der Wissensbasis anlegen oder verändern.
+- **Entscheid:** Genau eine private Seite auf oberster Ebene, «Nordvik Wissensbasis (fiktiv)», alles Weitere darunter. Der Agent hat sie angelegt, die Freigabe macht ein Mensch.
+- **Konsequenzen:**
+  - Konzept 02 nennt einen freigegebenen Teamspace «Onboarding-Wissen». Bis zur Freigabe sehen nur die Kontoinhaberin bzw. der Kontoinhaber und deren MCP-Verbindungen die Seite.
+  - Vor dem Test der Agenten (AST-04, QA-04) Seite teilen oder in einen Teamspace verschieben, der Onboarding-Agent nur mit Leserechten.
