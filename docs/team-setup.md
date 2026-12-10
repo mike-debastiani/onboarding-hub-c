@@ -43,7 +43,7 @@ Gehe so vor:
 Ändere noch nichts am Projekt und mache keine Commits oder Pushes.
 ````
 
-**So erkennst du den Erfolg:** Claude meldet ✅ bei allen drei Punkten und im Ordner liegen Dateien wie `package.json`, `src/` und `docs/`.
+**So erkennst du den Erfolg:** Claude meldet ✅ bei allen drei Punkten und im Ordner liegen `package.json`, `frontend/`, `studio/` und `docs/`.
 
 ## Schritt 4: Programme prüfen und Projekt starten (Folgeprompt)
 
@@ -55,10 +55,10 @@ Super, das Repository ist da. Jetzt möchte ich die Webapp lokal auf meinem Rech
 1. Lies `package.json` und `CLAUDE.md`, um zu verstehen, was das Projekt braucht (Next.js, welche Node-Version, welcher Paketmanager).
 2. Prüfe, ob folgendes installiert ist, und zeige mir die Versionen:
    - Git (`git --version`)
-   - Node.js (`node --version`). Next.js braucht mindestens Node 20.9, empfohlen ist die aktuelle LTS-Version.
+   - Node.js (`node --version`). Sanity Studio braucht mindestens Node 22.12, empfohlen ist die aktuelle LTS-Version.
    - npm (`npm --version`)
 3. Fehlt etwas oder ist es zu alt, installiere es für mein Betriebssystem (Mac: Homebrew oder der offizielle Installer von nodejs.org; Windows: winget oder der offizielle Installer). Sage mir vorher kurz, was du installierst, und warne mich, falls ich ein Passwort eingeben oder ein Fenster bestätigen muss. Falls nach der Installation ein Neustart des Terminals oder der App nötig ist, sage es mir.
-4. Installiere die Projekt-Abhängigkeiten mit `npm install`.
+4. Installiere die Projekt-Abhängigkeiten mit `npm install` im Root-Ordner (das Repo ist ein Monorepo mit `frontend/` und `studio/`). Kopiere danach `frontend/.env.example` nach `frontend/.env.local` und `studio/.env.example` nach `studio/.env`. Die geheimen Werte gibt es bei Mike, nie per Chat.
 5. Starte den Entwicklungsserver mit `npm run dev` (im Hintergrund) und prüfe, dass er läuft.
 6. Öffne die App im Browser unter http://localhost:3000 bzw. sage mir genau, welche Adresse ich öffnen soll.
 7. Gib mir zum Schluss eine Erfolgsmeldung im Format:
@@ -86,12 +86,12 @@ Super, das Repository ist da. Jetzt möchte ich die Webapp lokal auf meinem Rech
 
 ## Schritt 5: Setup-Status auf der Startseite eintragen
 
-Wenn die App bei dir läuft, trägst du das auf der Startseite ein. Ersetze im Prompt unten `DEINNAME` durch `pia` bzw. `nithusha` (kleingeschrieben, passend zu deiner Datei in `src/data/setup-status/`).
+Wenn die App bei dir läuft, trägst du das auf der Startseite ein. Ersetze im Prompt unten `DEINNAME` durch `pia` bzw. `nithusha` (kleingeschrieben, passend zu deiner Datei in `frontend/src/data/setup-status/`).
 
 ````text
 Mein Setup hat geklappt. Bitte trage das für mich auf der Startseite ein. Ich kenne mich mit Git nicht aus, erkläre bitte kurz jeden Schritt.
 
-Meine Datei: `src/data/setup-status/DEINNAME.json`
+Meine Datei: `frontend/src/data/setup-status/DEINNAME.json`
 
 1. Hole zuerst den neuesten Stand: `git pull --rebase`.
 2. Setze in meiner Datei `"done": true` und `"completedAt"` auf das heutige Datum im Format JJJJ-MM-TT. Ändere ausschliesslich diese Datei, sonst nichts.

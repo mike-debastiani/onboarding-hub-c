@@ -78,4 +78,4 @@ Diese offenen Punkte aus [05-roadmap-und-offene-punkte.md](konzept/05-roadmap-un
 | 1 Auth-Provider | APP-01, SEC-01, SEC-03 |
 | 5 Wo läuft der Onboarding-Agent | AST-01 |
 | 6 Claude-Zugang für neue Personen | AST-01, DOC-04 |
-| Datenmodell für Vorlagen | BLD-08 (Should) |
+| ~~Datenmodell für Vorlagen~~ entschieden: Kopie mit `basedOn`, siehe [04](konzept/04-datenmodell-und-zugriff.md#vorlagen-datenmodell-für-bld-08) | – (vorher BLD-08) |
