@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Das Studio-Paket aus dem Workspace liegt als TypeScript vor und wird mitkompiliert.
+  transpilePackages: ["@onboarding-hub/studio"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

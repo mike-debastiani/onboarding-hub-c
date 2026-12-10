@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Von Sanity TypeGen erzeugt (npm run typegen), nicht von Hand bearbeiten.
+    "src/sanity/types.ts",
   ]),
 ]);
 
