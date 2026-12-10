@@ -24,6 +24,10 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 - Der Agent schreibt nur Drafts, ein Mensch publiziert.
 - Das Sanity-Dataset ist privat, der Read-Token bleibt serverseitig.
 - Der MVP umfasst 4 Muss-Funktionen (M1 bis M4) in 4 Tagen.
+- Monorepo: `frontend/` (Next.js) und `studio/` (Sanity-Schema, Studio-Konfiguration, Seed-Daten). Studio eingebettet unter `/studio`.
+- Vorlagen für Module und Blöcke werden ins Onboarding kopiert (`basedOn`, `adapted`), nicht referenziert.
+- Ohne Login werden in Production keine Onboardings angezeigt; `/sanity-test` nur lokal und auf Previews.
+- Alle getroffenen Entscheidungen mit Begründung: `docs/konzept/06-entscheidungen.md`. Neue Entscheidungen dort mit neuer ID nachtragen.
 - Offen: Auth-Provider (Empfehlung Clerk), weitere Punkte in `docs/konzept/05-roadmap-und-offene-punkte.md`.
 
 ## Dokumentation
@@ -35,7 +39,7 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 | `docs/nabc.md` | NABC: Kurzfassung (Problem aus beiden Perspektiven) und ausführliche Fassung mit Alternativen und Risiken |
 | `docs/requirements.csv` | **Massgebliche Requirements** (User Stories mit Akzeptanzkriterien, MoSCoW, Status) |
 | `docs/requirements.md` | Aufbau, ID-Präfixe, Priority- und Status-Werte, Pflegeregeln |
-| `docs/konzept/` | Grobkonzept: Personas und Schnittstellen, Architektur, Flows, Datenmodell, Roadmap |
+| `docs/konzept/` | Grobkonzept: Personas und Schnittstellen, Architektur, Flows, Datenmodell, Roadmap, Entscheidungslog |
 | `docs/team-setup.md` | Lokales Setup für das Team |
 
 Miro-Board: https://miro.com/app/board/uXjVEE6KiaI=/ (Frames 1 bis 4: Konzept, 5: One-Pager, 6: Annahmen, 7: Persona Cards mit VPC, 8: NABC, 8b: NABC-Kurzfassung)

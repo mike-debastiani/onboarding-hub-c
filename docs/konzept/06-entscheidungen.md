@@ -1,0 +1,196 @@
+# Entscheidungslog
+
+> Stand 11.12.2026 · Getroffene Entscheidungen mit Begründung. Offene Entscheidungen stehen in [05-roadmap-und-offene-punkte.md](05-roadmap-und-offene-punkte.md#offene-entscheidungen).
+
+Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ändert sich eine Entscheidung, bekommt sie eine neue ID, und die alte wird auf «Ersetzt durch ENT-yy» gesetzt. Hypothesen sind mit (H) markiert, Belege mit (E).
+
+## Übersicht
+
+| ID | Entscheidung | Bereich | Datum | Status | Bezug |
+|---|---|---|---|---|---|
+| ENT-01 | Monorepo mit npm workspaces `frontend/` und `studio/` | Repo | 10.12.2026 | gilt | CMS-01, CMS-02 |
+| ENT-02 | Sanity Studio eingebettet unter `/studio` | CMS | 10.12.2026 | gilt | CMS-02, offene Entscheidung 3 |
+| ENT-03 | `sanity@6.28` statt Version 7 | CMS | 10.12.2026 | gilt, überprüfen | – |
+| ENT-04 | Eigene Sanity-Organisation und eigenes Projekt | CMS | 10.12.2026 | gilt | SEC-09 |
+| ENT-05 | Dataset `production` privat, Lesen nur serverseitig mit Viewer-Token | Security | 10.12.2026 | gilt | SEC-05, SEC-09 |
+| ENT-06 | CORS nur für eigene Domains, keine Wildcard für Previews | Security | 10.12.2026 | gilt | SEC-09 |
+| ENT-07 | Schema-Namen und feste Werte weichen vom Entwurf ab | Datenmodell | 10.12.2026 | gilt | CMS-01 |
+| ENT-08 | Vorlagen werden kopiert, nicht referenziert | Datenmodell | 10.12.2026 | gilt (H) | BLD-08 |
+| ENT-09 | Caching mit `'use cache'` und Tag `onboarding` | Webapp | 10.12.2026 | gilt | CMS-05 |
+| ENT-10 | Webhook mit Signaturprüfung und Rate-Limit | Security | 10.12.2026 | gilt | CMS-05, SEC-07 |
+| ENT-11 | Nur ein Webhook für Production, keiner für Previews | Betrieb | 11.12.2026 | gilt | CMS-05 |
+| ENT-12 | Keine Onboardings in Production ohne Login | Security | 10.12.2026 | gilt bis APP-01 | SEC-02, SEC-09 |
+| ENT-13 | Fiktive Seed-Daten im Repo, Import durch einen Menschen | Daten | 10.12.2026 | gilt | PRI-02, KB-01 |
+| ENT-14 | Sanity MCP projektweit in `.mcp.json` | Agent | 10.12.2026 | gilt | BLD-01, BLD-07 |
+| ENT-15 | Der Agent legt Onboardings nur als Draft an, ein Mensch publiziert | Agent | 10.12.2026 | gilt, bestätigt | CMS-05, BLD-07 |
+| ENT-16 | Umgang mit Secrets: nur Variablennamen teilen, Werte als «Sensitive» | Security | 10.12.2026 | gilt | SEC-05 |
+| ENT-17 | Git-Workflow: Feature-Branch, Commits mit Requirement-IDs, Merge-Commit | Prozess | 10.12.2026 | gilt | VER-01 |
+
+## Repo und Werkzeuge
+
+### ENT-01 · Monorepo mit `frontend/` und `studio/`
+
+- **Kontext:** Die Next.js-App lag im Root. Das Sanity-Schema und die Studio-Konfiguration brauchen einen eigenen, klar erkennbaren Ort.
+- **Entscheid:** npm workspaces mit zwei Paketen. `frontend/` enthält die Webapp (`@onboarding-hub/frontend`), `studio/` Konfiguration, Schema, Studio-Komponenten und Seed-Daten (`@onboarding-hub/studio`). Die Webapp importiert die Studio-Konfiguration als Paket und führt es als Abhängigkeit.
+- **Begründung:** So trennt auch die offizielle Next.js-Vorlage von Sanity. Das Schema liegt an einer Stelle, die der Builder-Agent später findet. Aus `studio/` laufen Schema-Deploy, TypeGen und Seed-Import.
+- **Konsequenzen:**
+  - Vercel: Root Directory `frontend`, «Include files outside the root directory» aktiv
+  - `npm install` und `npm run dev` im Root, weitere Skripte: `studio`, `schema:deploy`, `typegen`, `seed:import`
+  - `next.config.ts` kompiliert das Studio-Paket mit (`transpilePackages`)
+  - `.gitignore`-Regeln gelten auch in Unterordnern
+
+### ENT-03 · `sanity@6.28` statt Version 7
+
+- **Kontext:** Sanity 7.0.0 erschien am 08.12.2026 und verlangt Node ab 22.21. Lokal läuft Node 22.14.
+- **Entscheid:** `sanity@6.28` und `@sanity/vision@6.28`, dazu `next-sanity@13.5` und `@sanity/client@8`. Mindestversion für das Team ist Node 22.12.
+- **Begründung:** Version 6 wird weiter gepflegt und passt zu Next.js 16. Ein Major-Release zwei Tage nach Erscheinen ist für ein MVP in 4 Tagen ein unnötiges Risiko.
+- **Konsequenzen:** Den Hinweis «Update available 6.x → 7.0.0» in der CLI ignorieren. Überprüfen, sobald alle im Team Node ab 22.21 haben.
+
+### ENT-14 · Sanity MCP projektweit in `.mcp.json`
+
+- **Entscheid:** Die Datei `.mcp.json` im Root bindet das Sanity MCP (`https://mcp.sanity.io`, HTTP mit OAuth) für alle ein, die das Repo in Claude Code öffnen.
+- **Begründung:** Alle im Team haben denselben Zugang zum Prüfen von Schema und Inhalten. Das ist die Grundlage für den Builder-Agenten (BLD-01).
+- **Konsequenzen:**
+  - Jede Person meldet sich selbst per OAuth an und gibt dabei die Organisation «Onboarding Hub» frei. Ohne diese Freigabe meldet das MCP «outside this connection's organization scope» (E, 10.12.2026).
+  - Für den Builder-Harness unter `agents/builder/` wird die Konfiguration später übernommen und eingeschränkt.
+
+### ENT-17 · Git-Workflow
+
+- Arbeit auf einem Feature-Branch, nie direkt auf `main`.
+- Commit-Messages und Pull Requests nennen die Requirement-IDs.
+- Grössere Umbauten bekommen einen eigenen Commit, damit sie nachvollziehbar bleiben, zum Beispiel ENT-01 in `f5854d8`.
+- Gemergt wird per Merge-Commit. Danach wird der Branch gelöscht.
+- Commit, Push und Merge nur nach ausdrücklichem OK der verantwortlichen Person.
+
+## CMS und Datenmodell
+
+### ENT-02 · Studio eingebettet unter `/studio`
+
+- **Entscheid:** Das Studio läuft in der Webapp unter `/studio`. Eine Konfiguration (`studio/config.ts`) dient für beide Einsatzorte, eingebettet und eigenständig mit `npm run studio`.
+- **Begründung:** eine Codebasis, ein Deployment, keine zweite Domain. Damit ist die offene Entscheidung 3 erledigt.
+- **Konsequenzen:**
+  - Zugriff nur mit Sanity-Login und Projektrechten.
+  - Die Seite wird nicht indexiert (`noindex`).
+  - Die Studio-Domain muss als CORS-Origin eingetragen sein (ENT-06).
+
+### ENT-04 · Eigene Sanity-Organisation und eigenes Projekt
+
+- **Entscheid:**
+  - Organisation «Onboarding Hub» mit Projekt «Onboarding Hub» (Projekt-ID `cl7p6sq8`, nicht geheim) und Dataset `production`
+  - Getrennt von privaten Sanity-Projekten
+- **Begründung:** Das Team kann eingeladen werden, ohne Zugriff auf fremde Projekte zu bekommen.
+- **Konsequenzen:**
+  - Die neue Organisation startete mit einer 30-tägigen Testphase eines bezahlten Plans (bis etwa 09.01.2027). Danach gilt der Free-Plan.
+  - Nach Ende der Testphase prüfen, ob das Dataset privat bleibt und die Limits reichen. Während der Testphase zeigt die Projektansicht 2 Datasets und 2 Webhooks als im Plan enthalten. Die Limits des Free-Plans sind noch nicht geprüft.
+
+### ENT-07 · Schema-Namen und feste Werte
+
+- **Entscheid:**
+  - Blocktypen heissen `textBlock`, `checklistBlock`, `linkBlock` und `contactBlock`.
+  - `timing` hat die festen Werte `vor-start`, `tag-1`, `woche-1`, `monat-1` und `monat-2-3`.
+  - `person.role` ist Pflicht.
+- **Begründung:** `text` ist ein reservierter Sanity-Typ. Feste Zeitpunkte lassen sich sortieren und verhindern, dass der Agent eigene Werte erfindet. Ohne Rolle funktioniert `audience=roles` nicht.
+- **Details:** [04-datenmodell-und-zugriff.md](04-datenmodell-und-zugriff.md#sanity-schema-umgesetzt-cms-01)
+
+### ENT-08 · Vorlagen werden kopiert, nicht referenziert
+
+- **Kontext:** Führungskräfte wollen vordefinierte Module und Blöcke wiederverwenden (BLD-08).
+- **Entscheid:**
+  - Zwei Dokumenttypen, `moduleTemplate` und `blockTemplate`.
+  - Beim Einfügen wird der Inhalt ins Onboarding kopiert. `basedOn` hält die Herkunft fest, `adapted` markiert Anpassungen.
+  - Im Studio dient dazu der Button «Aus Vorlage einfügen». Der Agent kopiert per MCP.
+- **Begründung:** BLD-08 verlangt, dass die Vorlage unverändert bleibt und Anpassungen pro Person markiert sind. Mit einer Referenz würde jede Änderung an der Vorlage still in alle Onboardings durchschlagen.
+- **Hypothese (H):** Kopieren passt zu Sandras Arbeitsweise, weil jedes Onboarding auf die Person zugeschnitten wird. Das prüfen wir im ersten Test mit dem Builder-Agenten.
+- **Konsequenzen:** Eine Änderung an einer Vorlage wirkt nur auf neue Onboardings. Nur publizierte Vorlagen stehen zur Auswahl.
+
+### ENT-13 · Fiktive Seed-Daten im Repo
+
+- **Entscheid:**
+  - `studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example`) sowie Modul- und Blockvorlagen.
+  - Erzeugt wird die Datei durch `studio/seed/build-seed.py`.
+  - Importiert wird sie mit `npm run seed:import`, und zwar nur fehlende Dokumente.
+- **Begründung:** Alle im Team haben denselben Testinhalt, und ein Dataset lässt sich jederzeit neu aufsetzen. `.example` ist eine reservierte Domain, echte Adressen sind damit ausgeschlossen (PRI-02).
+- **Konsequenzen:** Den Import führt ein Mensch mit eigenem Sanity-Login aus (`npx sanity login`). Ein Agent schreibt keine Stammdaten über die CLI.
+
+## Security und Zugriff
+
+### ENT-05 · Privates Dataset, Lesen nur serverseitig
+
+- **Entscheid:**
+  - Das Dataset `production` ist privat.
+  - Die Webapp liest nur über `frontend/src/sanity/lib/server-client.ts`. Die Datei ist mit `server-only` geschützt, nutzt die Perspektive `published` und kein CDN.
+  - Der Token hat die Rolle **Viewer** und läuft nicht ab.
+- **Begründung:** Ohne Token gibt Sanity nichts heraus. Ein Viewer-Token kann nichts ändern oder publizieren, selbst wenn er bekannt wird.
+- **Belege (E):** Eine Abfrage ohne Token liefert 0 Dokumente. Im Client-Bundle (239 Dateien) stehen weder Token noch Secret (10.12.2026).
+- **Konsequenzen:** Den Token nach dem Bootcamp löschen. Wechseln lässt er sich ohne Codeänderung über die Umgebungsvariable.
+
+### ENT-06 · CORS nur für eigene Domains
+
+- **Entscheid:** Erlaubt sind nur `http://localhost:3000` und `https://onboarding-hub-c.vercel.app`, jeweils mit Credentials.
+- **Begründung:** Eine Wildcard wie `https://onboarding-hub-c-*.vercel.app` würde auch fremde Vercel-Projekte mit passendem Namen zulassen, und das mit dem Sanity-Login der Person, die das Studio öffnet.
+- **Konsequenzen:** Für einen Test des Studios auf einer Preview die konkrete Preview-URL vorübergehend eintragen und danach wieder löschen.
+
+### ENT-10 · Webhook mit Signaturprüfung und Rate-Limit
+
+- **Entscheid:** `POST /api/revalidate` läuft in dieser Reihenfolge ab:
+  1. Rate-Limit: höchstens 10 Anfragen pro Minute und Absender, sonst 429
+  2. Secret gesetzt? Sonst 500, damit nie ungeprüft revalidiert wird
+  3. Signaturprüfung mit `parseBody` aus `next-sanity/webhook`, sonst 401
+  4. `revalidateTag("onboarding", { expire: 0 })`
+- **Einstellungen im Sanity-Webhook:**
+
+  | Einstellung | Wert |
+  |---|---|
+  | Trigger | Create, Update, Delete |
+  | Filter | `_type in ["onboarding", "role", "person"]` |
+  | Projection | `{_type}` |
+  | Drafts und Versions | aus |
+  | API-Version | neueste |
+  | Secret | gleich wie `SANITY_REVALIDATE_SECRET` |
+
+- **Begründung:**
+  - Die Signatur prüft auch den Inhalt der Anfrage, das ist stärker als ein Secret in der URL.
+  - Nur Publizieren soll auslösen, nicht jeder Zwischenstand des Agenten.
+- **Belege (E):** lokal und in Production 401 ohne Signatur und 429 ab der 11. Anfrage. Der Production-Webhook lieferte nach einem Publish 200 (10.12.2026).
+- **Grenze:** Das Rate-Limit zählt im Speicher pro Server-Instanz, nicht global. Für ein globales Limit bräuchte es einen gemeinsamen Speicher oder die Vercel Firewall.
+
+### ENT-12 · Keine Onboardings in Production ohne Login
+
+- **Entscheid:** Die Testseite `/sanity-test` gibt in Production (`VERCEL_ENV=production`) 404 zurück. Lokal und auf Vercel-Previews, die mit dem Vercel-Login geschützt sind, ist sie sichtbar. Eine Freigabe für eine Demo-Rolle vor dem Login gibt es nicht.
+- **Begründung:** Ohne Login wäre jedes Onboarding öffentlich, auch solche für eine bestimmte Person (SEC-02).
+- **Konsequenzen:** Onboardings erscheinen in Production erst mit APP-01 und SEC-02. Dann wird `/sanity-test` entfernt.
+
+### ENT-16 · Umgang mit Secrets
+
+- In Chats, Issues und Logs werden nur **Variablennamen** genannt, nie Werte. Screenshots zeigen Secrets verdeckt.
+- In Vercel sind Token und Secret für Production und Preview als **«Sensitive»** gespeichert. Development ist nicht nötig, weil lokal `frontend/.env.local` gilt.
+- Lokale Werte stehen nur in `frontend/.env.local` und `studio/.env`, beide von Git ignoriert. Die Vorlagen `.env.example` enthalten keine Werte.
+- Das Webhook-Secret ist ein Zufallswert (`openssl rand -base64 32` oder `-hex 32`) und an allen Stellen identisch.
+- Ein Secret, das sichtbar geworden ist, wird sofort ersetzt (E: Das Vercel-Bypass-Secret wurde am 10.12.2026 ersetzt).
+- Vor jedem Commit läuft ein Secret-Scan über die betroffenen Dateien.
+
+## Betrieb und Aktualisierung
+
+### ENT-09 · Caching mit Tag `onboarding`
+
+- **Entscheid:** Die Ladefunktionen nutzen `'use cache'` mit `cacheTag("onboarding")` und als Absicherung `cacheLife("hours")`. `cacheComponents` ist in `next.config.ts` aktiv.
+- **Begründung:**
+  - Seiten bleiben schnell, und der Webhook macht nach einem Publish gezielt nur diesen Tag ungültig.
+  - Geht ein Webhook verloren, lädt die Seite spätestens nach einer Stunde neu.
+- **Konsequenzen:** `revalidateTag` braucht in Next.js 16 ein zweites Argument. Wir nutzen `{ expire: 0 }`, damit der nächste Aufruf garantiert frisch lädt.
+
+### ENT-11 · Nur ein Webhook für Production
+
+- **Entscheid:** Es gibt einen einzigen Webhook «Revalidate Webapp (Production)» auf `https://onboarding-hub-c.vercel.app/api/revalidate`. Für Previews gibt es keinen.
+- **Begründung:**
+  - Preview-URLs wechseln pro Branch und sind mit dem Vercel-Login geschützt. Ein Preview-Webhook bräuchte den Header `x-vercel-protection-bypass` mit einem weiteren Secret.
+  - Seit dem Merge von PR 3 wird er nicht mehr gebraucht.
+- **Konsequenzen:**
+  - Previews aktualisieren sich nach einem Publish erst über `cacheLife`, also spätestens nach einer Stunde.
+  - Den Ablauf «Publish bis Seite» testen wir lokal oder über das Zustellprotokoll des Production-Webhooks.
+
+### ENT-15 · Der Agent schreibt nur Drafts
+
+- **Entscheid:** Der Agent legt Inhalte per Sanity MCP nur als Draft an (`drafts.*`). Publizieren tut immer ein Mensch im Studio.
+- **Beleg (E):** Das Beispiel-Onboarding wurde am 10.12.2026 per MCP als Draft angelegt, im Studio geprüft und von Hand publiziert. Die Validierung per MCP prüft nur eingebaute Regeln. Eigene Regeln wie die Pflicht-Rolle oder die eindeutige E-Mail greifen nur im Studio.
+- **Konsequenzen:** Der Builder-Harness muss das technisch durchsetzen, ein Hinweis im Prompt reicht nicht (CMS-05, SEC-08).

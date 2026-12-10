@@ -47,9 +47,10 @@ Beide Agenten nutzen **dieselbe Knowledge Base**. Der Agent der Manager:innen da
 
 | Bereich | Lösung | Begründung |
 |---|---|---|
-| Frontend | **Next.js** (App Router, TypeScript), **Tailwind CSS** | Steht bereits im Repo |
+| Repo | **npm workspaces**: `frontend/` (Webapp) und `studio/` (Sanity) | Klare Trennung, ein Install, siehe [ENT-01](06-entscheidungen.md#ent-01--monorepo-mit-frontend-und-studio) |
+| Frontend | **Next.js 16** (App Router, TypeScript, `cacheComponents`), **Tailwind CSS** | Steht bereits im Repo |
 | Hosting | **Vercel** | Deployment pro Push, Env-Variablen, Preview-URLs |
-| CMS | **Sanity** (Content Lake, GROQ, `next-sanity`) | Strukturierter Content, gute Next.js-Anbindung, offizieller MCP-Server |
+| CMS | **Sanity** 6.28 (Content Lake, GROQ, `next-sanity` 13) | Strukturierter Content, gute Next.js-Anbindung, offizieller MCP-Server |
 | CMS-Oberfläche | **Sanity Studio**, eingebettet unter `/studio` | Schema liegt im Repo, eine Codebasis für Frontend und Studio |
 | Agent | **Claude Code** mit `CLAUDE.md`, Skills und Subagents | Läuft im Abo der Erstellenden, kein API-Key nötig |
 | Agent ↔ Sanity | **Sanity MCP** (remote, OAuth) | Lesen, Drafts anlegen und patchen, Schema abfragen |
