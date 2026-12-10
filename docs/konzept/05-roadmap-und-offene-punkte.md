@@ -14,8 +14,8 @@ flowchart LR
 | Phase | Ergebnis | Fertig, wenn | Stand 11.12.2026 |
 |---|---|---|---|
 | 1 | Schema und Studio unter `/studio` | Ein Onboarding lässt sich von Hand anlegen und publizieren | ✅ umgesetzt (PR #3), CMS-02 noch In Review |
-| 2 | Seiten «Meine Onboardings» und Detail | Publiziertes Onboarding erscheint nach Webhook ohne Redeploy | Webhook und Cache fertig, Seiten offen (kommen mit Phase 3, siehe [ENT-12](06-entscheidungen.md#ent-12--keine-onboardings-in-production-ohne-login)) |
-| 3 | Login, Personen- und Rollenzuordnung | Zwei Testpersonen sehen unterschiedliche Onboardings | offen, blockiert durch Entscheidung 1 |
+| 2 | Seiten «Meine Onboardings» und Detail | Publiziertes Onboarding erscheint nach Webhook ohne Redeploy | Seiten umgesetzt (Branch `feat/login-und-ansicht`), Nachweis in Production offen |
+| 3 | Login, Personen- und Rollenzuordnung | Zwei Testpersonen sehen unterschiedliche Onboardings | umgesetzt ([ENT-18](06-entscheidungen.md#ent-18--auth-provider-clerk) bis ENT-20), Test mit Clerk-Konten offen |
 | 4 | `CLAUDE.md`, Skills, Sanity MCP | Agent erstellt per Chat einen gültigen Draft | Sanity MCP eingerichtet ([ENT-14](06-entscheidungen.md#ent-14--sanity-mcp-projektweit-in-mcpjson)), Harness offen |
 | 5 | Notion MCP, Quellenpflicht | Draft enthält belegte Quellen aus Notion | offen |
 | 6 | Mitarbeitenden-Harness mit Rollenkontext und Notion MCP (nur lesen) | Agent beantwortet eine Rollenfrage mit Link zur Notion-Quelle | offen, blockiert durch Entscheidungen 5 und 6 |
@@ -25,7 +25,7 @@ flowchart LR
 Abgeleitet aus dem [Product Brief](../product-brief.md#5-scope-für-vier-tage), Muss-Funktionen M1 bis M4:
 
 - 1 Rolle (Verkaufsberater:in Küche & Bad bei Nordvik), 1 Beispiel-Onboarding, 4 Blocktypen (text, checklist, link, contact)
-- 2 Testpersonen mit unterschiedlicher Sichtbarkeit (Fallback: Rollenwechsel per Auswahl statt echtem Login)
+- 2 Testpersonen mit unterschiedlicher Sichtbarkeit (echter Login mit Clerk, der Fallback Rollenwechsel wird nicht gebraucht)
 - Builder-Agent erstellt einen Draft live im Chat (Demo-Moment)
 - Mitarbeitenden-Agent in einfacher Form: ein Rollen-Prompt und Lesezugriff auf die Demo-Wissensbasis
 - Demo-Wissensbasis in Notion mit rund 10 fiktiven Nordvik-Seiten
@@ -39,7 +39,7 @@ Getroffene Entscheidungen mit Begründung stehen im [Entscheidungslog](06-entsch
 
 | # | Frage | Optionen | Empfehlung |
 |---|---|---|---|
-| 1 | Auth-Provider | Clerk · Auth.js (Magic Link) · Supabase Auth | Clerk: schnellste Next.js-Integration, Gratis-Tier, kein eigener Mail-Versand |
+| 1 | ~~Auth-Provider~~ | Clerk · Auth.js (Magic Link) · Supabase Auth | **Entschieden:** Clerk mit E-Mail und Passwort, siehe [ENT-18](06-entscheidungen.md#ent-18--auth-provider-clerk) |
 | 2 | Wo liegen die Agent Harnesses? | Ordner `agents/` im Repo · eigenes Repo | Im Repo, damit Schema und Agent-Regeln zusammen versioniert sind |
 | 3 | ~~Studio-Hosting~~ | eingebettet unter `/studio` · Sanity-Hosting | **Entschieden:** eingebettet, siehe [ENT-02](06-entscheidungen.md#ent-02--studio-eingebettet-unter-studio) |
 | 4 | Fortschritt speichern | gar nicht · Sanity · Supabase | Erst nach MVP entscheiden |

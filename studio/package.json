@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "sanity dev",
     "schema:deploy": "sanity schema deploy",
-    "typegen": "sanity schema extract --path ../frontend/src/sanity/schema.json && sanity typegen generate",
+    "typegen": "sanity schema extract --force --path ../frontend/src/sanity/schema.json && sanity typegen generate",
     "seed:import": "sanity dataset import seed/nordvik.ndjson --dataset production --missing"
   },
   "dependencies": {

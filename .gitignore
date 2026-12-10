@@ -46,3 +46,6 @@ next-env.d.ts
 # Sanity Studio (Build-Ausgabe und lokaler Cache)
 studio/dist/
 studio/.sanity/
+
+# Clerk Keyless-Modus (lokal erzeugte Schlüssel)
+.clerk/

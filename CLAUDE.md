@@ -26,9 +26,9 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 - Der MVP umfasst 4 Muss-Funktionen (M1 bis M4) in 4 Tagen.
 - Monorepo: `frontend/` (Next.js) und `studio/` (Sanity-Schema, Studio-Konfiguration, Seed-Daten). Studio eingebettet unter `/studio`.
 - Vorlagen für Module und Blöcke werden ins Onboarding kopiert (`basedOn`, `adapted`), nicht referenziert.
-- Ohne Login werden in Production keine Onboardings angezeigt; `/sanity-test` nur lokal und auf Previews.
+- Ohne Login werden keine Onboardings angezeigt; Sichtbarkeit filtert die GROQ-Query serverseitig (ENT-20).
 - Alle getroffenen Entscheidungen mit Begründung: `docs/konzept/06-entscheidungen.md`. Neue Entscheidungen dort mit neuer ID nachtragen.
-- Offen: Auth-Provider (Empfehlung Clerk), weitere Punkte in `docs/konzept/05-roadmap-und-offene-punkte.md`.
+- Auth: Clerk (ENT-18), Zuordnung über `person.email`. Offene Punkte in `docs/konzept/05-roadmap-und-offene-punkte.md`.
 
 ## Dokumentation
 

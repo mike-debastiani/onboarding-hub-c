@@ -19,12 +19,15 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-09 | Caching mit `'use cache'` und Tag `onboarding` | Webapp | 10.12.2026 | gilt | CMS-05 |
 | ENT-10 | Webhook mit Signaturprüfung und Rate-Limit | Security | 10.12.2026 | gilt | CMS-05, SEC-07 |
 | ENT-11 | Nur ein Webhook für Production, keiner für Previews | Betrieb | 11.12.2026 | gilt | CMS-05 |
-| ENT-12 | Keine Onboardings in Production ohne Login | Security | 10.12.2026 | gilt bis APP-01 | SEC-02, SEC-09 |
+| ENT-12 | Keine Onboardings in Production ohne Login | Security | 10.12.2026 | erledigt mit ENT-18, `/sanity-test` entfernt | SEC-02, SEC-09 |
 | ENT-13 | Fiktive Seed-Daten im Repo, Import durch einen Menschen | Daten | 10.12.2026 | gilt | PRI-02, KB-01 |
 | ENT-14 | Sanity MCP projektweit in `.mcp.json` | Agent | 10.12.2026 | gilt | BLD-01, BLD-07 |
 | ENT-15 | Der Agent legt Onboardings nur als Draft an, ein Mensch publiziert | Agent | 10.12.2026 | gilt, bestätigt | CMS-05, BLD-07 |
 | ENT-16 | Umgang mit Secrets: nur Variablennamen teilen, Werte als «Sensitive» | Security | 10.12.2026 | gilt | SEC-05 |
 | ENT-17 | Git-Workflow: Feature-Branch, Commits mit Requirement-IDs, Merge-Commit | Prozess | 10.12.2026 | gilt | VER-01 |
+| ENT-18 | Auth-Provider Clerk, Login mit E-Mail und Passwort, keine Registrierung | Security | 11.12.2026 | gilt | APP-01, SEC-01, SEC-03, Entscheidung 1 |
+| ENT-19 | Zuordnung Login → Person über verifizierte Haupt-E-Mail | Security | 11.12.2026 | gilt | APP-01, SEC-02 |
+| ENT-20 | Sichtbarkeit in der Query, Cache pro Person und Rolle | Security | 11.12.2026 | gilt | SEC-02, CMS-05 |
 
 ## Repo und Werkzeuge
 
@@ -194,3 +197,37 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 - **Entscheid:** Der Agent legt Inhalte per Sanity MCP nur als Draft an (`drafts.*`). Publizieren tut immer ein Mensch im Studio.
 - **Beleg (E):** Das Beispiel-Onboarding wurde am 10.12.2026 per MCP als Draft angelegt, im Studio geprüft und von Hand publiziert. Die Validierung per MCP prüft nur eingebaute Regeln. Eigene Regeln wie die Pflicht-Rolle oder die eindeutige E-Mail greifen nur im Studio.
 - **Konsequenzen:** Der Builder-Harness muss das technisch durchsetzen, ein Hinweis im Prompt reicht nicht (CMS-05, SEC-08).
+
+## Login und Sichtbarkeit
+
+### ENT-18 · Auth-Provider Clerk
+
+- **Kontext:** Offene Entscheidung 1 blockierte APP-01, SEC-01 und SEC-03. Zur Wahl standen Clerk, Auth.js mit Magic Link und Supabase Auth.
+- **Entscheid:** Clerk (`@clerk/nextjs` 7) mit E-Mail und Passwort. Registrierung ist gesperrt (Sign-up mode «Restricted»), Konten legt ein Mensch im Clerk-Dashboard an. Login-Seite `/sign-in` mit der Clerk-Komponente auf Deutsch, Logout im Header.
+- **Begründung:**
+  - Schnellste Integration in Next.js, Gratis-Tier, kein eigener Mail-Versand nötig.
+  - Fiktive Adressen `@nordvik.example` können keine Mails empfangen. Magic Link fällt damit für die Demo weg, Passwort funktioniert.
+  - Throttling, Lockout, generische Fehlermeldungen und Session-Ablauf liefert der Provider (SEC-01, SEC-03).
+- **Umsetzung:**
+  - `src/proxy.ts` (Next.js 16, früher Middleware) leitet ohne Session auf `/sign-in` um. Ausgenommen: `/sign-in`, `/studio` (eigener Sanity-Login), `/api/revalidate` (Signaturprüfung).
+  - Logout beendet die Clerk-Session und lädt `/sign-in` komplett neu, damit keine geschützte Ansicht im Client-Cache bleibt.
+- **Konsequenzen:**
+  - Variablen: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` (öffentlich), `CLERK_SECRET_KEY` (geheim, «Sensitive»), `NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in`.
+  - Für das Bootcamp läuft eine Clerk-**Development-Instanz** auch in Production (Banner «Development mode»). Eine Production-Instanz braucht eine eigene Domain, das lohnt sich erst nach dem MVP (H).
+  - Inaktivitäts-Timeout und Lockout werden im Clerk-Dashboard gesetzt und hier nachgetragen.
+- **Verworfen:** Demo-Modus mit Rollenauswahl (APP-02) bleibt Fallback und wird nicht gebaut.
+
+### ENT-19 · Zuordnung Login → Person über E-Mail
+
+- **Entscheid:** `src/lib/auth/viewer.ts` liest die **verifizierte Haupt-E-Mail** aus Clerk und sucht `person.email` in Sanity (ohne Gross-/Kleinschreibung). Gefunden: Person-ID und Rollen-ID für die Filter. Nicht gefunden oder nicht verifiziert: Hinweis «Für dein Konto ist noch kein Onboarding hinterlegt», keine Inhalte.
+- **Clerk-Testadressen:** In der Development-Instanz (`pk_test_`) wird der Zusatz `+clerk_test` vor dem `@` ignoriert. So können Testkonten wie `luca.meier+clerk_test@nordvik.example` den festen Code 424242 nutzen, falls Clerk eine Bestätigung verlangt. In einer Production-Instanz wird nichts entfernt.
+- **Begründung:** `person.email` ist in Sanity eindeutig validiert (CMS-01). Die E-Mail wird nicht geloggt und nicht als Cache-Schlüssel verwendet.
+
+### ENT-20 · Sichtbarkeit in der Query, Cache pro Person
+
+- **Entscheid:**
+  - Der GROQ-Filter aus [04](04-datenmodell-und-zugriff.md#sichtbarkeit) läuft serverseitig, `$personId` und `$roleId` kommen nur aus ENT-19.
+  - Die Detailseite fragt mit demselben Filter plus Slug ab. Fremd oder unbekannt ergibt 404 mit identischer Meldung.
+  - Die gecachten Funktionen (`'use cache'`, Tag `onboarding`) sind nicht exportiert und haben Person-ID und Rollen-ID im Cache-Schlüssel. Zwei Personen teilen sich nie einen Eintrag. Der Webhook macht alle Einträge mit einem Publish ungültig (ENT-09).
+  - Die Personensuche selbst ist nicht gecacht, damit keine E-Mail im Cache-Schlüssel steht.
+- **Begründung:** Next.js empfiehlt für Cache Components genau dieses Muster (Session ausserhalb lesen, ID in `use cache` übergeben). Ein Cache nur pro Rolle wäre bei `audience=persons` falsch.

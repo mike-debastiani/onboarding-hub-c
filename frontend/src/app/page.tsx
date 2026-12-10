@@ -1,63 +1,75 @@
-import fs from "node:fs";
-import path from "node:path";
+import type {Metadata} from 'next'
+import Link from 'next/link'
+import {Suspense} from 'react'
+import {AppHeader, PageShell} from '@/components/app-header'
+import {LoadingList, UnassignedNotice} from '@/components/states'
+import {getViewer} from '@/lib/auth/viewer'
+import {formatDate} from '@/lib/format'
+import {getMyOnboardings} from '@/sanity/lib/onboardings'
 
-type SetupEntry = {
-  name: string;
-  done: boolean;
-  completedAt: string | null;
-};
+export const metadata: Metadata = {title: 'Meine Onboardings'}
 
-const STATUS_DIR = path.join(process.cwd(), "src", "data", "setup-status");
-
-// Each team member has their own JSON file, so parallel edits never conflict.
-function loadEntries(): SetupEntry[] {
-  return fs
-    .readdirSync(STATUS_DIR)
-    .filter((file) => file.endsWith(".json"))
-    .map(
-      (file) =>
-        JSON.parse(
-          fs.readFileSync(path.join(STATUS_DIR, file), "utf-8"),
-        ) as SetupEntry,
-    )
-    .sort((a, b) => a.name.localeCompare(b.name));
+/** «Meine Onboardings» (APP-03, Flow 3) */
+export default function HomePage() {
+  return (
+    <Suspense fallback={<LoadingList />}>
+      <MyOnboardings />
+    </Suspense>
+  )
 }
 
-export default function Home() {
-  const entries = loadEntries();
-  const doneCount = entries.filter((entry) => entry.done).length;
+async function MyOnboardings() {
+  const result = await getViewer()
+  if (result.status !== 'assigned') return <UnassignedNotice />
+
+  const onboardings = (await getMyOnboardings()) ?? []
+  const firstName = result.viewer.name.split(' ')[0]
 
   return (
-    <div className="flex flex-1 flex-col items-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="w-full max-w-xl px-6 py-24">
-        <h1 className="text-3xl font-semibold tracking-tight text-black dark:text-zinc-50">
-          Onboarding Hub
-        </h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          Setup-Status des Teams: {doneCount} von {entries.length} fertig
+    <>
+      <AppHeader name={result.viewer.name} />
+      <PageShell>
+        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">Hallo {firstName}</h1>
+        <p className="mt-1 text-zinc-600">
+          {onboardings.length === 1
+            ? 'Hier ist dein Onboarding.'
+            : onboardings.length > 1
+              ? `Für dich sind ${onboardings.length} Onboardings freigegeben.`
+              : null}
         </p>
 
-        <ul className="mt-8 divide-y divide-zinc-200 rounded-lg border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950">
-          {entries.map((entry) => (
-            <li
-              key={entry.name}
-              className="flex items-center justify-between px-4 py-3"
-            >
-              <span className="font-medium text-black dark:text-zinc-50">
-                {entry.name}
-              </span>
-              {entry.done ? (
-                <span className="text-sm text-green-700 dark:text-green-400">
-                  ✅ Setup geklappt
-                  {entry.completedAt ? ` (${entry.completedAt})` : ""}
-                </span>
-              ) : (
-                <span className="text-sm text-zinc-500">⏳ Noch offen</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </main>
-    </div>
-  );
+        {onboardings.length === 0 ? (
+          <div className="mt-8 rounded-lg border border-dashed border-zinc-300 p-6 text-zinc-700">
+            <h2 className="font-semibold text-zinc-900">Noch kein Onboarding für dich freigegeben</h2>
+            <p className="mt-1">
+              Sobald deine Führungskraft dein Onboarding freigibt, erscheint es hier. Bei Fragen wende dich an deine
+              Führungskraft.
+            </p>
+          </div>
+        ) : (
+          <ul className="mt-8 space-y-4">
+            {onboardings.map((onboarding) => {
+              const start = formatDate(onboarding.startDate)
+              return (
+                <li key={onboarding._id}>
+                  <Link
+                    href={`/onboardings/${onboarding.slug}`}
+                    prefetch={true}
+                    className="block rounded-lg border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  >
+                    <h2 className="text-lg font-semibold text-zinc-900">{onboarding.title}</h2>
+                    {onboarding.summary && <p className="mt-1 text-zinc-600">{onboarding.summary}</p>}
+                    <p className="mt-3 text-sm text-zinc-500">
+                      {start ? `Start am ${start}` : 'Startdatum folgt'}
+                      {onboarding.moduleCount ? ` · ${onboarding.moduleCount} Module` : ''}
+                    </p>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </PageShell>
+    </>
+  )
 }
