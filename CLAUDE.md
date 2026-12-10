@@ -33,12 +33,17 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 | `docs/product-brief.md` | Problem, JTBD, Value Proposition, Scope M1 bis M4, Kernflow, Annahmen A1 bis A10 |
 | `docs/personas.md` | Persona Cards Sandra und Luca, VPC pro Persona |
 | `docs/nabc.md` | NABC: Kurzfassung (Problem aus beiden Perspektiven) und ausführliche Fassung mit Alternativen und Risiken |
+| `docs/requirements.csv` | **Massgebliche Requirements** (User Stories mit Akzeptanzkriterien, MoSCoW, Status) |
+| `docs/requirements.md` | Aufbau, ID-Präfixe, Priority- und Status-Werte, Pflegeregeln |
 | `docs/konzept/` | Grobkonzept: Personas und Schnittstellen, Architektur, Flows, Datenmodell, Roadmap |
 | `docs/team-setup.md` | Lokales Setup für das Team |
 
 Miro-Board: https://miro.com/app/board/uXjVEE6KiaI=/ (Frames 1 bis 4: Konzept, 5: One-Pager, 6: Annahmen, 7: Persona Cards mit VPC, 8: NABC, 8b: NABC-Kurzfassung)
 
 ## Konventionen
+
+- Umsetzung richtet sich nach `docs/requirements.csv`. Vor einer Implementierung die betroffenen IDs nennen, nach Abschluss den Status nachführen (Werte siehe `docs/requirements.md`). «Done» nur, wenn alle Akzeptanzkriterien erfüllt sind.
+- Commit-Messages und Pull Requests nennen die Requirement-IDs.
 
 - Dokumentation auf Deutsch, Schweizer Schreibweise (ss statt ß), Hypothesen als (H) und Evidenz als (E) markieren.
 - Diagramme in den Docs als Mermaid.

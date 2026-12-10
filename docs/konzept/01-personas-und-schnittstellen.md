@@ -61,8 +61,8 @@ flowchart TB
 
 ### Claude Code (Manager:in)
 
-- **Einstieg:** «Erstelle ein Onboarding für Lea, Junior UX Designerin, Start 6. Januar»
-- **Agent fragt nach und challenged:** Was soll Lea nach Woche 1 können? Welche Tools nutzt das Team? Wer ist Buddy? Fehlt etwas zu Sicherheit oder KI-Richtlinien?
+- **Einstieg:** «Erstelle ein Onboarding für Luca, neuer Verkaufsberater Küche & Bad, Start Montag»
+- **Agent fragt nach und challenged:** Was soll Luca nach Woche 1 können? Was bringt er aus dem Detailhandel mit? Wer ist Buddy? Fehlt die KI-Richtlinie zum Planungsassistenten?
 - **Agent recherchiert** in Notion und zeigt, auf welche Seiten er sich stützt
 - **Agent schlägt Struktur vor** (Module und Blöcke), Manager:in iteriert im Chat
 - **Agent schreibt Draft** nach Sanity und gibt den Studio-Link zurück
@@ -77,12 +77,13 @@ flowchart TB
 ### Webapp (neue Person)
 
 - **Login** per E-Mail
-- **Startseite:** «Willkommen, Lea», Onboardings sortiert nach Fälligkeit, Fortschritt
-- **Onboarding-Detail:** Module der Reihe nach, Blocktypen wie Text, Checkliste, Video, Link, Tool-Einführung, Mini-Quiz, «Dein erster Task», Ansprechperson
+- **Startseite:** «Willkommen, Luca», Onboardings sortiert nach Startdatum (Fortschritt erst nach dem MVP)
+- **Onboarding-Detail:** Module Tag 1, Woche 1, Monat 1, im MVP mit Text, Checkliste, Link und Ansprechperson; später auch Video, Tool-Einführung, Mini-Quiz und «Dein erster Task»
+
 ### Claude: Onboarding-Agent (neue Person)
 
 - Läuft in Claude (Claude-App oder Claude Code) mit einem eigenen Harness, nicht in der Webapp
-- **Harness pro Rolle:** Werte, Tone of Voice und Rollenkontext, z. B. «UX Design» mit den passenden Tools und Ansprechpersonen
+- **Harness pro Rolle:** Werte, Tone of Voice und Rollenkontext, z. B. «Verkaufsberater:in Küche & Bad» mit Planungsassistent, Kassensystem und Ansprechpersonen
 - **Liest die Knowledge Base** über den Notion MCP, dieselbe wie bei den Manager:innen, aber nur mit Leserechten
-- Beispiel: «Wie beantrage ich Zugang zu Figma?», Antwort mit Link auf die Notion-Seite
+- Beispiel: «Darf ich Fotos von Kundenküchen in den Planungsassistenten laden?», Antwort mit Link auf die KI-Richtlinie in Notion
 - Fehlt Wissen, verweist der Agent auf die Ansprechperson statt zu raten

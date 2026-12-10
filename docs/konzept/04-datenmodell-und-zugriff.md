@@ -52,7 +52,7 @@ Module und Blöcke sind im MVP **eingebettete Arrays** im Onboarding-Dokument, k
 | **text** | Portable Text, Überschrift |
 | **checklist** | Liste von Aufgaben |
 | **link** | Titel, URL, Beschreibung |
-| **contact** | Referenz auf Person, Grund («Fragen zu Design-System») |
+| **contact** | Referenz auf Person, Grund («Fragen zum Planungsassistenten») |
 | toolIntro | Tool-Name, Zweck, Zugang beantragen, erste Schritte |
 | video | URL, Dauer |
 | quiz | Fragen mit Antworten |
