@@ -15,7 +15,7 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 1. **Claude-Code-Projekt für Manager:innen:** System Prompt und Harness mit Werten und Tone of Voice, Sanity MCP mit Lese- und Schreibzugriff, nur Drafts.
 2. **Sanity CMS:** strukturierte Ablage, Review und Publish (Studio unter `/studio`).
 3. **Next.js-Frontend:** login-basiert, Sichtbarkeit für alle, pro Rolle oder pro Person (GROQ-Filter).
-4. **Notion-Wissensbasis:** gemeinsame Quelle, angebunden per MCP.
+4. **Notion-Wissensbasis:** gemeinsame Quelle, angebunden per MCP. Aufbau und Agentenregeln: `docs/knowledge-base.md`.
 5. **Onboarding-Agent in Claude für Mitarbeitende:** Harness pro Rolle, Notion nur lesend.
 
 ## Feste Entscheide
@@ -40,6 +40,8 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 | `docs/requirements.csv` | **Massgebliche Requirements** (User Stories mit Akzeptanzkriterien, MoSCoW, Status) |
 | `docs/requirements.md` | Aufbau, ID-Präfixe, Priority- und Status-Werte, Pflegeregeln |
 | `docs/konzept/` | Grobkonzept: Personas und Schnittstellen, Architektur, Flows, Datenmodell, Roadmap, Entscheidungslog |
+| `docs/knowledge-base.md` | Notion-Wissensbasis: Link, Aufbau, Eigenschaften, Regeln für die Agenten, Pflegeregeln |
+| `docs/testing/kb-testszenarien.md` | Testfragen mit erwarteter Quelle, bewusste Lücken (AST-02, AST-03, QA-04) |
 | `docs/team-setup.md` | Lokales Setup für das Team |
 
 Miro-Board: https://miro.com/app/board/uXjVEE6KiaI=/ (Frames 1 bis 4: Konzept, 5: One-Pager, 6: Annahmen, 7: Persona Cards mit VPC, 8: NABC, 8b: NABC-Kurzfassung)
