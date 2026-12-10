@@ -1,6 +1,6 @@
 # Onboarding Hub C
 
-AI-Bootcamp-Projekt (HCDI HS26), Auftrag «KI Company Onboarding & Competence Growth Hub». Next.js-Webapp (App Router, TypeScript, Tailwind), Deployment via Vercel. Vor Code-Änderungen an Next.js: `AGENTS.md` beachten.
+AI-Bootcamp-Projekt (HCDI HS26), Auftrag «KI Company Onboarding & Competence Growth Hub». Next.js-Webapp (App Router, TypeScript, Tailwind), Deployment via Vercel. Monorepo mit npm workspaces: `frontend/` (Next.js-Webapp) und `studio/` (Sanity-Konfiguration und Schema). Vor Code-Änderungen an Next.js: `frontend/AGENTS.md` beachten.
 
 ## Worum es geht
 
