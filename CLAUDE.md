@@ -1,7 +1,44 @@
 # Onboarding Hub C
 
-Next.js Webapp (App Router, TypeScript, Tailwind), Deployment via Vercel.
+AI-Bootcamp-Projekt (HCDI HS26), Auftrag «KI Company Onboarding & Competence Growth Hub». Next.js-Webapp (App Router, TypeScript, Tailwind), Deployment via Vercel. Vor Code-Änderungen an Next.js: `AGENTS.md` beachten.
 
-> Inhalt folgt.
+## Worum es geht
 
-Siehe auch: `docs/`
+Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agenten ein auf die neue Person zugeschnittenes Onboarding. Der Agent liest Firmenwissen aus Notion, challenged den Entwurf und schreibt ihn als Draft nach Sanity. Die Führungskraft gibt frei, die neue Person sieht ihr Onboarding nach dem Login in der Webapp und stellt Fragen an einen eigenen Onboarding-Agenten in Claude.
+
+**Firmencase (fiktiv):** Nordvik, Möbel- und Einrichtungskonzern mit 8 Häusern in der Schweiz, führt einen KI-Planungsassistenten im Verkauf ein.
+- **Hauptpersona:** Sandra Keller, Abteilungsleiterin Verkauf Küche & Bad. Sie erstellt die Onboardings.
+- **Nebenpersona:** Luca Meier, neuer Verkaufsberater. Er wird onboardet.
+
+## Architektur (5 Bausteine)
+
+1. **Claude-Code-Projekt für Manager:innen:** System Prompt und Harness mit Werten und Tone of Voice, Sanity MCP mit Lese- und Schreibzugriff, nur Drafts.
+2. **Sanity CMS:** strukturierte Ablage, Review und Publish (Studio unter `/studio`).
+3. **Next.js-Frontend:** login-basiert, Sichtbarkeit für alle, pro Rolle oder pro Person (GROQ-Filter).
+4. **Notion-Wissensbasis:** gemeinsame Quelle, angebunden per MCP.
+5. **Onboarding-Agent in Claude für Mitarbeitende:** Harness pro Rolle, Notion nur lesend.
+
+## Feste Entscheide
+
+- Kein eigenes LLM, kein API-Key im Produkt: Die KI läuft in Claude.
+- Der Agent schreibt nur Drafts, ein Mensch publiziert.
+- Das Sanity-Dataset ist privat, der Read-Token bleibt serverseitig.
+- Der MVP umfasst 4 Muss-Funktionen (M1 bis M4) in 4 Tagen.
+- Offen: Auth-Provider (Empfehlung Clerk), weitere Punkte in `docs/konzept/05-roadmap-und-offene-punkte.md`.
+
+## Dokumentation
+
+| Datei | Inhalt |
+|---|---|
+| `docs/product-brief.md` | Problem, JTBD, Value Proposition, Scope M1 bis M4, Kernflow, Annahmen A1 bis A10 |
+| `docs/personas.md` | Persona Cards Sandra und Luca, VPC pro Persona |
+| `docs/nabc.md` | NABC: Kurzfassung (Problem aus beiden Perspektiven) und ausführliche Fassung mit Alternativen und Risiken |
+| `docs/konzept/` | Grobkonzept: Personas und Schnittstellen, Architektur, Flows, Datenmodell, Roadmap |
+| `docs/team-setup.md` | Lokales Setup für das Team |
+
+Miro-Board: https://miro.com/app/board/uXjVEE6KiaI=/ (Frames 1 bis 4: Konzept, 5: One-Pager, 6: Annahmen, 7: Persona Cards mit VPC, 8: NABC, 8b: NABC-Kurzfassung)
+
+## Konventionen
+
+- Dokumentation auf Deutsch, Schweizer Schreibweise (ss statt ß), Hypothesen als (H) und Evidenz als (E) markieren.
+- Diagramme in den Docs als Mermaid.
