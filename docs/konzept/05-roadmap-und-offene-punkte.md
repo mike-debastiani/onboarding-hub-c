@@ -11,14 +11,14 @@ flowchart LR
     P5 --> P6["Phase 6<br/>Onboarding-Agent<br/>für Mitarbeitende"]
 ```
 
-| Phase | Ergebnis | Fertig, wenn |
-|---|---|---|
-| 1 | Schema und Studio unter `/studio` | Ein Onboarding lässt sich von Hand anlegen und publizieren |
-| 2 | Seiten «Meine Onboardings» und Detail | Publiziertes Onboarding erscheint nach Webhook ohne Redeploy |
-| 3 | Login, Personen- und Rollenzuordnung | Zwei Testpersonen sehen unterschiedliche Onboardings |
-| 4 | `CLAUDE.md`, Skills, Sanity MCP | Agent erstellt per Chat einen gültigen Draft |
-| 5 | Notion MCP, Quellenpflicht | Draft enthält belegte Quellen aus Notion |
-| 6 | Mitarbeitenden-Harness mit Rollenkontext und Notion MCP (nur lesen) | Agent beantwortet eine Rollenfrage mit Link zur Notion-Quelle |
+| Phase | Ergebnis | Fertig, wenn | Stand 11.12.2026 |
+|---|---|---|---|
+| 1 | Schema und Studio unter `/studio` | Ein Onboarding lässt sich von Hand anlegen und publizieren | ✅ umgesetzt (PR #3), CMS-02 noch In Review |
+| 2 | Seiten «Meine Onboardings» und Detail | Publiziertes Onboarding erscheint nach Webhook ohne Redeploy | Webhook und Cache fertig, Seiten offen (kommen mit Phase 3, siehe [ENT-12](06-entscheidungen.md#ent-12--keine-onboardings-in-production-ohne-login)) |
+| 3 | Login, Personen- und Rollenzuordnung | Zwei Testpersonen sehen unterschiedliche Onboardings | offen, blockiert durch Entscheidung 1 |
+| 4 | `CLAUDE.md`, Skills, Sanity MCP | Agent erstellt per Chat einen gültigen Draft | Sanity MCP eingerichtet ([ENT-14](06-entscheidungen.md#ent-14--sanity-mcp-projektweit-in-mcpjson)), Harness offen |
+| 5 | Notion MCP, Quellenpflicht | Draft enthält belegte Quellen aus Notion | offen |
+| 6 | Mitarbeitenden-Harness mit Rollenkontext und Notion MCP (nur lesen) | Agent beantwortet eine Rollenfrage mit Link zur Notion-Quelle | offen, blockiert durch Entscheidungen 5 und 6 |
 
 ## MVP-Schnitt (4 Tage)
 
@@ -35,11 +35,13 @@ Die Phasen 1 bis 6 oben passen in den Tagesplan des Product Briefs: Tag 1 = Phas
 
 ## Offene Entscheidungen
 
+Getroffene Entscheidungen mit Begründung stehen im [Entscheidungslog](06-entscheidungen.md).
+
 | # | Frage | Optionen | Empfehlung |
 |---|---|---|---|
 | 1 | Auth-Provider | Clerk · Auth.js (Magic Link) · Supabase Auth | Clerk: schnellste Next.js-Integration, Gratis-Tier, kein eigener Mail-Versand |
 | 2 | Wo liegen die Agent Harnesses? | Ordner `agents/` im Repo · eigenes Repo | Im Repo, damit Schema und Agent-Regeln zusammen versioniert sind |
-| 3 | Studio-Hosting | eingebettet unter `/studio` · Sanity-Hosting | Eingebettet |
+| 3 | ~~Studio-Hosting~~ | eingebettet unter `/studio` · Sanity-Hosting | **Entschieden:** eingebettet, siehe [ENT-02](06-entscheidungen.md#ent-02--studio-eingebettet-unter-studio) |
 | 4 | Fortschritt speichern | gar nicht · Sanity · Supabase | Erst nach MVP entscheiden |
 | 5 | Wo läuft der Onboarding-Agent? | Claude-Projekt in der Claude-App · Claude Code | Claude-Projekt: kein Terminal nötig, niedrigere Hürde für neue Personen |
 | 6 | Haben neue Personen einen Claude-Zugang? | Team-Plan · eigener Account · nur in der Demo | Für das Bootcamp klären |
@@ -54,3 +56,6 @@ Die Phasen 1 bis 6 oben passen in den Tagesplan des Product Briefs: Tag 1 = Phas
 | Falsche Sichtbarkeit | Privates Dataset, Filter in der Query, Tests mit Testpersonen |
 | MCP-Logins pro Person | Setup-Anleitung analog [team-setup.md](../team-setup.md) |
 | Scope wächst | MVP-Schnitt oben gilt bis zur ersten Demo |
+| Sanity-Testphase endet (etwa 09.01.2027) | Danach prüfen, ob Dataset privat bleibt und Limits reichen ([ENT-04](06-entscheidungen.md#ent-04--eigene-sanity-organisation-und-eigenes-projekt)) |
+| Rate-Limit gilt nur pro Server-Instanz | Signatur schützt zusätzlich; bei Bedarf Vercel Firewall ([ENT-10](06-entscheidungen.md#ent-10--webhook-mit-signaturprüfung-und-rate-limit)) |
+| Team-Rechner mit Node unter 22.12 | Mindestversion in [team-setup.md](../team-setup.md), Upgrade auf Sanity 7 erst ab Node 22.21 ([ENT-03](06-entscheidungen.md#ent-03--sanity628-statt-version-7)) |

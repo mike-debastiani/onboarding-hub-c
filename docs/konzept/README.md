@@ -1,6 +1,6 @@
 # Grobkonzept: Onboarding Hub C
 
-> Stand: 10.12.2026 · Status: Grobkonzept, Entscheidungen offen markiert
+> Stand: 11.12.2026 · Status: Grobkonzept, Phase 1 umgesetzt. Getroffene Entscheidungen im Entscheidungslog, offene in der Roadmap
 
 ## In einem Satz
 
@@ -62,6 +62,7 @@ flowchart LR
 3. [Flows](03-flows.md): Ablauf als Sequenzdiagramme
 4. [Datenmodell und Zugriffsrechte](04-datenmodell-und-zugriff.md): Sanity-Schema, Sichtbarkeit, Sicherheit
 5. [Roadmap und offene Entscheidungen](05-roadmap-und-offene-punkte.md): Phasen, MVP-Schnitt, Risiken
+6. [Entscheidungslog](06-entscheidungen.md): Getroffene Entscheidungen mit Begründung und Konsequenzen
 
 Discovery-Dokumente: [Product Brief](../product-brief.md) · [Personas mit VPC](../personas.md) · [NABC](../nabc.md)
 
