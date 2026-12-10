@@ -9,12 +9,12 @@ sequenceDiagram
     participant NO as Notion MCP
     participant SA as Sanity MCP
 
-    M->>CC: «Onboarding für Lea, Junior UX, Start 6.1.»
-    CC->>M: Rückfragen: Ziele Woche 1, Buddy, Tools, Besonderheiten
+    M->>CC: «Onboarding für Luca, Verkaufsberater Küche & Bad, Start Montag»
+    CC->>M: Rückfragen: Vorwissen, Buddy, Ziele Woche 1 und Monat 1
     M->>CC: Antworten
     CC->>SA: Schema, Rollen und bestehende Onboardings lesen
-    SA-->>CC: Blocktypen, Rolle «UX Design», Vorlagen
-    CC->>NO: Suche: UX-Prozesse, Tool-Zugänge, KI-Richtlinien
+    SA-->>CC: Blocktypen, Rolle «Verkauf Küche & Bad», Vorlagen
+    CC->>NO: Suche: Verkaufsprozess Küche, Planungsassistent, KI-Richtlinie
     NO-->>CC: Relevante Seiten
     CC->>M: Strukturvorschlag mit Modulen und Quellen
     loop Challengen und iterieren
@@ -88,8 +88,8 @@ sequenceDiagram
     participant OA as Claude Onboarding-Agent
     participant NO as Notion MCP (nur lesen)
 
-    N->>OA: «Wie bekomme ich Zugang zu Figma?»
-    OA->>OA: Rollenkontext laden (z. B. UX Design)
+    N->>OA: «Darf ich Fotos von Kundenküchen in den Planungsassistenten laden?»
+    OA->>OA: Rollenkontext laden (Verkauf Küche & Bad)
     OA->>NO: Suche in der Knowledge Base
     NO-->>OA: Relevante Seiten
     OA->>N: Antwort im Tone of Voice, mit Link zur Notion-Seite

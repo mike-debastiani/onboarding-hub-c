@@ -87,8 +87,8 @@ agents/
     ├── CLAUDE.md             # Rolle: Onboarding-Begleiter, Grundregeln
     ├── .mcp.json             # nur Notion MCP, nur lesen
     └── rollen/
-        ├── ux-design.md      # Kontext, Tools, Ansprechpersonen pro Rolle
-        └── entwicklung.md
+        ├── verkauf-kueche-bad.md   # Kontext, Tools, Ansprechpersonen pro Rolle
+        └── verkauf-wohnen.md
 ```
 
 ### Builder-Harness (Manager:in)
