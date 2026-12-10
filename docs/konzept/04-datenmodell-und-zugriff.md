@@ -1,6 +1,8 @@
 # Datenmodell und Zugriffsrechte
 
-## Sanity-Schema (Entwurf)
+## Sanity-Schema (umgesetzt, CMS-01)
+
+Das Schema liegt versioniert unter `studio/schemaTypes/` und ist in Sanity deployt (`npm run schema:deploy`). Typen für die Webapp erzeugt `npm run typegen` nach `frontend/src/sanity/types.ts`.
 
 ```mermaid
 erDiagram
@@ -11,52 +13,99 @@ erDiagram
     ONBOARDING }o--o| PERSON : "Ansprechperson"
     PERSON }o--|| ROLE : hat
     ONBOARDING ||--o{ SOURCE : "basiert auf"
+    MODULE }o--o| MODULE_TEMPLATE : "kopiert aus"
+    BLOCK }o--o| BLOCK_TEMPLATE : "kopiert aus"
+    MODULE_TEMPLATE }o--o{ ROLE : "passend fuer"
 
     ONBOARDING {
-        string title
-        slug slug
+        string title "Pflicht"
+        slug slug "Pflicht"
         text summary
-        string audience "all | roles | persons"
         date startDate
-        string status "aktiv | archiviert"
+        reference contactPerson "person"
+        array modules "mind. 1"
+        string audience "all | roles | persons, Pflicht"
+        array roles "Pflicht bei audience=roles"
+        array persons "Pflicht bei audience=persons"
+        array sources
+        string status "aktiv | archiviert, Pflicht"
     }
     MODULE {
-        string title
-        string timing "Tag 1, Woche 1, Monat 1"
+        string title "Pflicht"
+        string timing "vor-start | tag-1 | woche-1 | monat-1 | monat-2-3"
         text goal
+        array blocks "mind. 1"
+        reference basedOn "moduleTemplate, nur lesen"
+        boolean adapted
     }
     BLOCK {
-        string type "text, checklist, video, link, toolIntro, quiz, task, contact"
-        object content
+        string _type "textBlock | checklistBlock | linkBlock | contactBlock"
+        reference basedOn "blockTemplate, nur lesen"
+        boolean adapted
     }
     ROLE {
-        string name
+        string name "Pflicht"
         text description
     }
     PERSON {
-        string name
-        string email "Login-Zuordnung"
+        string name "Pflicht"
+        string email "Pflicht, eindeutig, Login-Zuordnung"
+        reference role "Pflicht"
     }
     SOURCE {
+        string title "Pflicht"
+        url url "Notion-Seite, https"
+    }
+    MODULE_TEMPLATE {
         string title
-        url url "Notion-Seite"
+        text description "interne Notiz"
+        array roles
+    }
+    BLOCK_TEMPLATE {
+        string title
+        text description
+        array block "genau 1 Block"
     }
 ```
 
-Module und Blöcke sind im MVP **eingebettete Arrays** im Onboarding-Dokument, keine eigenen Dokumente. Das hält Abfragen und Agent-Schreibvorgänge einfach.
+Module, Blöcke und Quellen sind im MVP **eingebettete Arrays** im Onboarding-Dokument, keine eigenen Dokumente. Das hält Abfragen und Agent-Schreibvorgänge einfach.
+
+**Abweichungen vom Entwurf**
+
+| Entwurf | Umsetzung | Grund |
+|---|---|---|
+| Blocktypen `text`, `checklist`, `link`, `contact` | `textBlock`, `checklistBlock`, `linkBlock`, `contactBlock` | `text` ist in Sanity ein reservierter Grundtyp |
+| `timing` als freier Text | feste Werte `vor-start`, `tag-1`, `woche-1`, `monat-1`, `monat-2-3` | Webapp kann sortieren, Agent kann keine eigenen Werte erfinden |
+| Person ohne Rollenpflicht | `person.role` ist Pflicht | Sichtbarkeit `audience=roles` braucht die Rolle |
+| keine Vorlagen | Dokumenttypen `moduleTemplate` und `blockTemplate` | Vordefinierte Module und Blöcke, Grundlage für BLD-08 |
+
+### Vorlagen (Datenmodell für BLD-08)
+
+Vorlagen werden ins Onboarding **kopiert, nicht referenziert**. Im Studio geht das über den Button «Modul aus Vorlage einfügen» bzw. «Block aus Vorlage einfügen», der Builder-Agent kopiert per Sanity MCP.
+
+- Die Kopie hält ihre Herkunft in `basedOn` fest (Referenz auf die Vorlage, im Studio nur lesbar).
+- `adapted` markiert, dass die Kopie für die Person angepasst wurde.
+- Die Vorlage selbst bleibt unverändert. Eine spätere Änderung an der Vorlage wirkt nur auf neue Onboardings.
+- Nur publizierte Vorlagen stehen zur Auswahl.
+
+(H) Kopieren statt Referenzieren passt besser zu Sandras Arbeitsweise, weil jedes Onboarding auf die Person zugeschnitten wird. Prüfen im ersten Test mit dem Builder-Agenten.
 
 ### Blocktypen (MVP fett)
 
-| Typ | Inhalt |
-|---|---|
-| **text** | Portable Text, Überschrift |
-| **checklist** | Liste von Aufgaben |
-| **link** | Titel, URL, Beschreibung |
-| **contact** | Referenz auf Person, Grund («Fragen zum Planungsassistenten») |
-| toolIntro | Tool-Name, Zweck, Zugang beantragen, erste Schritte |
-| video | URL, Dauer |
-| quiz | Fragen mit Antworten |
-| task | «Dein erster Task» mit Ziel und Abgabe |
+| Typ | Schema-Name | Inhalt |
+|---|---|---|
+| **text** | `textBlock` | Überschrift, Portable Text (Normal, Zwischentitel, Listen) |
+| **checklist** | `checklistBlock` | Titel, Liste von Aufgaben (mind. 1) |
+| **link** | `linkBlock` | Titel, URL (http/https), Beschreibung |
+| **contact** | `contactBlock` | Referenz auf Person, Grund («Fragen zum Planungsassistenten») |
+| toolIntro | – | Tool-Name, Zweck, Zugang beantragen, erste Schritte |
+| video | – | URL, Dauer |
+| quiz | – | Fragen mit Antworten |
+| task | – | «Dein erster Task» mit Ziel und Abgabe |
+
+### Testdaten
+
+`studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example`), Modul- und Blockvorlagen. Import mit `npm run seed:import` (legt nur fehlende Dokumente an), erzeugt durch `studio/seed/build-seed.py`.
 
 ## Sichtbarkeit
 
@@ -93,5 +142,18 @@ GROQ-Filter, immer serverseitig mit Werten aus der Session:
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Projekt-ID | ja (unkritisch) |
 | `NEXT_PUBLIC_SANITY_DATASET` | Dataset-Name | ja (unkritisch) |
 | `SANITY_API_READ_TOKEN` | Lesen im privaten Dataset | **nein** |
-| `SANITY_REVALIDATE_SECRET` | Webhook-Prüfung | **nein** |
+| `SANITY_REVALIDATE_SECRET` | Signaturprüfung des Webhooks, identisch im Sanity-Webhook | **nein** |
 | Auth-Variablen | je nach Provider | **nein** |
+
+Die Werte stehen lokal in `frontend/.env.local` (Vorlage `frontend/.env.example`) und in Vercel für Production und Preview, Token und Secret als «Sensitive». Für das eigenständige Studio und die Sanity-CLI gibt es `studio/.env` mit `SANITY_STUDIO_PROJECT_ID` und `SANITY_STUDIO_DATASET` (nicht geheim).
+
+## Umsetzung von Zugriff und Aktualisierung
+
+| Thema | Umsetzung |
+|---|---|
+| Dataset | `production`, privat. Abfrage ohne Token liefert keine Dokumente (E, geprüft 10.12.2026) |
+| CORS | nur `http://localhost:3000` und `https://onboarding-hub-c.vercel.app`, je mit Credentials. Keine Wildcard für Previews, weil ein Muster wie `onboarding-hub-c-*.vercel.app` auch fremde Vercel-Projekte treffen könnte |
+| Lesen | `frontend/src/sanity/lib/server-client.ts` mit `server-only`, Perspektive `published`, ohne CDN |
+| Cache | `'use cache'` mit `cacheTag("onboarding")`, Fallback `cacheLife("hours")` |
+| Webhook | `POST /api/revalidate`: Rate-Limit 10/min (429), Signaturprüfung mit `parseBody` (401), dann `revalidateTag("onboarding", { expire: 0 })`. Filter im Sanity-Webhook: `_type in ["onboarding", "role", "person"]`, Projection `{_type}`, ohne Drafts |
+| Grenze | Das Rate-Limit zählt im Speicher pro Server-Instanz, nicht global |
