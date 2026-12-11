@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-labelledby="t">
+  <title id="t">Nordvik</title>
+  <g transform="translate(4 4)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <path d="M6 20 L24 7 L42 20" stroke="#3E5C76"/>
+    <path d="M12 40 V21" stroke="#3E5C76"/>
+    <path d="M36 40 V21" stroke="#3E5C76"/>
+    <path d="M12 21 L36 40" stroke="#8FA98F"/>
+  </g>
+  <text x="62" y="40" fill="#2B2B2B" font-family="'Nunito Sans', 'Avenir Next', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="1.5">nordvik</text>
+</svg>
