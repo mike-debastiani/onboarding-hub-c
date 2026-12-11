@@ -1,7 +1,7 @@
 # R8: Onboarding-Kategorien für Nordvik
 
 > Stand 11.12.2026 · Runde 2, Fokus Anwendung
-> Zurück zur [Übersicht](README.md)
+> Zurück zur [Übersicht](../README.md)
 
 ## Legende
 

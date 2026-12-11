@@ -1,7 +1,7 @@
 # R5: Markt und Wettbewerb
 
-> Stand 11.12.2026 · Ergänzt «Competition» im [NABC](../nabc.md#c-competition-welche-alternativen-gibt-es-welche-risiken-birgt-die-lösung) · Qualität: A = unabhängig, B = Fachpresse, C = Anbieter
-> Zurück zur [Übersicht](README.md)
+> Stand 11.12.2026 · Ergänzt «Competition» im [NABC](../../nabc.md#c-competition-welche-alternativen-gibt-es-welche-risiken-birgt-die-lösung) · Qualität: A = unabhängig, B = Fachpresse, C = Anbieter
+> Zurück zur [Übersicht](../README.md)
 
 ## Frontline-Plattformen mit KI-Assistent
 

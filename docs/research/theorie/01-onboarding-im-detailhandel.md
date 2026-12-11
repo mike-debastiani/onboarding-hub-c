@@ -1,7 +1,7 @@
 # R1 / R6: Onboarding im Detailhandel
 
 > Stand 11.12.2026 · Annahmen A1, A7, A10 · Qualität: A = Behörde/Wissenschaft, B = Verband/Umfrage mit Methodik, C = Anbieter/Sekundärzitat
-> Zurück zur [Übersicht](README.md)
+> Zurück zur [Übersicht](../README.md)
 
 ## Abgänge in den ersten 90 Tagen
 

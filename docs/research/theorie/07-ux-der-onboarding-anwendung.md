@@ -1,7 +1,7 @@
 # R9: Was die Onboarding-Anwendung können muss (UX)
 
 > Stand 11.12.2026 · Runde 2, Fokus Anwendung · Qualität: A = Behörde/Wissenschaft, B = Fachpresse/Verband, C = Anbieter
-> Zurück zur [Übersicht](README.md)
+> Zurück zur [Übersicht](../README.md)
 > Hinweis: Unabhängige UX-Forschung zu Onboarding-Apps für Mitarbeitende auf der Verkaufsfläche ist dünn. Die meisten Quellen sind Anbieter. Endgültige Design-Entscheide brauchen Tests mit echten neuen Mitarbeitenden.
 
 ## Erkenntnisse

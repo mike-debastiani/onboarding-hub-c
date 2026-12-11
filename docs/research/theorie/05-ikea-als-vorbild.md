@@ -1,7 +1,7 @@
 # R7: IKEA als Vorbild für das Nordvik-Onboarding
 
 > Stand 11.12.2026 · Runde 2, Fokus Anwendung · Qualität: A = Behörde/Wissenschaft, B = Fachpresse/Verband, C = Anbieter, **I** = IKEA-eigene Quelle (Selbstdarstellung)
-> Zurück zur [Übersicht](README.md)
+> Zurück zur [Übersicht](../README.md)
 > Nordvik ist fiktiv und von IKEA inspiriert. Wir übernehmen **Muster**, keine Namen, Texte oder Marken.
 
 ## Wie IKEA neue Mitarbeitende einarbeitet

@@ -1,7 +1,7 @@
 # R4: Recht, KI-Kompetenz und Datenschutz
 
 > Stand 11.12.2026 · Annahmen A4, A9 · Qualität: A = Behörde/Gesetz/Anbieterdokumentation, B = Kanzlei/Beratung, C = Sekundärquelle
-> Zurück zur [Übersicht](README.md)
+> Zurück zur [Übersicht](../README.md)
 > **Kein Rechtsrat.** Für den Bootcamp-Case reicht diese Einordnung, für eine echte Einführung braucht es eine juristische Prüfung.
 
 ## EU AI Act, Art. 4: KI-Kompetenz
@@ -38,6 +38,6 @@
 | Aufbewahrungsfristen sind bei Enterprise konfigurierbar; für bestimmte Modelle behält sich Anthropic Sicherheitsprüfungen vor | [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms) | A | nein |
 
 **Einordnung für A4/A9:**
-- Neue Mitarbeitende brauchen einen **Firmen-Account** (Team oder Enterprise), keinen privaten. Mit privaten Accounts gelten die Consumer-Bedingungen. Das klärt offene Entscheidung 6 in der [Roadmap](../konzept/05-roadmap-und-offene-punkte.md). (E)
+- Neue Mitarbeitende brauchen einen **Firmen-Account** (Team oder Enterprise), keinen privaten. Mit privaten Accounts gelten die Consumer-Bedingungen. Das klärt offene Entscheidung 6 in der [Roadmap](../../konzept/05-roadmap-und-offene-punkte.md). (E)
 - Für das Bootcamp reicht ein Demo-Zugang. Im Pitch sollten wir aber sagen: «Im Betrieb über Claude Team/Enterprise, Daten werden nicht fürs Training genutzt.» (H)
 - Aufbewahrungsdauer und Serverstandort im Trust Center prüfen, bevor wir das im Pitch behaupten.

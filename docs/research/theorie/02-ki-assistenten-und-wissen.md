@@ -1,7 +1,7 @@
 # R2 / R3: KI-Assistenten und Firmenwissen
 
 > Stand 11.12.2026 · Annahmen A2, A5, A6, A8 · Qualität: A = Behörde/Wissenschaft, B = Verband/Umfrage mit Methodik, C = Anbieter/Sekundärzitat
-> Zurück zur [Übersicht](README.md)
+> Zurück zur [Übersicht](../README.md)
 
 ## Suchen nach Wissen und Wiederholungsfragen
 
@@ -39,5 +39,5 @@
 **Einordnung für A8:** Quellenbezug senkt Fehler, eliminiert sie aber nicht. Daraus folgt für uns:
 
 1. **Freigabe durch die Führung bleibt Pflicht** (bereits entschieden). Sie sollte durch eine Checkliste im Studio unterstützt werden, z. B. «Quellen geöffnet? Aussage stimmt mit Quelle überein?». (H)
-2. **Pflege der Wissensbasis ist entscheidend:** Owner und Review-Datum pro Notion-Seite (bereits in [knowledge-base.md](../knowledge-base.md)) direkt adressieren. Veraltete Seiten sind die häufigste Fehlerquelle. (E)
-3. **Testszenarien mit bewussten Lücken** ([kb-testszenarien.md](../testing/kb-testszenarien.md)) sind der richtige Ansatz. Ergänzen um Fragen, bei denen zwei Seiten sich widersprechen. (H)
+2. **Pflege der Wissensbasis ist entscheidend:** Owner und Review-Datum pro Notion-Seite (bereits in [knowledge-base.md](../../knowledge-base.md)) direkt adressieren. Veraltete Seiten sind die häufigste Fehlerquelle. (E)
+3. **Testszenarien mit bewussten Lücken** ([kb-testszenarien.md](../../testing/kb-testszenarien.md)) sind der richtige Ansatz. Ergänzen um Fragen, bei denen zwei Seiten sich widersprechen. (H)

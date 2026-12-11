@@ -2,22 +2,24 @@
 
 > Stand 11.12.2026 · Legende: **(E)** = Evidenz mit Quelle, **(H)** = Hypothese
 
+**Aufbau:** `theorie/` enthält die Recherche (01 bis 07). Direkt in diesem Ordner liegt das, was daraus für Nordvik entsteht: [08-onboarding-inhalte-nordvik.md](08-onboarding-inhalte-nordvik.md).
+
 ## Runde 2: Fokus Anwendung (IKEA als Vorbild)
 
 Ziel: Was gehört inhaltlich ins Nordvik-Onboarding, und was muss die Webapp dafür können?
 
 | # | Frage | Dokument |
 |---|---|---|
-| R7 | Wie arbeitet IKEA neue Mitarbeitende ein, und was übernehmen wir? | [05-ikea-als-vorbild.md](05-ikea-als-vorbild.md) |
-| R8 | Sind unsere Onboarding-Kategorien vollständig? (Ergänzungen mit ➕ markiert) | [06-onboarding-kategorien.md](06-onboarding-kategorien.md) |
-| R9 | Was muss die Onboarding-Anwendung können (UX, mobil, Login)? | [07-ux-der-onboarding-anwendung.md](07-ux-der-onboarding-anwendung.md) |
+| R7 | Wie arbeitet IKEA neue Mitarbeitende ein, und was übernehmen wir? | [05-ikea-als-vorbild.md](theorie/05-ikea-als-vorbild.md) |
+| R8 | Sind unsere Onboarding-Kategorien vollständig? (Ergänzungen mit ➕ markiert) | [06-onboarding-kategorien.md](theorie/06-onboarding-kategorien.md) |
+| R9 | Was muss die Onboarding-Anwendung können (UX, mobil, Login)? | [07-ux-der-onboarding-anwendung.md](theorie/07-ux-der-onboarding-anwendung.md) |
 | R10 | Wie sehen die Onboarding-Texte für Nordvik konkret aus? (24 Module, bereit für den Prototyp) | [08-onboarding-inhalte-nordvik.md](08-onboarding-inhalte-nordvik.md) |
 
 **Kernerkenntnisse Runde 2:**
 
 1. **IKEA arbeitet mit Pre-Boarding, Buddy ab Tag 1 und 30/60/90-Gesprächen.** Das passt zu unserer Zeitachse. Der Zeitpunkt «Vor dem Start» existiert im Schema bereits, es fehlen aber eine Vorlage dafür und feste Check-in-Gespräche.
 2. **IKEA baut KI-Training ins Onboarding ein** und schaltet fortgeschrittene KI-Tools erst danach frei. Das ist praktisch unser Nordvik-Case. KI-Tools und die KI-Richtlinie fehlen bisher in den Kategorien und sind ergänzt.
-3. **Kategorien:** Die 5 Team-Kategorien bleiben. Ergänzt wurden einzelne Themen (Kasse/Rückgabe, Arbeitssicherheit, Buddy u. a.) und eine 6. Kategorie «Entwicklung & Feedback». Alles ist in [06](06-onboarding-kategorien.md) mit ➕/✏️ markiert und begründet.
+3. **Kategorien:** Die 5 Team-Kategorien bleiben. Ergänzt wurden einzelne Themen (Kasse/Rückgabe, Arbeitssicherheit, Buddy u. a.) und eine 6. Kategorie «Entwicklung & Feedback». Alles ist in [06](theorie/06-onboarding-kategorien.md) mit ➕/✏️ markiert und begründet.
 4. **Neue auf der Fläche haben vor Tag 1 oft keine Firmen-E-Mail.** Das ist ein Kriterium für den Auth-Entscheid (Magic Link an private Adresse oder Einladungslink).
 
 ## Runde 1: Annahmen A1 bis A10 (Kontext)
@@ -38,12 +40,12 @@ Ziel: Die offenen Annahmen A1 bis A10 aus dem [Product Brief](../product-brief.m
 
 | # | Frage | Annahmen | Dokument |
 |---|---|---|---|
-| R1 | Wie gross ist das Onboarding-Problem im Detailhandel (Abgänge, Zeit bis produktiv, Aufwand der Führung)? | A1, A7 | [01-onboarding-im-detailhandel.md](01-onboarding-im-detailhandel.md) |
-| R2 | Fragen Neue lieber eine KI als Kolleg:innen, und wie viel Zeit kostet die Suche nach Wissen? | A5, A6 | [02-ki-assistenten-und-wissen.md](02-ki-assistenten-und-wissen.md) |
-| R3 | Wie verlässlich sind Assistenten, die nur aus einer Wissensbasis antworten? | A2, A8 | [02-ki-assistenten-und-wissen.md](02-ki-assistenten-und-wissen.md) |
-| R4 | Welche Regeln gelten für KI-Kompetenz und Datenschutz (Schweiz, EU, Claude)? | A4, A9 | [03-recht-und-datenschutz.md](03-recht-und-datenschutz.md) |
-| R5 | Welche Alternativen gibt es am Markt, und wie setzen Möbelhändler KI im Verkauf ein? | Competition (NABC) | [04-markt-und-wettbewerb.md](04-markt-und-wettbewerb.md) |
-| R6 | Wie lernen Mitarbeitende auf der Fläche (Gerät, Format)? | A10 | [01-onboarding-im-detailhandel.md](01-onboarding-im-detailhandel.md#mobile-und-microlearning) |
+| R1 | Wie gross ist das Onboarding-Problem im Detailhandel (Abgänge, Zeit bis produktiv, Aufwand der Führung)? | A1, A7 | [01-onboarding-im-detailhandel.md](theorie/01-onboarding-im-detailhandel.md) |
+| R2 | Fragen Neue lieber eine KI als Kolleg:innen, und wie viel Zeit kostet die Suche nach Wissen? | A5, A6 | [02-ki-assistenten-und-wissen.md](theorie/02-ki-assistenten-und-wissen.md) |
+| R3 | Wie verlässlich sind Assistenten, die nur aus einer Wissensbasis antworten? | A2, A8 | [02-ki-assistenten-und-wissen.md](theorie/02-ki-assistenten-und-wissen.md) |
+| R4 | Welche Regeln gelten für KI-Kompetenz und Datenschutz (Schweiz, EU, Claude)? | A4, A9 | [03-recht-und-datenschutz.md](theorie/03-recht-und-datenschutz.md) |
+| R5 | Welche Alternativen gibt es am Markt, und wie setzen Möbelhändler KI im Verkauf ein? | Competition (NABC) | [04-markt-und-wettbewerb.md](theorie/04-markt-und-wettbewerb.md) |
+| R6 | Wie lernen Mitarbeitende auf der Fläche (Gerät, Format)? | A10 | [01-onboarding-im-detailhandel.md](theorie/01-onboarding-im-detailhandel.md#mobile-und-microlearning) |
 
 ## Die wichtigsten Erkenntnisse
 

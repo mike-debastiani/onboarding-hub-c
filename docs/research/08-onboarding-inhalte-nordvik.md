@@ -1,7 +1,7 @@
 # Onboarding-Inhalte für Nordvik
 
 > Stand 11.12.2026 · **Entwurf** · Firmencase Nordvik (fiktiv)
-> Zurück zur [Übersicht](README.md) · Kategorien und Begründungen: [06-onboarding-kategorien.md](06-onboarding-kategorien.md)
+> Zurück zur [Übersicht](README.md) · Kategorien und Begründungen: [06-onboarding-kategorien.md](theorie/06-onboarding-kategorien.md)
 
 ## Wozu diese Datei
 
@@ -19,7 +19,7 @@ Hier stehen die **Texte, die eine neue Person bei Nordvik im Onboarding liest**.
   - `NVK-KB-n` = Fakt aus den Testszenarien oder der Beschreibung der Wissensbasis übernommen
   - **abgleichen** = Artikel existiert in Notion, Inhalt habe ich nicht gesehen. Text vor dem Einsatz mit dem Artikel vergleichen
   - **neu** = gibt es in Notion noch nicht. Vor dem Einsatz in Notion ergänzen, damit beide Agenten es als Quelle finden
-- Ergänzungen zu euren Kategorien sind wie in [06](06-onboarding-kategorien.md) mit **➕** markiert.
+- Ergänzungen zu euren Kategorien sind wie in [06](theorie/06-onboarding-kategorien.md) mit **➕** markiert.
 
 ## Übersicht aller Module
 
@@ -274,7 +274,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 ### Modul: KI-Planungsassistent
 
-➕ *Ergänzung: Kern des Nordvik-Cases. Bei IKEA ist KI-Training Teil des Onboardings und Voraussetzung für den Zugang zu KI-Tools ([05](05-ikea-als-vorbild.md)).*
+➕ *Ergänzung: Kern des Nordvik-Cases. Bei IKEA ist KI-Training Teil des Onboardings und Voraussetzung für den Zugang zu KI-Tools ([05](theorie/05-ikea-als-vorbild.md)).*
 
 | | |
 |---|---|
@@ -303,7 +303,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 ### Modul: Kasse und Rückgabe
 
-➕ *Ergänzung: In fast allen Retail-Onboardings früh angesetzt ([06](06-onboarding-kategorien.md)).*
+➕ *Ergänzung: In fast allen Retail-Onboardings früh angesetzt ([06](theorie/06-onboarding-kategorien.md)).*
 
 | | |
 |---|---|
@@ -449,7 +449,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 **Kontakt** · Dein Buddy · Verkauf Küche & Bad · *alle Fragen im Alltag* (Name aus dem Builder-Interview)
 
-**Quellen:** NVK-KB Team Küche & Bad Zürich-Nord, NVK-KB Buddy-Programm, NVK-KB Schichtplanung (**abgleichen**) · Buddy mind. 5 Schichten aus [05](05-ikea-als-vorbild.md), Häufigkeit der Treffen aus [01](01-onboarding-im-detailhandel.md#buddy-programme) · Veröffentlichung 2 Wochen im Voraus: **neu**
+**Quellen:** NVK-KB Team Küche & Bad Zürich-Nord, NVK-KB Buddy-Programm, NVK-KB Schichtplanung (**abgleichen**) · Buddy mind. 5 Schichten aus [05](theorie/05-ikea-als-vorbild.md), Häufigkeit der Treffen aus [01](theorie/01-onboarding-im-detailhandel.md#buddy-programme) · Veröffentlichung 2 Wochen im Voraus: **neu**
 
 ---
 
@@ -457,7 +457,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 ### Modul: Notfall und Evakuation
 
-➕ *Ergänzung: Notfallwissen braucht jede Person ab Tag 1, nicht nur bei entsprechender Verantwortung ([06](06-onboarding-kategorien.md)).*
+➕ *Ergänzung: Notfallwissen braucht jede Person ab Tag 1, nicht nur bei entsprechender Verantwortung ([06](theorie/06-onboarding-kategorien.md)).*
 
 | | |
 |---|---|
@@ -535,7 +535,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 ### Modul: KI-Richtlinie und Datenschutz
 
-➕ *Ergänzung: Lucas Frage aus dem Kernflow. 60 % der Neuen erhalten im Onboarding keine KI-Schulung ([02](02-ki-assistenten-und-wissen.md)).*
+➕ *Ergänzung: Lucas Frage aus dem Kernflow. 60 % der Neuen erhalten im Onboarding keine KI-Schulung ([02](theorie/02-ki-assistenten-und-wissen.md)).*
 
 | | |
 |---|---|
@@ -611,7 +611,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 **Kontakt** · Sandra Keller · Abteilungsleiterin Verkauf Küche & Bad · *Korrekturen in der Zeiterfassung*
 
-**Quellen:** NVK-KB Zeiterfassung (**abgleichen**) · gesetzliche Grundlage Art. 46 ArG, siehe [06](06-onboarding-kategorien.md) · Terminal und Ablauf: **neu**
+**Quellen:** NVK-KB Zeiterfassung (**abgleichen**) · gesetzliche Grundlage Art. 46 ArG, siehe [06](theorie/06-onboarding-kategorien.md) · Terminal und Ablauf: **neu**
 
 ### Modul: Absenzen und Ferienplanung
 
@@ -668,7 +668,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 ### Modul: Mitarbeiterrabatt
 
-➕ *Ergänzung: typische Wiederholungsfrage ([06](06-onboarding-kategorien.md)).*
+➕ *Ergänzung: typische Wiederholungsfrage ([06](theorie/06-onboarding-kategorien.md)).*
 
 | | |
 |---|---|
@@ -691,7 +691,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 ### Modul: Check-in-Gespräche
 
-➕ *Ergänzung: IKEA arbeitet mit 30/60/90-Gesprächen, 70 % der Neuen entscheiden im ersten Monat, ob die Stelle passt ([05](05-ikea-als-vorbild.md), [01](01-onboarding-im-detailhandel.md)).*
+➕ *Ergänzung: IKEA arbeitet mit 30/60/90-Gesprächen, 70 % der Neuen entscheiden im ersten Monat, ob die Stelle passt ([05](theorie/05-ikea-als-vorbild.md), [01](theorie/01-onboarding-im-detailhandel.md)).*
 
 | | |
 |---|---|
@@ -719,7 +719,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 ### Modul: Weiterbildung
 
-➕ *Ergänzung: Fehlende Entwicklungsperspektive ist ein häufiger Kündigungsgrund im Detailhandel ([06](06-onboarding-kategorien.md)).*
+➕ *Ergänzung: Fehlende Entwicklungsperspektive ist ein häufiger Kündigungsgrund im Detailhandel ([06](theorie/06-onboarding-kategorien.md)).*
 
 | | |
 |---|---|
@@ -738,7 +738,7 @@ Diese Übersicht kann im Prototyp als Kontakt-Blöcke im Modul «Direktes Team»
 
 **Kontakt** · Sandra Keller · Abteilungsleiterin Verkauf Küche & Bad · *Weiterbildung und nächste Schritte*
 
-**Quellen:** **neu** (Weiterbildungswege in Notion ergänzen) · Muster interne Fachakademie aus [05](05-ikea-als-vorbild.md)
+**Quellen:** **neu** (Weiterbildungswege in Notion ergänzen) · Muster interne Fachakademie aus [05](theorie/05-ikea-als-vorbild.md)
 
 ---
 
