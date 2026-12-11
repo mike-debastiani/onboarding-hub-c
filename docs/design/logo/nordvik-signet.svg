@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="t">
+  <title id="t">Nordvik</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <!-- Dach -->
+    <path d="M6 20 L24 7 L42 20" stroke="#3E5C76"/>
+    <!-- Wände: zusammen mit der Diagonale ein N -->
+    <path d="M12 40 V21" stroke="#3E5C76"/>
+    <path d="M36 40 V21" stroke="#3E5C76"/>
+    <!-- Diagonale -->
+    <path d="M12 21 L36 40" stroke="#8FA98F"/>
+  </g>
+</svg>
