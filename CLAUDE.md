@@ -40,6 +40,7 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 | `docs/requirements.csv` | **Massgebliche Requirements** (User Stories mit Akzeptanzkriterien, MoSCoW, Status) |
 | `docs/requirements.md` | Aufbau, ID-Präfixe, Priority- und Status-Werte, Pflegeregeln |
 | `docs/konzept/` | Grobkonzept: Personas und Schnittstellen, Architektur, Flows, Datenmodell, Roadmap, Entscheidungslog |
+| `docs/design/` | Gewähltes UI-Design (Variante 2): Farben, Schrift, Bausteine, Mockup-Quellen |
 | `docs/knowledge-base.md` | Notion-Wissensbasis: Link, Aufbau, Eigenschaften, Regeln für die Agenten, Pflegeregeln |
 | `docs/testing/kb-testszenarien.md` | Testfragen mit erwarteter Quelle, bewusste Lücken (AST-02, AST-03, QA-04) |
 | `docs/team-setup.md` | Lokales Setup für das Team |

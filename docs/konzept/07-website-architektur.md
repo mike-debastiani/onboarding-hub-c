@@ -140,6 +140,10 @@ Alle Kapitel aus [Onboarding-Inhalte Nordvik](../research/08-onboarding-inhalte-
 
 Luca sieht 22 der 24 Module: nicht «Verkauf – Markthalle» (andere Rolle) und «Brandschutz und Erste Hilfe» nur, wenn er dafür eingeteilt ist. Die Sichtbarkeit steuert das Feld «Für wen» (`audience`, siehe [Datenmodell](04-datenmodell-und-zugriff.md)).
 
+## Aussehen
+
+Farben, Schrift und Bausteine der gewählten Variante 2 stehen in [docs/design](../design/README.md).
+
 ## Offene Punkte
 
 - Die ➕-Elemente sind Vorschläge (H). Sie werden erst umgesetzt, wenn das Team sie als Requirement in `docs/requirements.csv` aufnimmt.

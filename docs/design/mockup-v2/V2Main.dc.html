@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>V2 · Mein Onboarding · Desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F2F0}
+a{color:#1B2B3C}a:hover{color:#B5452B}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F2F0; font-family: 'Noto Sans', system-ui, sans-serif; color: #1B2B3C; font-size: 15px; line-height: 1.55">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E2E2DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="V2Start.dc.html" style="text-decoration: none; color: #1B2B3C; font-weight: 800; font-size: 22px; letter-spacing: -0.03em">nordvik<span style="color: #B5452B">.</span> <span style="font-weight: 500; font-size: 15px; letter-spacing: 0; color: #5B6573">Onboarding</span></a>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: #1B2B3C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">LM</span>
+<span style="font-size: 14px; font-weight: 500">Luca Meier</span>
+<button style="height: 40px; padding: 0 18px; border: 1px solid #1B2B3C; border-radius: 20px; background: #FFFFFF; color: #1B2B3C; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Abmelden</button>
+</div>
+</div>
+</header>
+
+<section style="background: #1B2B3C; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 36px 32px 40px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="max-width: 640px">
+<a href="V2Start.dc.html" style="color: #C9D2DC; font-size: 14px; text-decoration: none">← Meine Onboardings</a>
+<h1 style="margin: 12px 0 10px; font-size: 48px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF">Hej Luca, willkommen bei Nordvik.</h1>
+<p style="margin: 0; font-size: 16px; color: #C9D2DC">Verkaufsberater Küche &amp; Bad · Haus Zürich-Nord · Start am Montag, 1. Februar 2027</p>
+</div>
+<div style="background: #FFFFFF; color: #1B2B3C; border-radius: 8px; padding: 20px 22px; width: 320px; box-sizing: border-box">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #B5452B">Heute dran</p>
+<p style="margin: 4px 0 2px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Tag 1 · 5 Module</p>
+<p style="margin: 0 0 14px; font-size: 14px; color: #5B6573">Triff deinen Buddy und richte deine Systeme ein.</p>
+<a href="#tag-1" style="display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: #B5452B; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Los geht's</a>
+</div>
+</div>
+</section>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<nav aria-label="Zeitachse" style="flex: 1 1 220px; max-width: 240px; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6573">Dein Weg</p>
+<sc-for list="{{ timings }}" as="t" hint-placeholder-count="5">
+<a href="#{{ t.id }}" style="{{ t.style }}"><span style="{{ t.dotStyle }}">{{ t.mark }}</span><span style="flex: 1">{{ t.label }}</span><span style="font-size: 13px; color: #5B6573">{{ t.count }}</span></a>
+</sc-for>
+<div style="margin-top: 20px; background: #FFFFFF; border: 1px solid #E2E2DE; border-radius: 8px; padding: 16px">
+<p style="margin: 0 0 4px; font-weight: 700">Frage offen?</p>
+<p style="margin: 0 0 12px; font-size: 13px; color: #5B6573">Dein Onboarding-Agent in Claude antwortet mit Quelle.</p>
+<a href="#" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 22px; border: 1px solid #1B2B3C; font-weight: 700; font-size: 14px; text-decoration: none">Frage stellen</a>
+</div>
+</nav>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="7">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+
+<div id="tag-1" style="display: flex; align-items: baseline; gap: 12px; margin-top: 8px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">Tag 1</h2>
+<span style="font-size: 15px; color: #5B6573">Montag, 1. Februar</span>
+</div>
+
+<sc-if value="{{ showTeam }}" hint-placeholder-val="{{ true }}">
+<article style="background: #FFFFFF; border-radius: 8px; border: 1px solid #E2E2DE; overflow: hidden">
+<div style="padding: 24px 28px 4px; display: flex; align-items: flex-start; gap: 16px">
+<div style="flex: 1; min-width: 0">
+<span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 12px; background: #E7ECF2; color: #1B2B3C">Mein Team</span>
+<h3 style="margin: 10px 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Direktes Team</h3>
+<p style="margin: 0; color: #5B6573">Du kennst dein Team, deinen Buddy und weisst, wo du deinen Schichtplan findest.</p>
+</div>
+<button aria-label="Modul schliessen" style="width: 44px; height: 44px; flex: none; border: none; border-radius: 22px; background: #F2F2F0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2B3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button>
+</div>
+<div style="padding: 20px 28px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div><h4 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Dein Team Küche &amp; Bad</h4><p style="margin: 0">14 Verkaufsberaterinnen und Verkaufsberater, einige Teilzeit, geführt von Sandra Keller. Im Schichtbetrieb lernst du nicht alle in der ersten Woche kennen. Das ist normal.</p></div>
+<div><h4 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Dein Buddy</h4><p style="margin: 0">Eine erfahrene Kollegin oder ein erfahrener Kollege. Ihr arbeitet mindestens die ersten fünf Schichten zusammen. Frag alles, auch was dir «zu klein» vorkommt.</p></div>
+<div><h4 style="margin: 0 0 4px; font-size: 16px; font-weight: 700">Dein Schichtplan</h4><p style="margin: 0">In Nordnet, zwei Wochen im Voraus. Schicht tauschen: mit der Kollegin absprechen und Sandra melden.</p></div>
+</div>
+<div>
+<div style="background: #F7F7F5; border-radius: 8px; padding: 16px 18px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h4 style="margin: 0; font-size: 16px; font-weight: 700">Am ersten Tag</h4>
+<span style="font-size: 13px; color: #5B6573">{{ doneLabel }}</span>
+</div>
+<div style="height: 6px; background: #E2E2DE; border-radius: 3px; overflow: hidden; margin: 10px 0 4px"><div style="{{ barStyle }}"></div></div>
+<sc-for list="{{ checks }}" as="k" hint-placeholder-count="3">
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid #E2E2DE; font-size: 14px; cursor: pointer">
+<input type="checkbox" checked="{{ k.done }}" onChange="{{ k.toggle }}" style="width: 20px; height: 20px; accent-color: #B5452B; margin: 0; flex: none">
+<span style="{{ k.textStyle }}">{{ k.label }}</span>
+</label>
+</sc-for>
+</div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #1B2B3C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">SK</span><div style="font-size: 14px; line-height: 1.35"><strong>Sandra Keller</strong> · Abteilungsleiterin<br><span style="color: #5B6573">Schichtplan und Fragen zum Team</span></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #F4E1DA; color: #8A3220; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">B</span><div style="font-size: 14px; line-height: 1.35"><strong>Dein Buddy</strong> · Verkauf Küche &amp; Bad<br><span style="color: #5B6573">Alle Fragen im Alltag</span></div></div>
+</div>
+</div>
+</div>
+</article>
+</sc-if>
+
+<sc-for list="{{ tag1 }}" as="m" hint-placeholder-count="4">
+<article style="background: #FFFFFF; border-radius: 8px; border: 1px solid #E2E2DE; padding: 18px 28px; display: flex; align-items: center; gap: 16px">
+<span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 12px; background: #E7ECF2; color: #1B2B3C; flex: none; width: 96px; text-align: center">{{ m.cat }}</span>
+<div style="flex: 1; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">{{ m.title }}</h3>
+<p style="margin: 0; color: #5B6573; font-size: 14px">{{ m.goal }}</p>
+</div>
+<button aria-label="Modul öffnen" style="width: 44px; height: 44px; flex: none; border: none; border-radius: 22px; background: #F2F2F0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2B3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+</article>
+</sc-for>
+
+<section aria-labelledby="wen" style="margin-top: 24px">
+<h2 id="wen" style="margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Wen fragst du was?</h2>
+<p style="margin: 0 0 16px; color: #5B6573">Deine Ansprechpersonen in Zürich-Nord und in der Zentrale.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ contacts }}" as="p" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #E2E2DE; border-radius: 8px; padding: 16px 18px; display: flex; gap: 14px">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #1B2B3C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">{{ p.ini }}</span>
+<div style="min-width: 0; font-size: 14px; line-height: 1.4">
+<strong style="font-size: 15px">{{ p.name }}</strong><br><span style="color: #5B6573">{{ p.role }}</span>
+<p style="margin: 6px 0 0">{{ p.when }}</p>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'alle', done: { 0: true } }; }
+  renderVals() {
+    const cat = this.state.cat;
+    const show = (c) => cat === 'alle' || cat === c;
+    const catDefs = [['alle','Alle Themen'],['unternehmen','Unternehmen'],['fachlich','Fachlich'],['team','Mein Team'],['sicherheit','Sicherheit'],['organisation','Organisation'],['entwicklung','Entwicklung']];
+    const cats = catDefs.map(([id, label]) => {
+      const on = cat === id;
+      return { label, on, pick: () => this.setState({ cat: id }),
+        style: 'height: 40px; padding: 0 16px; border-radius: 20px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; ' + (on ? 'background: #1B2B3C; color: #FFFFFF; border: 1px solid #1B2B3C' : 'background: #FFFFFF; color: #1B2B3C; border: 1px solid #C9CDD2') };
+    });
+    const tDefs = [['vor-start','Vor dem Start','1','done'],['tag-1','Tag 1','5','now'],['woche-1','Woche 1','12',''],['monat-1','Monat 1','4',''],['monat-2-3','Monat 2–3','–','']];
+    const timings = tDefs.map(([id, label, count, s]) => ({ id, label, count,
+      mark: s === 'done' ? '✓' : '',
+      style: 'display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; ' + (s === 'now' ? 'background: #FFFFFF; font-weight: 700; box-shadow: inset 3px 0 0 #B5452B' : 'font-weight: 500'),
+      dotStyle: 'width: 22px; height: 22px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; ' + (s === 'done' ? 'background: #1B2B3C; color: #FFFFFF' : s === 'now' ? 'border: 6px solid #B5452B; box-sizing: border-box' : 'border: 2px solid #C9CDD2; box-sizing: border-box') }));
+    const labels = ['Deinen Buddy treffen und die nächsten gemeinsamen Schichten anschauen', 'Dich im Team vorstellen, das bei Schichtbeginn da ist', 'Deinen Schichtplan in Nordnet finden'];
+    const done = this.state.done;
+    const checks = labels.map((label, i) => ({ label, done: !!done[i],
+      textStyle: done[i] ? 'color: #5B6573; text-decoration: line-through' : 'color: #1B2B3C',
+      toggle: () => this.setState({ done: { ...this.state.done, [i]: !this.state.done[i] } }) }));
+    const n = checks.filter((k) => k.done).length;
+    const tag1 = [
+      { c: 'fachlich', cat: 'Fachlich', title: 'Aufgaben & Verantwortung', goal: 'Was du machst und was du in den ersten zwei Wochen noch nicht allein machst.' },
+      { c: 'fachlich', cat: 'Fachlich', title: 'IT-Systeme', goal: 'Du kannst dich in allen Systemen anmelden, die du ab Tag 1 brauchst.' },
+      { c: 'sicherheit', cat: 'Sicherheit', title: 'Notfall und Evakuation', goal: 'Du weisst, was du bei einem Alarm tust und wo der Sammelplatz ist.' },
+      { c: 'organisation', cat: 'Organisation', title: 'Zeiterfassung', goal: 'Du erfasst deine Arbeitszeit vom ersten Tag an korrekt.' }
+    ].filter((m) => show(m.c));
+    return {
+      cats, timings, checks, tag1,
+      showTeam: show('team'),
+      doneLabel: n + ' von ' + checks.length + ' erledigt',
+      barStyle: 'height: 6px; background: #B5452B; border-radius: 3px; width: ' + Math.round(n / checks.length * 100) + '%',
+      contacts: [
+        { ini: 'SK', name: 'Sandra Keller', role: 'Abteilungsleiterin Verkauf Küche & Bad', when: 'Krankmeldung (anrufen), Ferien, Korrekturen beim Stempeln, Rabatte über 5 %.' },
+        { ini: 'B', name: 'Dein Buddy', role: 'Verkauf Küche & Bad', when: 'Abläufe, Kasse, wo etwas liegt: alles im Alltag.' },
+        { ini: 'MR', name: 'Marco Rossi', role: 'Key User KI-Planungsassistent', when: 'Fragen zum Planungsassistenten oder um eine Planung zu besprechen.' },
+        { ini: 'NF', name: 'Nadia Frei', role: 'IT-Support, Zentrale', when: 'Zugänge, Passwörter oder Geräte funktionieren nicht.' },
+        { ini: 'PZ', name: 'Petra Zimmermann', role: 'HR, Personalabteilung', when: 'Lohn, Ferienguthaben, Vertrag oder Absenzen.' },
+        { ini: 'BS', name: 'Beat Schmid', role: 'Lieferung & Montage', when: 'Kundenfragen zu Lieferung, Montage oder Entsorgung.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
