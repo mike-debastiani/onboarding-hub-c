@@ -18,8 +18,9 @@ type Block = NonNullable<Module['blocks']>[number]
 type Contact = {name: string | null; email: string | null; roleName: string | null} | null
 
 /*
- * Blockierende Route statt Streaming: Die Berechtigung wird geprüft, bevor der erste Byte
- * gesendet wird. Nur so liefert ein fremdes Onboarding echten HTTP-Status 404 (SEC-02).
+ * Den HTTP-Status 404 für fremde Onboardings setzt src/proxy.ts vor dem Rendern (ENT-24).
+ * Diese Seite prüft die Berechtigung trotzdem erneut und zeigt sonst die 404-Ansicht.
+ * Blockierend, damit die Seite nicht mit einem leeren Ladezustand startet.
  */
 export const instant = false
 

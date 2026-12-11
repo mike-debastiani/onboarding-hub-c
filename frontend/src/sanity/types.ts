@@ -511,12 +511,18 @@ export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
   }> | null;
 } | null;
 
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: CAN_VIEW_ONBOARDING_QUERY
+// Query: *[_type == "person" && lower(email) == $email] | order(_createdAt asc)[0] {    "allowed": count(*[_type == "onboarding" && slug.current == $slug && status == "aktiv" && (      audience == "all" ||      (audience == "roles" && ^.role._ref in roles[]._ref) ||      (audience == "persons" && ^._id in persons[]._ref)    )]) > 0  }.allowed
+export type CAN_VIEW_ONBOARDING_QUERY_RESULT = boolean | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_type == "person" && lower(email) == $email] | order(_createdAt asc)[0] {\n    _id,\n    name,\n    "roleId": role._ref,\n    "roleName": role->name\n  }\n': PERSON_BY_EMAIL_QUERY_RESULT;
     '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  )] | order(coalesce(startDate, "9999-12-31") asc, title asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    startDate,\n    "moduleCount": count(modules)\n  }\n': VISIBLE_ONBOARDINGS_QUERY_RESULT;
     '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  ) && slug.current == $slug][0] {\n    _id,\n    title,\n    summary,\n    startDate,\n    "contactPerson": contactPerson->{name, email, "roleName": role->name},\n    modules[] {\n      _key,\n      title,\n      timing,\n      goal,\n      blocks[] {\n        _key,\n        _type,\n        _type == "textBlock" => {heading, body},\n        _type == "checklistBlock" => {title, items},\n        _type == "linkBlock" => {title, url, description},\n        _type == "contactBlock" => {reason, "person": person->{name, email, "roleName": role->name}}\n      }\n    }\n  }\n': VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "person" && lower(email) == $email] | order(_createdAt asc)[0] {\n    "allowed": count(*[_type == "onboarding" && slug.current == $slug && status == "aktiv" && (\n      audience == "all" ||\n      (audience == "roles" && ^.role._ref in roles[]._ref) ||\n      (audience == "persons" && ^._id in persons[]._ref)\n    )]) > 0\n  }.allowed\n': CAN_VIEW_ONBOARDING_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
