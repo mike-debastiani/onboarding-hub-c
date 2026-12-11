@@ -58,7 +58,7 @@ Super, das Repository ist da. Jetzt möchte ich die Webapp lokal auf meinem Rech
    - Node.js (`node --version`). Sanity Studio braucht mindestens Node 22.12, empfohlen ist die aktuelle LTS-Version.
    - npm (`npm --version`)
 3. Fehlt etwas oder ist es zu alt, installiere es für mein Betriebssystem (Mac: Homebrew oder der offizielle Installer von nodejs.org; Windows: winget oder der offizielle Installer). Sage mir vorher kurz, was du installierst, und warne mich, falls ich ein Passwort eingeben oder ein Fenster bestätigen muss. Falls nach der Installation ein Neustart des Terminals oder der App nötig ist, sage es mir.
-4. Installiere die Projekt-Abhängigkeiten mit `npm install` im Root-Ordner (das Repo ist ein Monorepo mit `frontend/` und `studio/`). Kopiere danach `frontend/.env.example` nach `frontend/.env.local` und `studio/.env.example` nach `studio/.env`. Die geheimen Werte gibt es bei Mike, nie per Chat.
+4. Installiere die Projekt-Abhängigkeiten mit `npm install` im Root-Ordner (das Repo ist ein Monorepo mit `frontend/` und `studio/`). Kopiere danach `frontend/.env.example` nach `frontend/.env.local` und `studio/.env.example` nach `studio/.env`. Die geheimen Werte gibt es bei Mike, nie per Chat. Nötig sind die Sanity-Werte und die drei Clerk-Variablen `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` und `NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in`.
 5. Starte den Entwicklungsserver mit `npm run dev` (im Hintergrund) und prüfe, dass er läuft.
 6. Öffne die App im Browser unter http://localhost:3000 bzw. sage mir genau, welche Adresse ich öffnen soll.
 7. Gib mir zum Schluss eine Erfolgsmeldung im Format:
@@ -76,6 +76,22 @@ Super, das Repository ist da. Jetzt möchte ich die Webapp lokal auf meinem Rech
 
 ---
 
+## Login in der Webapp testen
+
+Die Webapp zeigt Onboardings nur nach dem Login (Clerk, siehe ENT-18 und ENT-23). Für Tests gibt es fiktive Konten in der Clerk-Testumgebung:
+
+| Konto | Sieht |
+|---|---|
+| `luca.meier+clerk_test@nordvik.example.com` | «Verkaufsberater:in Küche & Bad», «Willkommen bei Nordvik» |
+| `lea.brunner+clerk_test@nordvik.example.com` | «Verkaufsberater:in Wohnen», «Willkommen bei Nordvik», «Persönliche Einarbeitung Lea» |
+| `unbekannt+clerk_test@nordvik.example.com` | nichts, Hinweis «kein Onboarding hinterlegt» |
+
+1. `http://localhost:3000` öffnen, E-Mail eingeben, «Fortsetzen».
+2. Als Code **424242** eingeben. Es wird kein Mail verschickt.
+3. Abmelden oben rechts.
+
+Neue Konten legt Mike in Clerk an, eine Registrierung gibt es nicht. Nach zu vielen falschen Codes sperrt Clerk das Konto für 60 Minuten.
+
 ## Hinweise
 
 - **Server beenden/neu starten:** Sage Claude einfach „Stoppe den Server" bzw. „Starte die App neu".
@@ -84,12 +100,12 @@ Super, das Repository ist da. Jetzt möchte ich die Webapp lokal auf meinem Rech
 
 ---
 
-## Schritt 5: Setup-Status auf der Startseite eintragen
+## Schritt 5: Setup-Status eintragen
 
-Wenn die App bei dir läuft, trägst du das auf der Startseite ein. Ersetze im Prompt unten `DEINNAME` durch `pia` bzw. `nithusha` (kleingeschrieben, passend zu deiner Datei in `frontend/src/data/setup-status/`).
+Wenn die App bei dir läuft, trägst du das auf der Seite `/setup-status` ein (nach dem Login, siehe oben). Ersetze im Prompt unten `DEINNAME` durch `pia` bzw. `nithusha` (kleingeschrieben, passend zu deiner Datei in `frontend/src/data/setup-status/`).
 
 ````text
-Mein Setup hat geklappt. Bitte trage das für mich auf der Startseite ein. Ich kenne mich mit Git nicht aus, erkläre bitte kurz jeden Schritt.
+Mein Setup hat geklappt. Bitte trage das für mich auf der Seite Setup-Status ein. Ich kenne mich mit Git nicht aus, erkläre bitte kurz jeden Schritt.
 
 Meine Datei: `frontend/src/data/setup-status/DEINNAME.json`
 
@@ -101,5 +117,5 @@ Meine Datei: `frontend/src/data/setup-status/DEINNAME.json`
    ✅ Datei angepasst
    ✅ Commit erstellt (Hash …)
    ✅ Push erfolgreich
-   Und erkläre mir, dass mein Name nach dem Neuladen der Startseite (http://localhost:3000) mit ✅ erscheint.
+   Und erkläre mir, dass mein Name nach dem Neuladen von http://localhost:3000/setup-status mit ✅ erscheint.
 ````

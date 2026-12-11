@@ -113,7 +113,7 @@ Testmatrix SEC-02 (Stand 11.12.2026, per MCP als Draft angelegt, Publizieren dur
 | Lea Brunner (neu) | Verkaufsberater:in Wohnen | «Onboarding Verkaufsberater:in Wohnen», «Willkommen bei Nordvik» |
 | Nadia Frei | IT-Support | «Willkommen bei Nordvik» |
 
-`audience=persons` ist noch ohne Testfall, weil ein Draft nur publizierte Personen referenzieren kann. Nach dem Publish von Lea Brunner nachholen.
+Für `audience=persons` gibt es «Persönliche Einarbeitung Lea» (nur Lea Brunner). Fehler beim Laden aus Sanity werden in `sanityFetch` bereinigt: Ins Log gehen nur Statuscode und Korrelations-ID (digest), keine Anfrage-URL mit E-Mail (REL-01).
 
 `studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example.com`), Modul- und Blockvorlagen. Import mit `npm run seed:import` (legt nur fehlende Dokumente an), erzeugt durch `studio/seed/build-seed.py`.
 
