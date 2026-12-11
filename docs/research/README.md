@@ -11,6 +11,7 @@ Ziel: Was gehört inhaltlich ins Nordvik-Onboarding, und was muss die Webapp daf
 | R7 | Wie arbeitet IKEA neue Mitarbeitende ein, und was übernehmen wir? | [05-ikea-als-vorbild.md](05-ikea-als-vorbild.md) |
 | R8 | Sind unsere Onboarding-Kategorien vollständig? (Ergänzungen mit ➕ markiert) | [06-onboarding-kategorien.md](06-onboarding-kategorien.md) |
 | R9 | Was muss die Onboarding-Anwendung können (UX, mobil, Login)? | [07-ux-der-onboarding-anwendung.md](07-ux-der-onboarding-anwendung.md) |
+| R10 | Wie sehen die Onboarding-Texte für Nordvik konkret aus? (24 Module, bereit für den Prototyp) | [08-onboarding-inhalte-nordvik.md](08-onboarding-inhalte-nordvik.md) |
 
 **Kernerkenntnisse Runde 2:**
 
