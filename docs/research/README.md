@@ -1,7 +1,27 @@
 # Desk Research: Onboarding Hub für Nordvik
 
-> Stand 11.12.2026 · Runde 1 (Desk Research, Web) · Legende: **(E)** = Evidenz mit Quelle, **(H)** = Hypothese
-> Ziel: Die offenen Annahmen A1 bis A10 aus dem [Product Brief](../product-brief.md#7-offene-annahmen) mit externen Quellen stützen oder schwächen.
+> Stand 11.12.2026 · Legende: **(E)** = Evidenz mit Quelle, **(H)** = Hypothese
+
+## Runde 2: Fokus Anwendung (IKEA als Vorbild)
+
+Ziel: Was gehört inhaltlich ins Nordvik-Onboarding, und was muss die Webapp dafür können?
+
+| # | Frage | Dokument |
+|---|---|---|
+| R7 | Wie arbeitet IKEA neue Mitarbeitende ein, und was übernehmen wir? | [05-ikea-als-vorbild.md](05-ikea-als-vorbild.md) |
+| R8 | Sind unsere Onboarding-Kategorien vollständig? (Ergänzungen mit ➕ markiert) | [06-onboarding-kategorien.md](06-onboarding-kategorien.md) |
+| R9 | Was muss die Onboarding-Anwendung können (UX, mobil, Login)? | [07-ux-der-onboarding-anwendung.md](07-ux-der-onboarding-anwendung.md) |
+
+**Kernerkenntnisse Runde 2:**
+
+1. **IKEA arbeitet mit Pre-Boarding, Buddy ab Tag 1 und 30/60/90-Gesprächen.** Das passt zu unserer Zeitachse. Es fehlen bei uns ein Modul «Vor dem Start» und feste Check-in-Gespräche.
+2. **IKEA baut KI-Training ins Onboarding ein** und schaltet fortgeschrittene KI-Tools erst danach frei. Das ist praktisch unser Nordvik-Case. KI-Tools und die KI-Richtlinie fehlen bisher in den Kategorien und sind ergänzt.
+3. **Kategorien:** Die 5 Team-Kategorien bleiben. Ergänzt wurden einzelne Themen (Kasse/Rückgabe, Arbeitssicherheit, Buddy u. a.) und eine 6. Kategorie «Entwicklung & Feedback». Alles ist in [06](06-onboarding-kategorien.md) mit ➕/✏️ markiert und begründet.
+4. **Neue auf der Fläche haben vor Tag 1 oft keine Firmen-E-Mail.** Das ist ein Kriterium für den Auth-Entscheid (Magic Link an private Adresse oder Einladungslink).
+
+## Runde 1: Annahmen A1 bis A10 (Kontext)
+
+Ziel: Die offenen Annahmen A1 bis A10 aus dem [Product Brief](../product-brief.md#7-offene-annahmen) mit externen Quellen stützen oder schwächen.
 
 ## Wie gelesen werden soll
 
@@ -9,6 +29,7 @@
   - **A** = Behörde, Gesetzestext, wissenschaftliche Studie
   - **B** = Fachverband, Beratung, grössere Umfrage mit Methodik
   - **C** = Anbieter-Blog oder Sekundärzitat ohne auffindbare Primärquelle
+  - **I** = IKEA-eigene Quelle (Selbstdarstellung, nur in Runde 2)
 - Primärquellen sind in Runde 1 **noch nicht alle geöffnet** worden. Vor dem Zitieren in Pitch oder Präsentation die Primärquelle prüfen (Spalte «geprüft» in den Detaildokumenten).
 - Desk Research ersetzt keine Interviews. Unser Case ist fiktiv, die Zahlen zeigen nur, ob das Problem in der realen Welt plausibel ist.
 
