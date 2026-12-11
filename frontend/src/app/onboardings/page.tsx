@@ -53,7 +53,7 @@ async function OnboardingList() {
                   <Link
                     href={`/onboardings/${summary.slug}`}
                     prefetch={true}
-                    className="nv-transition group grid gap-6 rounded-[var(--radius-panel)] border border-line bg-white p-6 hover:border-ink hover:shadow-[var(--shadow-float)] sm:p-8 md:grid-cols-[1fr_280px] md:items-center"
+                    className="nv-transition group grid gap-6 rounded-[var(--radius-panel)] border border-line bg-card p-6 hover:border-ink hover:shadow-[var(--shadow-float)] sm:p-8 md:grid-cols-[1fr_280px] md:items-center"
                   >
                     <span>
                       <span className="flex flex-wrap items-center gap-2 text-sm text-ink-subtle">

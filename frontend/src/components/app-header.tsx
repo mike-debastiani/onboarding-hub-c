@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import {DesktopNav, MobileNav} from './nav-links'
 import {SignOutButton} from './sign-out-button'
+import {ThemeToggle} from './theme-toggle'
 import {BrandMark} from './ui/brand'
 import {Avatar, Container} from './ui/primitives'
 
 /** Kopfzeile wie in der Vorlage: Marke links, Navigation mittig, Person und Abmelden rechts. */
 export function AppHeader({name, showNav = true}: {name?: string; showNav?: boolean}) {
   return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-white/85 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky top-0 z-30 border-b border-line/70 bg-canvas/85 backdrop-blur supports-[backdrop-filter]:bg-canvas/75">
       <Container className="relative flex h-16 items-center justify-between gap-3">
         <Link href="/" aria-label="Nordvik Onboarding, zur Übersicht" className="inline-flex min-h-11 items-center rounded-lg text-ink">
           <BrandMark />
@@ -20,6 +21,7 @@ export function AppHeader({name, showNav = true}: {name?: string; showNav?: bool
         )}
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {name && (
             <span className="hidden items-center gap-2 text-sm text-ink-muted lg:inline-flex">
               <Avatar name={name} size="sm" />

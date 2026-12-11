@@ -39,6 +39,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-29 | Videos werden verlinkt, nicht eingebettet, mit Transkript | Webapp | 11.12.2026 | gilt | CMS-09, PRI-01, A11Y-01 |
 | ENT-30 | Logo von Pia in Webapp und Studio, Wortmarke als Text in Nunito Sans | Webapp | 11.12.2026 | gilt | UX-05, A11Y-03 |
 | ENT-31 | Design-System als verbindliche Styling-Guidelines, Abweichungen nur mit Hinweis | Webapp | 11.12.2026 | gilt | UX-01, A11Y-03, ENT-27 |
+| ENT-32 | Hell und Dunkel mit Umschalter, Farben als CSS-Variablen | Webapp | 11.12.2026 | gilt, ändert ENT-27 und ENT-31 | UX-06, A11Y-03 |
 
 ## Repo und Werkzeuge
 
@@ -349,4 +350,16 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 - **Kontext:** Das Frontend-Design (ENT-27, ENT-30) ist abgenommen. Mehrere Personen und Agenten arbeiten parallel am Frontend, und [layout-ideen.md](../layout-ideen.md) sammelt weitere Vorschläge (z. B. Farbrichtung, Bilder). Ohne feste Regeln driftet das Erscheinungsbild auseinander.
 - **Entscheid:** [design-system.md](../design/design-system.md) ist verbindlich. Änderungen sind erlaubt, aber nie stillschweigend: Vor der Umsetzung wird auf die Abweichung hingewiesen (betroffene Regel oder Token, Änderung, Grund), danach werden Dokument, `globals.css` und dieses Log nachgeführt. Die Regel steht auch in `CLAUDE.md`, damit Claude in jeder Session darauf achtet.
 - **Konsequenzen:** Vorschläge aus layout-ideen.md, die vom Design-System abweichen (z. B. Off-White statt Weiss, neue Akzentfarben, Fotos), brauchen einen Entscheid und ein Update des Design-Systems, bevor sie umgesetzt werden.
+
+### ENT-32 · Hell und Dunkel mit Umschalter
+
+- **Kontext:** Mike möchte einen Dark Mode mit Icon-Button. Das verbindliche Design-System (ENT-31) kannte nur hell, und [layout-ideen.md](../layout-ideen.md) empfahl «immer hell». Der Hinweis auf die Abweichung erfolgte vor der Umsetzung (11.12.2026).
+- **Entscheid:**
+  - Alle Farb-Tokens werden CSS-Variablen (`--nv-*`) mit Werten für hell (`:root`) und dunkel (`.dark`). Tailwind liest sie über `@theme inline`, Komponenten nutzen nur Tokens. Neue Tokens: `card` (Kartenfläche), `night` und `on-night` (dunkle Akzentflächen in beiden Modi).
+  - Farbkonzept dunkel: neutrale Zinc-Töne, drei Ebenen (Hintergrund `#111113`, Sektion `#18181b`, Karte `#1e1e22`), aufgehellte Akzente. Alle Textpaare ≥ 4.5:1, UI-Ränder ≥ 3:1 (Tabelle im [Design-System](../design/design-system.md#dark-mode-ent-32)).
+  - Umschalter `ThemeToggle` im Header und auf der Login-Seite. Ohne Wahl gilt die Systemeinstellung. Die Wahl liegt nur im `localStorage`, ein Skript (`next/script`, `beforeInteractive`) setzt die Klasse vor dem ersten Zeichnen.
+- **Begründung:**
+  - `localStorage` statt Cookie oder Clerk: keine Personendaten auf dem Server (PRI-01), keine Auswirkung auf Cache oder Sichtbarkeit (ENT-20), funktioniert auch auf der Login-Seite.
+  - Systemeinstellung als Standard respektiert die Wahl der Person (WCAG-Empfehlung, Lesbarkeit bei wenig Licht in der Filiale) (H).
+- **Konsequenzen:** Jede Frontend-Änderung wird in beiden Modi geprüft (Regel 6 im Design-System). `bg-white`, `text-white` und `zinc-*` sind im App-Code nicht mehr erlaubt.
 

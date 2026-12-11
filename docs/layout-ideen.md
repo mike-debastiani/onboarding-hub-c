@@ -18,7 +18,7 @@ Legende: **Grundidee** = von Pia eingebracht · **➕ Ergänzung** = Vorschlag d
 | 3 | Sollen Videos und Quiz funktionieren? | **Ja** | CMS-08 (heute Deferred) wird für `video` und `quiz` vorgezogen; Untertitel für Videos (A11Y-08) |
 | 4 | Woher kommen die Bilder? | **KI-generiert** | Kennzeichnung und Prompt-Vorlage siehe [Abschnitt 3](#3--bilder-und-vorbild) |
 | 5 | Farbrichtung | **Vorgeschlagene Richtung** (Off-White, Anthrazit, Nordsee-Blau, Salbeigrün, Sand) | Kontraste prüfen, als Tokens ins Design Manual |
-| 6 | Dunkelmodus | noch offen | Empfehlung: immer hell |
+| 6 | Dunkelmodus | **Entschieden:** hell und dunkel mit Umschalter, Standard = Systemeinstellung ([ENT-32](konzept/06-entscheidungen.md#ent-32--hell-und-dunkel-mit-umschalter)) | Farbkonzept im [Design-System](design/design-system.md#dark-mode-ent-32) |
 | 7 | Logo | **Neu gestalten** | Entwurf unter [`docs/design/logo/`](design/logo/), siehe [Abschnitt 6](#6--logo) |
 
 > **Hinweis (ENT-31):** Das Design-System [design-system.md](design/design-system.md) ist verbindlich. Ideen hier, die davon abweichen (z. B. Farbrichtung, Bilder), brauchen einen Entscheid und ein Update des Design-Systems vor der Umsetzung.

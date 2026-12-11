@@ -1,15 +1,16 @@
 # Design-System Nordvik Onboarding (verbindlich)
 
-> Stand 11.12.2026 · **Status: verbindliche Styling-Guidelines** ([ENT-31](../konzept/06-entscheidungen.md#ent-31--design-system-als-verbindliche-styling-guidelines)) · Bezug: UX-01, UX-04, A11Y-03, A11Y-07, [ENT-27](../konzept/06-entscheidungen.md#ent-27--gestaltung-angelehnt-an-eine-framer-vorlage), [ENT-30](../konzept/06-entscheidungen.md#ent-30--logo-von-pia-in-webapp-und-studio)
+> Stand 11.12.2026 · **Status: verbindliche Styling-Guidelines** ([ENT-31](../konzept/06-entscheidungen.md#ent-31--design-system-als-verbindliche-styling-guidelines)) · Bezug: UX-01, UX-04, A11Y-03, A11Y-07, [ENT-27](../konzept/06-entscheidungen.md#ent-27--gestaltung-angelehnt-an-eine-framer-vorlage), [ENT-30](../konzept/06-entscheidungen.md#ent-30--logo-von-pia-in-webapp-und-studio), [ENT-32](../konzept/06-entscheidungen.md#ent-32--hell-und-dunkel-mit-umschalter)
 > Umsetzung: `frontend/src/app/globals.css` (Tokens als Tailwind-Theme) und `frontend/src/components/ui/`
 
 ## Verbindlichkeit und Änderungen
 
-Dieses Dokument beschreibt den Stand des Frontends nach PR #16 und dem Logo (ENT-30). Es gilt für jede Änderung an der Webapp, auch für Vorschläge aus [layout-ideen.md](../layout-ideen.md).
+Dieses Dokument beschreibt den Stand des Frontends nach PR #16, dem Logo (ENT-30) und dem Dark Mode (ENT-32). Es gilt für jede Änderung an der Webapp, auch für Vorschläge aus [layout-ideen.md](../layout-ideen.md).
 
 **Regeln für alle (Menschen und Claude):**
 
-1. **Nur Tokens verwenden.** Farben, Radien, Schatten und Schriften kommen aus `globals.css` (`text-ink`, `bg-surface`, `rounded-[var(--radius-card)]` usw.). Keine neuen Hex-Werte, keine neuen Schriften, keine neuen Radien direkt im Code.
+1. **Nur Tokens verwenden.** Farben, Radien, Schatten und Schriften kommen aus `globals.css` (`text-ink`, `bg-surface`, `rounded-[var(--radius-card)]` usw.). Keine neuen Hex-Werte, keine neuen Schriften, keine neuen Radien direkt im Code. **Kein `bg-white`, `text-white` oder `zinc-*`:** Diese wechseln nicht mit dem Modus. Flächen sind `bg-card`, `bg-canvas` oder `bg-surface`, dunkle Akzentflächen `bg-night` mit `text-on-night`.
+6. **Jede Änderung in beiden Modi prüfen** (hell und dunkel, 375 und 1440 px).
 2. **Bestehende Komponenten zuerst.** Buttons, Karten, Titel, Badges, Fortschritt und Zustände aus `components/ui/` und `components/states.tsx` verwenden, nicht nachbauen.
 3. **Muster beibehalten:** Serif nur für Headlines und Kennzahlen, Geist für alles andere. Zweifarbige Seitentitel (zweite Zeile grau). Pillen-Buttons ≥ 44 px. Karten flach mit 1-px-Linie. Verläufe nur dekorativ.
 4. **Barrierefreiheit ist nicht verhandelbar:** Kontraste aus der Farbtabelle, Status nie nur über Farbe, echte Formularelemente, Fokus sichtbar (Abschnitt «Barrierefreiheit»).
@@ -56,6 +57,7 @@ Entwurf von Pia ([layout-ideen.md, Abschnitt 6](../layout-ideen.md#6--logo)), Qu
 | Studio | Workspace-Icon `studio/components/NordvikIcon.tsx` |
 
 - Logo-Farben (`brand-*`) gelten **nur für das Logo**, nicht für UI-Elemente. UI-Akzent bleibt `accent`.
+- Im Dark Mode wird das Haus heller (`#8fb0cc`) und die Wortmarke hell (`#ececee`), Salbeigrün bleibt.
 - Salbeigrün hat auf Weiss nur 2.5:1. Das ist im Logo erlaubt (WCAG 1.4.11 nimmt Logos aus), darf aber nie Text oder Bedienelemente einfärben.
 - Mindestgrösse Signet 20 px, Schutzraum rundum ½ Signetbreite. Nicht verzerren, nicht umfärben, nicht auf dunklen Flächen ohne weissen Grund.
 
@@ -77,6 +79,39 @@ Entwurf von Pia ([layout-ideen.md, Abschnitt 6](../layout-ideen.md#6--logo)), Qu
 | `warm` | `#9a3b22` auf `#fbeee8` | Hinweise, Termine | 6.1:1 |
 | `ink-on-dark-muted` | `#a1a1aa` | Sekundärtext auf `ink` | 6.9:1 |
 | `brand-blue`, `brand-sage`, `brand-ink` | `#3e5c76`, `#8fa98f`, `#2b2b2b` | nur Logo (ENT-30) | siehe Abschnitt Logo |
+| `card` | `#ffffff` | Karten, Eingaben, Buttons «secondary» | – |
+| `night` | `#18181b` | dunkle Akzentflächen (Fortschrittskarte, Video, Meilenstein), in beiden Modi dunkel | Text `on-night` `#ffffff` 17.7:1 |
+
+### Dark Mode (ENT-32)
+
+Alle Farben oben sind CSS-Variablen (`--nv-*`) in `:root` (hell) und `.dark` (dunkel). Tailwind liest sie über `@theme inline`, darum wechseln alle Utilities automatisch. Die Klasse `dark` auf `<html>` setzt ein Skript vor dem ersten Zeichnen (`lib/theme.ts`), damit nichts aufblitzt. Ohne eigene Wahl folgt die Seite der Systemeinstellung, die Wahl liegt nur im `localStorage` (`nv-theme`).
+
+**Farbkonzept:** neutrale Zinc-Töne wie im hellen Modus, kein Blaustich. Drei Ebenen von dunkel nach hell: Hintergrund, Sektion, Karte. Text hell, Akzente aufgehellt, damit sie auf Dunkel AA erreichen. Weiche Verläufe in gedämpften Nordvik-Tönen. Primäre Buttons werden zur hellen Pille mit dunklem Text.
+
+| Token | Hell | Dunkel | Kontrast dunkel |
+|---|---|---|---|
+| `canvas` (Hintergrund) | `#ffffff` | `#111113` | – |
+| `surface` (Sektionen) | `#f7f7f8` | `#18181b` | – |
+| `card` (Karten) | `#ffffff` | `#1e1e22` | – |
+| `surface-strong` | `#efeff1` | `#2a2a2f` | – |
+| `night` (dunkle Akzentfläche) | `#18181b` | `#1a1a1e` + 1-px-Linie | – |
+| `ink` | `#18181b` | `#f4f4f5` | 17.2 auf `canvas`, 15.1 auf `card` |
+| `ink-muted` | `#52525b` | `#b4b4bc` | 9.2 auf `canvas`, 8.1 auf `card` |
+| `ink-subtle` | `#71717a` | `#90909a` | 6.0 auf `canvas`, 5.3 auf `card` |
+| `line` | `#e4e4e7` | `#2e2e33` | dekorativ |
+| `line-strong` | `#8a8a94` | `#6e6e78` | 3.7 auf `canvas`, 3.3 auf `card` (UI ≥ 3) |
+| `accent` | `#2f6b4f` | `#6cc095` | 8.6 auf `canvas`, 7.6 auf `card` |
+| `accent-strong` auf `accent-soft` | `#1f4a36` auf `#e7efe9` | `#a8dcc0` auf `#15291f` | 10.0 |
+| `warm` auf `warm-soft` | `#9a3b22` auf `#fbeee8` | `#f2a68c` auf `#2c1912` | 8.5 |
+| `danger` auf `danger-soft` | `#a1271b` auf `#fdecea` | `#f39a90` auf `#2e1614` | 7.9 |
+| `brand-blue` (Logo) | `#3e5c76` | `#8fb0cc` | 8.3 |
+| `brand-ink` (Wortmarke) | `#2b2b2b` | `#ececee` | 16.0 |
+
+- Text auf `accent`, `danger` oder `ink` als Fläche ist `text-canvas` (hell: weiss, dunkel: fast schwarz), Kontrast ≥ 8.6.
+- Schatten sind im Dark Mode dunkler, der weisse Ring wird zur feinen Linie.
+- Umschalter: `ThemeToggle` (`components/theme-toggle.tsx`) im Header und auf der Login-Seite. Toggle-Button nach WAI-ARIA APG: Name «Dunkles Design», Zustand über `aria-pressed`, 44 px.
+- Clerk übernimmt die Farben über CSS-Variablen in `lib/clerk-appearance.ts`.
+- Nicht umgeschaltet: Favicon und Studio-Icon (Signet auf weissem Grund bzw. Studio-eigenes Theme).
 
 Fokus: 2 px `accent`, Offset 2 px, auf dunklen Flächen weiss. Status wie «erledigt» nie nur über Farbe: immer Häkchen-Icon und Text (A11Y-03).
 
@@ -121,6 +156,7 @@ Schriftgrössen in `rem`, damit Zoom bis 200 % funktioniert (A11Y-05).
 | Blöcke | `components/blocks/*` | je Blocktyp eine Darstellung, siehe [Blockkatalog](../research/onboarding-content.md#blockkatalog) |
 | Zustände | `components/states.tsx` | Laden (Skeleton), leer, Fehler, nicht zugeordnet, 404 |
 | Clerk-Login | `lib/clerk-appearance.ts` | Karte 24 px, Serif-Titel, Pillen-Button |
+| `ThemeToggle` | `components/theme-toggle.tsx` | Umschalter Hell/Dunkel (ENT-32) |
 
 ## Barrierefreiheit (WCAG 2.2 AA)
 

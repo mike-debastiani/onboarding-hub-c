@@ -1,50 +1,118 @@
 @import "tailwindcss";
 
 /*
- * Design-Tokens Nordvik Onboarding (docs/design/design-system.md, ENT-27).
+ * Design-Tokens Nordvik Onboarding (docs/design/design-system.md, ENT-27, ENT-32).
  * Stil angelehnt an eine Framer-Vorlage: Serif-Headlines, Zinc-Neutrale, Pillen, grosse Radien.
- * Kontraste sind im Design-System dokumentiert (A11Y-03).
+ * Hell und dunkel: Die Werte stehen als --nv-* in :root und .dark, Tailwind liest sie über
+ * @theme inline. Kontraste sind im Design-System dokumentiert (A11Y-03).
  */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-hedvig), ui-serif, Georgia, serif;
   --font-brand: var(--font-nunito), 'Nunito Sans', ui-sans-serif, sans-serif;
 
   /* Logo (ENT-30): nur im Logo verwenden, nicht als UI-Farben */
-  --color-brand-blue: #3e5c76;
-  --color-brand-sage: #8fa98f;
-  --color-brand-ink: #2b2b2b;
+  --color-brand-blue: var(--nv-brand-blue);
+  --color-brand-sage: var(--nv-brand-sage);
+  --color-brand-ink: var(--nv-brand-ink);
 
-  --color-ink: #18181b;
-  --color-ink-muted: #52525b;
-  --color-ink-subtle: #71717a;
+  /* Text und Flächen, wechseln mit dem Modus */
+  --color-ink: var(--nv-ink);
+  --color-ink-muted: var(--nv-ink-muted);
+  --color-ink-subtle: var(--nv-ink-subtle);
+  --color-line: var(--nv-line);
+  --color-line-strong: var(--nv-line-strong);
+  --color-canvas: var(--nv-canvas);
+  --color-surface: var(--nv-surface);
+  --color-surface-strong: var(--nv-surface-strong);
+  --color-card: var(--nv-card);
+  --color-accent: var(--nv-accent);
+  --color-accent-strong: var(--nv-accent-strong);
+  --color-accent-soft: var(--nv-accent-soft);
+  --color-warm: var(--nv-warm);
+  --color-warm-soft: var(--nv-warm-soft);
+  --color-danger: var(--nv-danger);
+  --color-danger-soft: var(--nv-danger-soft);
+
+  /* Dunkle Akzentflächen («Nacht»), in beiden Modi dunkel */
+  --color-night: var(--nv-night);
+  --color-on-night: #ffffff;
   --color-ink-on-dark-muted: #a1a1aa;
-  --color-line: #e4e4e7;
-  --color-line-strong: #8a8a94;
-  --color-surface: #f7f7f8;
-  --color-surface-strong: #efeff1;
-  --color-canvas: #ffffff;
-  --color-dark-card: #27272a;
-  --color-accent: #2f6b4f;
-  --color-accent-strong: #1f4a36;
-  --color-accent-soft: #e7efe9;
-  --color-warm: #9a3b22;
-  --color-warm-soft: #fbeee8;
-  --color-danger: #a1271b;
-  --color-danger-soft: #fdecea;
 
   --radius-sm: 10px;
   --radius-card: 16px;
   --radius-panel: 24px;
   --radius-section: 32px;
 
-  --shadow-button: 0 4px 8px rgb(0 0 0 / 0.15);
-  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 26px -6px rgb(0 0 0 / 0.1);
-  --shadow-ring: 0 0 0 6px rgb(255 255 255 / 0.5);
+  --shadow-button: var(--nv-shadow-button);
+  --shadow-float: var(--nv-shadow-float);
+  --shadow-ring: var(--nv-shadow-ring);
 }
 
+/* Hell (Standard) */
 :root {
   color-scheme: light;
+  --nv-ink: #18181b;
+  --nv-ink-muted: #52525b;
+  --nv-ink-subtle: #71717a;
+  --nv-line: #e4e4e7;
+  --nv-line-strong: #8a8a94;
+  --nv-canvas: #ffffff;
+  --nv-surface: #f7f7f8;
+  --nv-surface-strong: #efeff1;
+  --nv-card: #ffffff;
+  --nv-accent: #2f6b4f;
+  --nv-accent-strong: #1f4a36;
+  --nv-accent-soft: #e7efe9;
+  --nv-warm: #9a3b22;
+  --nv-warm-soft: #fbeee8;
+  --nv-danger: #a1271b;
+  --nv-danger-soft: #fdecea;
+  --nv-night: #18181b;
+  --nv-brand-blue: #3e5c76;
+  --nv-brand-sage: #8fa98f;
+  --nv-brand-ink: #2b2b2b;
+  --nv-shadow-button: 0 4px 8px rgb(0 0 0 / 0.15);
+  --nv-shadow-float: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 26px -6px rgb(0 0 0 / 0.1);
+  --nv-shadow-ring: 0 0 0 6px rgb(255 255 255 / 0.5);
+  --nv-gradient-base: #f3f1ee;
+  --nv-gradient-a: rgb(222 203 176 / 0.75);
+  --nv-gradient-b: rgb(168 196 214 / 0.7);
+  --nv-gradient-c: rgb(176 204 186 / 0.75);
+}
+
+/* Dunkel (ENT-32): neutrale Zinc-Töne, Text hell, Akzente aufgehellt. Kontraste im Design-System. */
+.dark {
+  color-scheme: dark;
+  --nv-ink: #f4f4f5;
+  --nv-ink-muted: #b4b4bc;
+  --nv-ink-subtle: #90909a;
+  --nv-line: #2e2e33;
+  --nv-line-strong: #6e6e78;
+  --nv-canvas: #111113;
+  --nv-surface: #18181b;
+  --nv-surface-strong: #2a2a2f;
+  --nv-card: #1e1e22;
+  --nv-accent: #6cc095;
+  --nv-accent-strong: #a8dcc0;
+  --nv-accent-soft: #15291f;
+  --nv-warm: #f2a68c;
+  --nv-warm-soft: #2c1912;
+  --nv-danger: #f39a90;
+  --nv-danger-soft: #2e1614;
+  --nv-night: #1a1a1e;
+  --nv-brand-blue: #8fb0cc;
+  --nv-brand-sage: #8fa98f;
+  --nv-brand-ink: #ececee;
+  --nv-shadow-button: 0 4px 10px rgb(0 0 0 / 0.5);
+  --nv-shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
+  --nv-shadow-ring: 0 0 0 1px rgb(255 255 255 / 0.08);
+  --nv-gradient-base: #16161a;
+  --nv-gradient-a: rgb(120 98 70 / 0.35);
+  --nv-gradient-b: rgb(62 92 118 / 0.45);
+  --nv-gradient-c: rgb(64 104 82 / 0.35);
 }
 
 html {
@@ -79,16 +147,21 @@ body {
 /* Dekorative Verläufe als eigene Bildsprache (keine Bilder der Vorlage) */
 .nv-gradient {
   background:
-    radial-gradient(60% 80% at 15% 20%, rgb(222 203 176 / 0.75), transparent 70%),
-    radial-gradient(50% 70% at 85% 30%, rgb(168 196 214 / 0.7), transparent 70%),
-    radial-gradient(60% 80% at 60% 100%, rgb(176 204 186 / 0.75), transparent 70%),
-    #f3f1ee;
+    radial-gradient(60% 80% at 15% 20%, var(--nv-gradient-a), transparent 70%),
+    radial-gradient(50% 70% at 85% 30%, var(--nv-gradient-b), transparent 70%),
+    radial-gradient(60% 80% at 60% 100%, var(--nv-gradient-c), transparent 70%),
+    var(--nv-gradient-base);
 }
 .nv-gradient-dark {
   background:
     radial-gradient(70% 90% at 0% 0%, rgb(47 107 79 / 0.55), transparent 70%),
     radial-gradient(60% 80% at 100% 100%, rgb(154 59 34 / 0.35), transparent 70%),
-    #18181b;
+    var(--nv-night);
+}
+/* Dunkle Flächen heben sich im Dark Mode mit einer feinen Linie vom Hintergrund ab */
+.dark .nv-gradient-dark,
+.dark .bg-night {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
 /* <details> ohne Standard-Dreieck, eigenes Plus-Icon */

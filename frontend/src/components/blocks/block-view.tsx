@@ -103,7 +103,7 @@ export function BlockView({block, context}: {block: Block; context: Context}) {
                 rel="noopener noreferrer"
                 className="nv-transition group relative flex aspect-video w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl nv-gradient sm:w-56"
               >
-                <span className="nv-transition inline-flex size-14 items-center justify-center rounded-full bg-white text-ink shadow-[var(--shadow-ring)] group-hover:scale-105">
+                <span className="nv-transition inline-flex size-14 items-center justify-center rounded-full bg-on-night text-night shadow-[var(--shadow-ring)] group-hover:scale-105">
                   <IconPlay size={22} />
                 </span>
                 <span className="sr-only">Video «{block.title}» abspielen (öffnet in neuem Tab)</span>
@@ -113,13 +113,13 @@ export function BlockView({block, context}: {block: Block; context: Context}) {
               <p className="inline-flex items-center gap-1.5 text-sm text-ink-on-dark-muted">
                 <IconPlay size={14} /> Video{block.durationMinutes ? ` · ${block.durationMinutes} Min.` : ''}
               </p>
-              <h4 className="font-display mt-1 text-[1.5rem] text-white">{block.title}</h4>
+              <h4 className="font-display mt-1 text-[1.5rem] text-on-night">{block.title}</h4>
               {block.description && <p className="mt-2 text-ink-on-dark-muted">{block.description}</p>}
             </div>
           </div>
           {block.transcript && (
-            <details className="group mt-5 rounded-2xl bg-white/5 px-4">
-              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-medium text-white">
+            <details className="group mt-5 rounded-2xl bg-on-night/5 px-4">
+              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-medium text-on-night">
                 Transkript lesen
                 <IconPlus className="transition-transform group-open:rotate-45" />
               </summary>
@@ -151,7 +151,7 @@ export function BlockView({block, context}: {block: Block; context: Context}) {
                 <ol className="mt-2 grid gap-2 text-sm text-ink-muted">
                   {block.firstSteps.map((step, index) => (
                     <li key={index} className="flex gap-2.5">
-                      <span aria-hidden="true" className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-medium text-ink">
+                      <span aria-hidden="true" className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-on-night text-xs font-medium text-night">
                         {index + 1}
                       </span>
                       <span className="pt-0.5">{step}</span>
@@ -250,15 +250,15 @@ export function BlockView({block, context}: {block: Block; context: Context}) {
               {date ? ` · ${formatShortDate(date)}` : ''}
             </p>
           </div>
-          <h4 className="font-display mt-2 text-[1.625rem] text-white">{block.title}</h4>
+          <h4 className="font-display mt-2 text-[1.625rem] text-on-night">{block.title}</h4>
           {block.description && <p className="mt-2 text-ink-on-dark-muted">{block.description}</p>}
           {block.criteria && block.criteria.length > 0 && (
             <>
-              <p className="mt-5 text-sm font-medium text-white">Daran erkennst du, dass du es geschafft hast</p>
+              <p className="mt-5 text-sm font-medium text-on-night">Daran erkennst du, dass du es geschafft hast</p>
               <ul className="mt-2 grid gap-2">
                 {block.criteria.map((criterion, index) => (
                   <li key={index} className="flex gap-2.5 text-ink-on-dark-muted">
-                    <IconCheck size={18} className="mt-0.5 shrink-0 text-white" />
+                    <IconCheck size={18} className="mt-0.5 shrink-0 text-on-night" />
                     {criterion}
                   </li>
                 ))}
@@ -326,7 +326,7 @@ export function BlockView({block, context}: {block: Block; context: Context}) {
           </BlockHeading>
           <div className="mt-4 grid gap-2">
             {block.items?.map((item) => (
-              <details key={item._key} className="group rounded-2xl bg-white px-4 sm:px-5">
+              <details key={item._key} className="group rounded-2xl bg-card px-4 sm:px-5">
                 <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 font-medium text-ink">
                   {item.question}
                   <IconPlus className="shrink-0 text-ink-muted transition-transform group-open:rotate-45" />
@@ -342,7 +342,7 @@ export function BlockView({block, context}: {block: Block; context: Context}) {
       return (
         <figure className="relative overflow-hidden rounded-[var(--radius-card)] nv-gradient p-6 sm:p-8">
           {block.value && (
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-sm font-medium text-ink">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-card/70 px-3 py-1 text-sm font-medium text-ink">
               <IconQuote size={14} /> {block.value}
             </p>
           )}
@@ -392,9 +392,9 @@ function BlockFrame({
   accent?: boolean
 }) {
   const tones = {
-    plain: 'border border-line bg-white',
+    plain: 'border border-line bg-card',
     surface: 'bg-surface',
-    dark: 'on-dark nv-gradient-dark text-white',
+    dark: 'on-dark nv-gradient-dark text-on-night',
   }
   return (
     <div className={`rounded-[var(--radius-card)] p-5 sm:p-6 ${tones[tone]} ${accent ? 'border-l-4 border-l-warm' : ''}`}>
@@ -433,7 +433,7 @@ function ExternalCard({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`nv-transition group flex h-full items-start gap-3 rounded-2xl border border-line bg-white hover:border-ink ${compact ? 'p-3.5' : 'p-4 sm:p-5'}`}
+      className={`nv-transition group flex h-full items-start gap-3 rounded-2xl border border-line bg-card hover:border-ink ${compact ? 'p-3.5' : 'p-4 sm:p-5'}`}
     >
       <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface text-ink">{icon}</span>
       <span className="min-w-0 flex-1">
@@ -494,17 +494,17 @@ export function PersonLine({person, relation}: {person: PersonRef; relation?: st
 export function DateTile({date, day}: {date: string | null; day: number | null}) {
   const parsed = date ? new Date(`${date}T00:00:00Z`) : null
   return (
-    <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-ink py-2.5 text-white">
+    <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-ink py-2.5 text-canvas">
       {parsed ? (
         <>
-          <span className="text-xs uppercase tracking-wide text-ink-on-dark-muted">
+          <span className="text-xs uppercase tracking-wide text-canvas/70">
             {new Intl.DateTimeFormat('de-CH', {month: 'short', timeZone: 'UTC'}).format(parsed)}
           </span>
           <span className="font-display text-[1.75rem] leading-none">{parsed.getUTCDate()}</span>
         </>
       ) : (
         <>
-          <span className="text-xs text-ink-on-dark-muted">Tag</span>
+          <span className="text-xs text-canvas/70">Tag</span>
           <span className="font-display text-[1.75rem] leading-none">{day ?? '–'}</span>
         </>
       )}

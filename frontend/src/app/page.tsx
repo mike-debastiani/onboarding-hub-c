@@ -80,7 +80,7 @@ async function Dashboard() {
                     <ButtonLink href={nextStep.href}>
                       Weitermachen <IconArrowRight size={16} />
                     </ButtonLink>
-                    <ButtonLink href="/onboardings" variant="inverse">
+                    <ButtonLink href="/onboardings" variant="secondary">
                       Alle Onboardings
                     </ButtonLink>
                   </div>
@@ -88,7 +88,7 @@ async function Dashboard() {
               </div>
 
               {/* Gesamtfortschritt als dunkle Karte mit Ring */}
-              <div className="on-dark rounded-[var(--radius-panel)] bg-ink p-6 text-white shadow-[var(--shadow-ring)] sm:p-7">
+              <div className="on-dark rounded-[var(--radius-panel)] bg-night p-6 text-on-night shadow-[var(--shadow-ring)] sm:p-7">
                 <div className="flex items-center gap-5">
                   <ProgressRing done={done} total={total} label="Gesamtfortschritt über alle Onboardings" />
                   <div>
@@ -102,7 +102,7 @@ async function Dashboard() {
                 {nextMilestone && (
                   <Link
                     href={nextMilestone.href}
-                    className="nv-transition mt-6 flex items-center gap-3 rounded-2xl bg-white/10 p-4 hover:bg-white/15"
+                    className="nv-transition mt-6 flex items-center gap-3 rounded-2xl bg-on-night/10 p-4 hover:bg-on-night/15"
                   >
                     <IconTarget size={20} className="shrink-0" />
                     <span className="min-w-0 flex-1">
@@ -146,12 +146,12 @@ async function Dashboard() {
                     <Link
                       href={step.href}
                       className={`nv-transition group flex items-center gap-4 rounded-[var(--radius-card)] p-4 sm:p-5 ${
-                        index === 0 ? 'on-dark nv-gradient-dark text-white' : 'border border-line bg-white hover:border-ink'
+                        index === 0 ? 'on-dark nv-gradient-dark text-on-night' : 'border border-line bg-card hover:border-ink'
                       }`}
                     >
                       <span
                         className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-medium ${
-                          index === 0 ? 'bg-white text-ink' : 'bg-surface-strong text-ink'
+                          index === 0 ? 'bg-on-night text-night' : 'bg-surface-strong text-ink'
                         }`}
                       >
                         {index + 1}
@@ -188,7 +188,7 @@ async function Dashboard() {
               <ul className="mt-5 grid grid-cols-1 gap-3">
                 {week.map((entry) => (
                   <li key={entry.key}>
-                    <Link href={entry.href} className="nv-transition flex gap-4 rounded-[var(--radius-card)] border border-line bg-white p-3.5 hover:border-ink">
+                    <Link href={entry.href} className="nv-transition flex gap-4 rounded-[var(--radius-card)] border border-line bg-card p-3.5 hover:border-ink">
                       <DateTile date={entry.date} day={null} />
                       <span className="min-w-0 flex-1 self-center">
                         <span className="flex flex-wrap items-center gap-2 text-sm text-ink-subtle">
@@ -230,7 +230,7 @@ async function Dashboard() {
                 <li key={summary.id}>
                   <Link
                     href={`/onboardings/${summary.slug}`}
-                    className="nv-transition group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-5 hover:border-ink hover:shadow-[var(--shadow-float)] sm:p-6"
+                    className="nv-transition group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-card p-5 hover:border-ink hover:shadow-[var(--shadow-float)] sm:p-6"
                   >
                     <span className="text-sm text-ink-subtle">
                       {summary.startDate ? `Start ${formatDate(summary.startDate)}` : 'Für alle bei Nordvik'}
@@ -319,7 +319,7 @@ async function Dashboard() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="nv-transition flex min-h-14 items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 hover:border-ink"
+                      className="nv-transition flex min-h-14 items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 hover:border-ink"
                     >
                       <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface">
                         {link.kind === 'tool' ? <IconFlag size={16} /> : <IconBook size={16} />}

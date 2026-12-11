@@ -45,7 +45,7 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 | `docs/knowledge-base.md` | Notion-Wissensbasis: Link, Aufbau, Eigenschaften, Regeln für die Agenten, Pflegeregeln |
 | `docs/research/` | Desk Research zu den Annahmen A1 bis A10: Onboarding im Detailhandel, KI-Assistenten, Recht und Datenschutz, Wettbewerb |
 | `docs/research/onboarding-content.md` | Was gute Onboardings ausmacht, Blockkatalog (13 Typen) mit Begründung |
-| `docs/design/design-system.md` | **Verbindliche Styling-Guidelines**: Tokens, Logo, Komponenten, A11y-Regeln (ENT-27, ENT-30, ENT-31) |
+| `docs/design/design-system.md` | **Verbindliche Styling-Guidelines**: Tokens hell/dunkel, Logo, Komponenten, A11y-Regeln (ENT-27, ENT-30, ENT-31, ENT-32) |
 | `docs/testing/kb-testszenarien.md` | Testfragen mit erwarteter Quelle, bewusste Lücken (AST-02, AST-03, QA-04) |
 | `docs/layout-ideen.md` | Ideensammlung Layout: Fortschritt, nordischer Stil, Bilder, Lerncontent, offene Fragen (noch nicht entschieden) |
 | `docs/team-setup.md` | Lokales Setup für das Team, Login-Testkonten (Code 424242) |

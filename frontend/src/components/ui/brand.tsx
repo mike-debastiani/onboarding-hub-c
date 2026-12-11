@@ -6,8 +6,11 @@
  * Screenreader «Nordvik Onboarding» lesen.
  */
 
-const BLUE = '#3E5C76' // Nordsee-Blau, 7.0:1 auf Weiss
-const SAGE = '#8FA98F' // Salbeigrün, nur Akzent im Signet (Logos sind von WCAG 1.4.11 ausgenommen)
+// Farben aus den Logo-Tokens (globals.css), im Dark Mode aufgehellt (ENT-32).
+// Nordsee-Blau 7.0:1 auf Weiss, hell #8fb0cc 8.3:1 auf Dunkel. Salbeigrün nur als Akzent
+// im Signet (Logos sind von WCAG 1.4.11 ausgenommen).
+const BLUE = 'var(--color-brand-blue)'
+const SAGE = 'var(--color-brand-sage)'
 
 export function NordvikSignet({size = 32, className}: {size?: number; className?: string}) {
   return (

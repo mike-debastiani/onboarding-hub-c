@@ -48,7 +48,7 @@ export function StateCard({
     warm: 'bg-warm-soft text-ink',
     danger: 'bg-danger-soft text-ink',
   }
-  const iconTones = {neutral: 'bg-white text-ink', warm: 'bg-white text-warm', danger: 'bg-white text-danger'}
+  const iconTones = {neutral: 'bg-card text-ink', warm: 'bg-card text-warm', danger: 'bg-card text-danger'}
   const Heading = headingLevel
   return (
     <div role={role} className={`mx-auto max-w-2xl rounded-[var(--radius-panel)] p-6 sm:p-10 ${tones[tone]}`}>

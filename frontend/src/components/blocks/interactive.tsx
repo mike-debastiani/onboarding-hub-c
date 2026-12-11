@@ -21,7 +21,7 @@ export function ChecklistItems({items}: {items: {id: string; text: string}[]}) {
             <label
               htmlFor={inputId}
               className={`nv-transition flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 ${
-                checked ? 'border-accent/30 bg-accent-soft' : 'border-line bg-white hover:border-line-strong'
+                checked ? 'border-accent/30 bg-accent-soft' : 'border-line bg-card hover:border-line-strong'
               }`}
             >
               <input
@@ -29,7 +29,7 @@ export function ChecklistItems({items}: {items: {id: string; text: string}[]}) {
                 type="checkbox"
                 checked={checked}
                 onChange={(event) => setDone(item.id, event.target.checked)}
-                className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-[#2f6b4f]"
+                className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-accent"
               />
               <span className={checked ? 'text-ink-muted line-through decoration-1' : 'text-ink'}>
                 {item.text}
@@ -51,11 +51,11 @@ export function DoneToggle({id, label, tone = 'light'}: {id: string; label: stri
   const base =
     tone === 'dark'
       ? checked
-        ? 'border-white bg-white text-ink'
-        : 'border-white/30 text-white hover:border-white'
+        ? 'border-on-night bg-on-night text-night'
+        : 'border-on-night/30 text-on-night hover:border-on-night'
       : checked
-        ? 'border-accent bg-accent text-white'
-        : 'border-line-strong bg-white text-ink hover:border-ink'
+        ? 'border-accent bg-accent text-canvas'
+        : 'border-line-strong bg-card text-ink hover:border-ink'
   return (
     <label
       htmlFor={inputId}
@@ -66,7 +66,7 @@ export function DoneToggle({id, label, tone = 'light'}: {id: string; label: stri
         type="checkbox"
         checked={checked}
         onChange={(event) => setDone(id, event.target.checked)}
-        className="size-4 cursor-pointer accent-[#2f6b4f]"
+        className="size-4 cursor-pointer accent-accent"
       />
       {checked ? 'Erledigt' : label}
     </label>
@@ -116,7 +116,7 @@ export function Quiz({id, questions}: {id: string; questions: Question[]}) {
       {questions.map((question, index) => {
         const result = results[index]
         return (
-          <fieldset key={question._key} className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+          <fieldset key={question._key} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
             <legend className="sr-only">
               Frage {index + 1} von {questions.length}
             </legend>
@@ -152,7 +152,7 @@ export function Quiz({id, questions}: {id: string; questions: Question[]}) {
                       checked={selected}
                       disabled={checked}
                       onChange={() => setAnswers((previous) => ({...previous, [question._key]: option._key}))}
-                      className="size-4 accent-[#18181b]"
+                      className="size-4 accent-ink"
                     />
                     <span className="flex-1">{option.text}</span>
                     {showRight && (
