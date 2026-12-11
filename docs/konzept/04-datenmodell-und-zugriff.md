@@ -105,12 +105,12 @@ Vorlagen werden ins Onboarding **kopiert, nicht referenziert**. Im Studio geht d
 
 ### Testdaten
 
-Testmatrix SEC-02 (Stand 11.12.2026, per MCP als Draft angelegt, Publizieren durch einen Menschen):
+Testmatrix SEC-02 (Stand 11.12.2026, per MCP als Draft angelegt, von Hand publiziert, in Production geprüft):
 
 | Person | Rolle | sieht |
 |---|---|---|
 | Luca Meier | Verkaufsberater:in Küche & Bad | «Onboarding Verkaufsberater:in Küche & Bad», «Willkommen bei Nordvik» |
-| Lea Brunner (neu) | Verkaufsberater:in Wohnen | «Onboarding Verkaufsberater:in Wohnen», «Willkommen bei Nordvik» |
+| Lea Brunner (neu) | Verkaufsberater:in Wohnen | «Onboarding Verkaufsberater:in Wohnen», «Willkommen bei Nordvik», «Persönliche Einarbeitung Lea» (`audience=persons`) |
 | Nadia Frei | IT-Support | «Willkommen bei Nordvik» |
 
 Für `audience=persons` gibt es «Persönliche Einarbeitung Lea» (nur Lea Brunner). Fehler beim Laden aus Sanity werden in `sanityFetch` bereinigt: Ins Log gehen nur Statuscode und Korrelations-ID (digest), keine Anfrage-URL mit E-Mail (REL-01).
