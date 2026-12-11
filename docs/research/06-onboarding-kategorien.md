@@ -94,7 +94,7 @@ Unsere Module heissen heute Tag 1, Woche 1 und Monat 1. Die Kategorien sind eine
 
 ```mermaid
 flowchart LR
-    V["➕ Vor dem Start<br/>Standort, Anfahrt,<br/>Schichtplan, Buddy"]
+    V["Vor dem Start<br/>Standort, Anfahrt,<br/>Schichtplan, Buddy"]
     T1["Tag 1<br/>Unternehmen, Team,<br/>Notfall, Zeiterfassung,<br/>Aufgaben"]
     W1["Woche 1<br/>IT, Kasse, Markthalle,<br/>KI-Tools + KI-Richtlinie,<br/>Verhaltenskodex,<br/>Check-in"]
     M1["Monat 1<br/>Planung, Verkaufstrainings,<br/>Brandschutz/Erste Hilfe,<br/>Weiterbildung, Check-in"]
@@ -103,6 +103,6 @@ flowchart LR
 
 ## Offene Fragen ans Team
 
-1. Soll «Vor dem Start» ein eigenes Modul werden? Die neue Person bräuchte dann schon vor Tag 1 einen Login. Das betrifft die Auth-Entscheidung (offene Entscheidung 1).
+1. Den Zeitpunkt «Vor dem Start» gibt es im Schema schon (`vor-start`). Soll es dafür eine Modulvorlage geben? Die neue Person braucht dann schon vor Tag 1 einen Login. Das betrifft die Auth-Entscheidung (offene Entscheidung 1).
 2. Soll die Kategorie als Feld im Sanity-Schema erscheinen, z. B. `category` pro Block oder Modul? Dann kann der Builder-Agent prüfen, ob jede Pflichtkategorie vorkommt, etwa: «Die KI-Richtlinie fehlt in Woche 1.»
 3. Welche Kategorien sind **Pflicht für alle**? Vorschlag: Notfall, Zeiterfassung, Verhaltenskodex und KI-Richtlinie.

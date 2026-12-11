@@ -14,7 +14,7 @@ Ziel: Was gehört inhaltlich ins Nordvik-Onboarding, und was muss die Webapp daf
 
 **Kernerkenntnisse Runde 2:**
 
-1. **IKEA arbeitet mit Pre-Boarding, Buddy ab Tag 1 und 30/60/90-Gesprächen.** Das passt zu unserer Zeitachse. Es fehlen bei uns ein Modul «Vor dem Start» und feste Check-in-Gespräche.
+1. **IKEA arbeitet mit Pre-Boarding, Buddy ab Tag 1 und 30/60/90-Gesprächen.** Das passt zu unserer Zeitachse. Der Zeitpunkt «Vor dem Start» existiert im Schema bereits, es fehlen aber eine Vorlage dafür und feste Check-in-Gespräche.
 2. **IKEA baut KI-Training ins Onboarding ein** und schaltet fortgeschrittene KI-Tools erst danach frei. Das ist praktisch unser Nordvik-Case. KI-Tools und die KI-Richtlinie fehlen bisher in den Kategorien und sind ergänzt.
 3. **Kategorien:** Die 5 Team-Kategorien bleiben. Ergänzt wurden einzelne Themen (Kasse/Rückgabe, Arbeitssicherheit, Buddy u. a.) und eine 6. Kategorie «Entwicklung & Feedback». Alles ist in [06](06-onboarding-kategorien.md) mit ➕/✏️ markiert und begründet.
 4. **Neue auf der Fläche haben vor Tag 1 oft keine Firmen-E-Mail.** Das ist ein Kriterium für den Auth-Entscheid (Magic Link an private Adresse oder Einladungslink).

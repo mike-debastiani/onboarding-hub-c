@@ -41,7 +41,7 @@
 
 | IKEA-Muster | Umsetzung im Onboarding Hub | Heute im Konzept? |
 |---|---|---|
-| Pre-Boarding-Portal vor Tag 1 | Modul **«Vor dem Start»**: Anfahrt, Personaleingang, was mitbringen, wer empfängt mich | ➕ neu (bisher Tag 1, Woche 1, Monat 1) |
+| Pre-Boarding-Portal vor Tag 1 | Modul **«Vor dem Start»**: Anfahrt, Personaleingang, was mitbringen, wer empfängt mich | ✅ Zeitpunkt `vor-start` gibt es im Schema bereits; Vorlage dafür fehlt noch |
 | Buddy ab Tag 1, mind. 5 Schichten | Buddy als Pflichtangabe im Builder-Interview (bereits BLD-02) und als Kontakt-Block in jedem Modul | ✅ vorhanden |
 | 30/60/90-Gespräche | Feste Checklisten-Punkte «Gespräch mit Führung» am Ende von Woche 1 und Monat 1 | ➕ neu |
 | Werte im Einführungstraining | Kategorie «Unternehmen» in Tag 1 | ✅ im Kategorienkatalog |

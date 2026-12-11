@@ -24,7 +24,7 @@
 | **Mobile-first** gestalten: eine Spalte, grosse Tippflächen, kurze Blöcke | U2, U3, U6, A10 | Next.js-Frontend | (H) bestätigt Richtung |
 | **Login ohne Firmen-E-Mail** ermöglichen, z. B. per Magic Link an die private E-Mail-Adresse oder Einladungslink | U2, U4 | Offene Entscheidung 1 (Auth-Provider): Clerk kann beides; als Kriterium in den Entscheid aufnehmen | ➕ neues Kriterium |
 | **Startseite «Heute»**: Was steht heute an, wer ist mein Buddy, wo muss ich hin | U3, U5 | Detailseite Onboarding | ➕ Vorschlag |
-| **Modul «Vor dem Start»** vor Tag 1 | U1, U2 | Schema: Module sind frei benennbar, Vorlage ergänzen | ➕ Vorschlag ([06](06-onboarding-kategorien.md)) |
+| **Modul «Vor dem Start»** vor Tag 1 | U1, U2 | Zeitpunkt `vor-start` existiert bereits, Modulvorlage fehlt | ➕ Vorlage vorschlagen ([06](06-onboarding-kategorien.md)) |
 | **Kategorien als Filter oder Abschnitte** zusätzlich zur Zeitachse | U8 | Sanity-Schema, Feld `category` | ➕ offen, siehe Fragen in [06](06-onboarding-kategorien.md#offene-fragen-ans-team) |
 | **Kontakt-Blöcke prominent** (Buddy, Führung) statt am Ende | U3, Connection (4 C) | Blocktyp `contact` vorhanden | ✅ |
 | **Einfache Login-Anleitung** im Einladungstext | U4 | Doku/Einladung | ➕ Vorschlag |
