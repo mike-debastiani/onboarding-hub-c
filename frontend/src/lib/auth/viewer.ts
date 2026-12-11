@@ -18,6 +18,9 @@ export type Viewer = {
 
 export type ViewerResult = {status: 'assigned'; viewer: Viewer} | {status: 'unassigned'}
 
+/** Clerk-Benutzer, pro Request höchstens einmal geladen (Viewer und Fortschritt teilen ihn). */
+export const getClerkUser = cache(async () => currentUser())
+
 /**
  * Data Access Layer (SEC-02): ordnet die Session über die verifizierte Haupt-E-Mail
  * einer Person in Sanity zu. Ohne Session → /sign-in.
@@ -27,7 +30,7 @@ export const getViewer = cache(async (): Promise<ViewerResult> => {
   const {userId} = await auth()
   if (!userId) redirect('/sign-in')
 
-  const user = await currentUser()
+  const user = await getClerkUser()
   if (!user) redirect('/sign-in')
 
   const primary = user.emailAddresses.find((address) => address.id === user.primaryEmailAddressId)

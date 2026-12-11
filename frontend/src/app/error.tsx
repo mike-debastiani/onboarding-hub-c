@@ -1,9 +1,13 @@
 'use client'
 
+import Link from 'next/link'
 import {useEffect} from 'react'
+import {StateCard} from '@/components/states'
+import {IconAlert} from '@/components/ui/icons'
+import {buttonClass, Container} from '@/components/ui/primitives'
 
 /**
- * Fehlerzustand (REL-01): verständliche Meldung ohne Stacktrace.
+ * Fehlerzustand (REL-01, UX-04): verständliche Meldung ohne Stacktrace.
  * error.digest ist die Korrelations-ID, unter der Next.js den Fehler im Server-Log ablegt.
  */
 export default function ErrorPage({error, reset}: {error: Error & {digest?: string}; reset: () => void}) {
@@ -12,21 +16,28 @@ export default function ErrorPage({error, reset}: {error: Error & {digest?: stri
   }, [error.digest])
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6">
-      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-5 text-red-950">
-        <h1 className="text-lg font-semibold">Das hat gerade nicht geklappt</h1>
-        <p className="mt-2">
-          Die Inhalte konnten nicht geladen werden. Versuche es in einem Moment noch einmal. Bleibt der Fehler, melde
-          dich beim IT-Support{error.digest ? ` und nenne den Code ${error.digest}` : ''}.
-        </p>
-        <button
-          type="button"
-          onClick={reset}
-          className="mt-4 min-h-11 rounded-md bg-red-900 px-4 font-medium text-white hover:bg-red-800"
+    <main id="inhalt" className="flex-1">
+      <Container className="pt-10 sm:pt-16">
+        <StateCard
+          role="alert"
+          tone="danger"
+          icon={<IconAlert size={22} />}
+          title="Das hat gerade nicht geklappt"
+          action={
+            <>
+              <button type="button" onClick={reset} className={buttonClass('primary')}>
+                Erneut versuchen
+              </button>
+              <Link href="/" className={buttonClass('secondary')}>
+                Zur Übersicht
+              </Link>
+            </>
+          }
         >
-          Erneut versuchen
-        </button>
-      </div>
+          Die Inhalte konnten nicht geladen werden. Versuche es in einem Moment noch einmal. Bleibt der Fehler, melde dich
+          beim IT-Support{error.digest ? ` und nenne den Code ${error.digest}` : ''}.
+        </StateCard>
+      </Container>
     </main>
   )
 }

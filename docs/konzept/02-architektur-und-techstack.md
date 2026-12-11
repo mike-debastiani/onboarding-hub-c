@@ -56,10 +56,10 @@ Beide Agenten nutzen **dieselbe Knowledge Base**. Der Agent der Manager:innen da
 | Agent ↔ Sanity | **Sanity MCP** (remote, OAuth) | Lesen, Drafts anlegen und patchen, Schema abfragen |
 | Agent ↔ Wissen | **Notion MCP** (remote, OAuth) | Seiten suchen und lesen |
 | Knowledge Base | **Notion**: vier Datenbanken mit Wiki-Seiten, vorerst private Seite, Freigabe offen ([knowledge-base.md](../knowledge-base.md), ENT-21, ENT-22) | Bekanntes Tool, Firmenwissen ist dort ohnehin oft |
-| Login | **offen**: Clerk, Auth.js oder Supabase Auth | Siehe [offene Entscheidungen](05-roadmap-und-offene-punkte.md) |
+| Login | **Clerk** mit E-Mail-Code, keine Registrierung | Siehe [ENT-18](06-entscheidungen.md#ent-18--auth-provider-clerk) und [ENT-23](06-entscheidungen.md#ent-23--e-mail-code-statt-passwort-testdomain-nordvikexamplecom) |
 | Aktualisierung | **Sanity Webhook → `revalidateTag`** | Publiziertes erscheint ohne Redeploy |
 | Agent für Mitarbeitende | **Claude** mit eigenem Harness pro Rolle, **Notion MCP** nur lesen | Kein eigenes LLM und kein API-Key in der Webapp nötig |
-| Fortschritt (später) | Sanity-Dokument pro Person oder **Supabase** | Erst nötig, wenn Fortschritt gespeichert werden soll |
+| Fortschritt | **Clerk `privateMetadata`**, nur IDs, nur serverseitig | Kein weiterer Dienst und kein Write-Token, siehe [ENT-26](06-entscheidungen.md#ent-26--fortschritt-in-clerk-privatemetadata) |
 
 ## Kommunikation zwischen den Komponenten
 

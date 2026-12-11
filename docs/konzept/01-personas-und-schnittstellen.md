@@ -77,8 +77,9 @@ flowchart TB
 ### Webapp (neue Person)
 
 - **Login** per E-Mail
-- **Startseite:** «Willkommen, Luca», Onboardings sortiert nach Startdatum (Fortschritt erst nach dem MVP)
-- **Onboarding-Detail:** Module Tag 1, Woche 1, Monat 1, im MVP mit Text, Checkliste, Link und Ansprechperson; später auch Video, Tool-Einführung, Mini-Quiz und «Dein erster Task»
+- **Startseite (Dashboard):** «Hallo Luca», Fortschritt pro Onboarding, nächste Schritte, «Diese Woche», Ansprechpersonen und Links (APP-09)
+- **Onboarding-Detail:** Module nach Zeitabschnitt mit 13 Blocktypen, darunter Video, Tool-Einführung, Quiz, «Dein erster Task», Meilenstein und Termin (CMS-09); Abhaken wird geräteübergreifend gespeichert (APP-13)
+- **Weitere Seiten:** Ansprechpersonen, Ressourcen, Profil mit Daten-Transparenz (APP-10 bis APP-12)
 
 ### Claude: Onboarding-Agent (neue Person)
 

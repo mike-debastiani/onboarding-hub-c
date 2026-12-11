@@ -28,6 +28,8 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 - Vorlagen für Module und Blöcke werden ins Onboarding kopiert (`basedOn`, `adapted`), nicht referenziert.
 - Ohne Login werden keine Onboardings angezeigt; Sichtbarkeit filtert die GROQ-Query serverseitig (ENT-20).
 - Alle getroffenen Entscheidungen mit Begründung: `docs/konzept/06-entscheidungen.md`. Neue Entscheidungen dort mit neuer ID nachtragen.
+- 13 Blocktypen, Zeitbezug als relativer Tag ab `startDate` (ENT-25). Fortschritt nur als IDs in Clerk `privateMetadata`, nur serverseitig (ENT-26). Videos verlinkt, nicht eingebettet (ENT-29).
+- Lokale Draft-Vorschau nur mit `SANITY_LOCAL_DRAFTS=1` in `next dev` (ENT-28).
 - Auth: Clerk (ENT-18), Zuordnung über `person.email`. Offene Punkte in `docs/konzept/05-roadmap-und-offene-punkte.md`.
 
 ## Dokumentation
@@ -42,6 +44,8 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 | `docs/konzept/` | Grobkonzept: Personas und Schnittstellen, Architektur, Flows, Datenmodell, Roadmap, Entscheidungslog |
 | `docs/knowledge-base.md` | Notion-Wissensbasis: Link, Aufbau, Eigenschaften, Regeln für die Agenten, Pflegeregeln |
 | `docs/research/` | Desk Research zu den Annahmen A1 bis A10: Onboarding im Detailhandel, KI-Assistenten, Recht und Datenschutz, Wettbewerb |
+| `docs/research/onboarding-content.md` | Was gute Onboardings ausmacht, Blockkatalog (13 Typen) mit Begründung |
+| `docs/design/design-system.md` | Design-Tokens, Komponenten und A11y-Regeln der Webapp (ENT-27) |
 | `docs/testing/kb-testszenarien.md` | Testfragen mit erwarteter Quelle, bewusste Lücken (AST-02, AST-03, QA-04) |
 | `docs/team-setup.md` | Lokales Setup für das Team, Login-Testkonten (Code 424242) |
 

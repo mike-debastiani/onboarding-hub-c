@@ -5,7 +5,7 @@
 
 ## Wozu diese Datei
 
-Hier stehen die **Texte, die eine neue Person bei Nordvik im Onboarding liest**. Sie sind so geschrieben, dass sie direkt in den Prototyp übernommen werden können: als Module in Sanity mit den Blocktypen Text, Checkliste, Link und Kontakt.
+Hier stehen die **Texte, die eine neue Person bei Nordvik im Onboarding liest**. Sie sind so geschrieben, dass sie direkt in den Prototyp übernommen werden können: als Module in Sanity mit den Blocktypen Text, Checkliste, Link und Kontakt. Seit 11.12.2026 gibt es 9 weitere Blocktypen (Video, Quiz, Meilenstein u. a.), siehe [onboarding-content.md](onboarding-content.md#blockkatalog).
 
 **Persona für die Beispiele:** Luca Meier, Verkaufsberater Küche & Bad, Haus Zürich-Nord, Start am Montag.
 

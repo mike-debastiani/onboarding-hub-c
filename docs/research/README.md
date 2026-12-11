@@ -4,6 +4,16 @@
 
 **Aufbau:** `theorie/` enthält die Recherche (01 bis 07). Direkt in diesem Ordner liegt das, was daraus für Nordvik entsteht: [08-onboarding-inhalte-nordvik.md](08-onboarding-inhalte-nordvik.md).
 
+## Runde 3: Inhalte, Bausteine, Fortschritt (11.12.2026)
+
+Ziel: Welche Content-Blöcke braucht ein gutes Onboarding, und wie zeigt man Fortschritt ohne Druck? Ergebnis: [onboarding-content.md](onboarding-content.md) mit Blockkatalog, umgesetzt in CMS-09 und APP-09 bis APP-13.
+
+**Kernerkenntnisse Runde 3:**
+
+1. **Struktur schlägt Inhalt:** Meilensteine nach 30/60/90 Tagen, Buddy und Führungskraft haben den grössten belegten Effekt auf Bleiben und Produktivität.
+2. **Testen festigt Wissen:** Wissenschecks mit Erklärung wirken besser als nochmals Lesen. Darum Quiz als Übung, nicht als Prüfung.
+3. **Fortschritt ehrlich zeigen («x von y»), ohne Punkte, Streaks und Ranglisten:** Diese schwächen intrinsische Motivation.
+
 ## Runde 2: Fokus Anwendung (IKEA als Vorbild)
 
 Ziel: Was gehört inhaltlich ins Nordvik-Onboarding, und was muss die Webapp dafür können?
