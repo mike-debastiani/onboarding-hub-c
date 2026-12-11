@@ -1,7 +1,8 @@
 import type {Metadata} from 'next'
 import {SignIn} from '@clerk/nextjs'
 import {Suspense} from 'react'
-import {IconCheck, IconLogo} from '@/components/ui/icons'
+import {BrandMark} from '@/components/ui/brand'
+import {IconCheck} from '@/components/ui/icons'
 
 export const metadata: Metadata = {title: 'Anmelden'}
 
@@ -18,11 +19,8 @@ export default function SignInPage() {
         aria-labelledby="willkommen"
         className="relative m-3 flex flex-col justify-between overflow-hidden rounded-[var(--radius-section)] nv-gradient p-6 sm:p-10 lg:m-4 lg:w-[52%] lg:p-14"
       >
-        <p className="inline-flex items-center gap-2.5 text-ink">
-          <IconLogo />
-          <span className="text-[1.15rem] font-medium tracking-[-0.03em]">
-            Nordvik <span className="text-ink-subtle">Onboarding</span>
-          </span>
+        <p className="text-ink">
+          <BrandMark />
         </p>
         <div className="mt-10 lg:mt-0">
           <h1 id="willkommen" className="font-display text-[2.5rem] text-ink sm:text-[3.5rem] lg:text-[4rem]">
