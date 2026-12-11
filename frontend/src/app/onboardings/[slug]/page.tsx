@@ -4,6 +4,7 @@ import {notFound} from 'next/navigation'
 import {AppFooter, AppHeader, PageShell} from '@/components/app-header'
 import {BlockView, PersonLine} from '@/components/blocks/block-view'
 import {LiveProgress, ProgressProvider} from '@/components/progress-context'
+import {SectionNav, type SectionNavItem} from '@/components/section-nav'
 import {UnassignedNotice} from '@/components/states'
 import {IconArrowLeft, IconBook, IconCalendar, IconExternal} from '@/components/ui/icons'
 import {Container, Eyebrow} from '@/components/ui/primitives'
@@ -51,6 +52,11 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
 
   const sources = (onboarding.sources ?? []).filter((source) => safeUrl(source.url))
 
+  const sectionItemIds = (section: {modules: Module[]}) =>
+    items.filter((item) => section.modules.some((m) => m._key === item.moduleKey)).map((item) => item.id)
+  const navItems: SectionNavItem[] = sections.map((section) => ({id: section.value, label: section.label, ids: sectionItemIds(section)}))
+  if (sources.length > 0) navItems.push({id: 'quellen', label: 'Quellen'})
+
   return (
     <>
       <AppHeader name={result.viewer.name} />
@@ -88,38 +94,13 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
             </section>
           </Container>
 
-          {sections.length > 0 && (
-            <nav aria-label="Zeitabschnitte" className="sticky top-16 z-20 mt-6 border-b border-line/70 bg-canvas/85 backdrop-blur">
-              <Container>
-                <ol className="-mx-1 flex gap-1 overflow-x-auto py-2">
-                  {sections.map((section) => (
-                    <li key={section.value} className="shrink-0">
-                      <a
-                        href={`#${section.value}`}
-                        className="nv-transition inline-flex min-h-11 items-center rounded-full px-4 text-sm text-ink-muted hover:bg-surface hover:text-ink"
-                      >
-                        {section.label}
-                      </a>
-                    </li>
-                  ))}
-                  {sources.length > 0 && (
-                    <li className="shrink-0">
-                      <a href="#quellen" className="nv-transition inline-flex min-h-11 items-center rounded-full px-4 text-sm text-ink-muted hover:bg-surface hover:text-ink">
-                        Quellen
-                      </a>
-                    </li>
-                  )}
-                </ol>
-              </Container>
-            </nav>
-          )}
-
-          <Container className="mt-10">
-            <div className="grid gap-16">
+          <Container className="mt-6 lg:mt-12 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
+            <SectionNav items={navItems} />
+            <div className="mt-8 grid gap-16 lg:mt-0">
               {sections.map((section) => {
-                const sectionIds = items.filter((item) => section.modules.some((m) => m._key === item.moduleKey)).map((item) => item.id)
+                const sectionIds = sectionItemIds(section)
                 return (
-                  <section key={section.value} id={section.value} aria-labelledby={`h-${section.value}`} className="scroll-mt-32">
+                  <section key={section.value} id={section.value} aria-labelledby={`h-${section.value}`} tabIndex={-1} className="scroll-mt-32 focus:outline-none lg:scroll-mt-24">
                     <div className="flex flex-wrap items-end justify-between gap-4">
                       <div>
                         <p className="text-sm text-ink-subtle">{plural(section.modules.length, 'Modul', 'Module')}</p>
@@ -143,7 +124,7 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
               })}
 
               {sources.length > 0 && (
-                <section id="quellen" aria-labelledby="h-quellen" className="scroll-mt-32 rounded-[var(--radius-section)] bg-surface p-6 sm:p-10">
+                <section id="quellen" aria-labelledby="h-quellen" tabIndex={-1} className="scroll-mt-32 focus:outline-none lg:scroll-mt-24 rounded-[var(--radius-section)] bg-surface p-6 sm:p-10">
                   <Eyebrow icon={<IconBook size={16} />}>Zum Nachlesen</Eyebrow>
                   <h2 id="h-quellen" className="font-display mt-2 text-[1.75rem] text-ink sm:text-[2.25rem]">
                     Quellen aus der Wissensbasis

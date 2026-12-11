@@ -40,6 +40,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-30 | Logo von Pia in Webapp und Studio, Wortmarke als Text in Nunito Sans | Webapp | 11.12.2026 | gilt | UX-05, A11Y-03 |
 | ENT-31 | Design-System als verbindliche Styling-Guidelines, Abweichungen nur mit Hinweis | Webapp | 11.12.2026 | gilt | UX-01, A11Y-03, ENT-27 |
 | ENT-32 | Hell und Dunkel mit Umschalter, Farben als CSS-Variablen | Webapp | 11.12.2026 | gilt, ändert ENT-27 und ENT-31 | UX-06, A11Y-03 |
+| ENT-33 | Abschnittsnavigation im Onboarding vertikal links mit Scrollspy | Webapp | 11.12.2026 | gilt, ergänzt ENT-31 | UX-07, APP-04, A11Y-02 |
 
 ## Repo und Werkzeuge
 
@@ -363,3 +364,13 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Systemeinstellung als Standard respektiert die Wahl der Person (WCAG-Empfehlung, Lesbarkeit bei wenig Licht in der Filiale) (H).
 - **Konsequenzen:** Jede Frontend-Änderung wird in beiden Modi geprüft (Regel 6 im Design-System). `bg-white`, `text-white` und `zinc-*` sind im App-Code nicht mehr erlaubt.
 
+### ENT-33 · Abschnittsnavigation im Onboarding vertikal links
+
+- **Kontext:** Auf der Onboarding-Detailseite lag die Navigation der Zeitabschnitte (Vor dem Start bis Quellen) als waagrechte Leiste unter dem Hero. Bei langen Onboardings war nicht erkennbar, wo man gerade ist, und Sprünge wirkten abrupt (Feedback Nithusha, 11.12.2026). Das Design-System regelte nur die Hauptnavigation oben.
+- **Entscheid:**
+  - Ab 1024 px steht die Abschnittsnavigation als vertikale, mitlaufende Liste links neben dem Inhalt (`SectionNav` in `frontend/src/components/section-nav.tsx`). Darunter bleibt sie eine waagrechte, mitlaufende Leiste oben, die den aktiven Eintrag ins Bild holt.
+  - Der Abschnitt im Viewport ist hervorgehoben: `bg-surface-strong`, `font-medium`, `text-ink` wie in der Hauptnavigation, auf Desktop zusätzlich eine 2-px-Linie in `accent`. Semantik über `aria-current="location"`.
+  - Ein Klick scrollt weich zum Abschnitt (bei `prefers-reduced-motion` ohne Animation). Bis das Scrollen endet, bleibt das Ziel markiert, damit die Markierung nicht über die Zwischenabschnitte springt. Fokus und URL-Hash folgen dem Ziel.
+  - Desktop zeigt den Fortschritt pro Abschnitt als Text («2/3», Häkchen wenn fertig).
+- **Begründung:** Eine Seitenleiste ist das gängige Muster für lange, gegliederte Inhalte und nutzt die Breite am Desktop (H). Nur bestehende Tokens und Muster, darum keine Abweichung vom Design-System, sondern eine Ergänzung.
+- **Konsequenzen:** Inhaltsspalte am Desktop rund 270 px schmaler. Abschnitte haben `scroll-mt-24` (Desktop) bzw. `scroll-mt-32` (mobil).
