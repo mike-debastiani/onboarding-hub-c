@@ -21,6 +21,8 @@ Legende: **Grundidee** = von Pia eingebracht · **➕ Ergänzung** = Vorschlag d
 | 6 | Dunkelmodus | noch offen | Empfehlung: immer hell |
 | 7 | Logo | **Neu gestalten** | Entwurf unter [`docs/design/logo/`](design/logo/), siehe [Abschnitt 6](#6--logo) |
 
+> **Hinweis (ENT-31):** Das Design-System [design-system.md](design/design-system.md) ist verbindlich. Ideen hier, die davon abweichen (z. B. Farbrichtung, Bilder), brauchen einen Entscheid und ein Update des Design-Systems vor der Umsetzung.
+
 Die Entscheide 1 und 3 vergrössern den MVP-Scope. Sie werden erst gültig, wenn das Team zustimmt; danach Eintrag als ENT im [Entscheidungslog](konzept/06-entscheidungen.md) und Anpassung von `requirements.csv`.
 
 ---
@@ -194,7 +196,8 @@ flowchart TB
 - **Farben:** Haus in Nordsee-Blau `#3E5C76`, Diagonale in Salbeigrün `#8FA98F`, Wortmarke in Anthrazit `#2B2B2B`.
 - **Wortmarke:** «nordvik» in Kleinbuchstaben, leicht gesperrt, ruhig und freundlich.
 - **Bewusst anders als das Vorbild:** kein Blau-Gelb, keine Schrift in einer Box.
-- **Noch zu tun:** Die Wortmarke nutzt derzeit eine Systemschrift. Für den Einsatz in der Webapp die Schrift festlegen (z. B. «Nunito Sans») und die Schrift im SVG in Pfade umwandeln, damit das Logo überall gleich aussieht.
+- **Umgesetzt (ENT-30):** In der Webapp eingebaut (Header, Login, Favicon, Studio), Wortmarke als Text in Nunito Sans, Regeln in [design-system.md](design/design-system.md#logo).
+- **Noch zu tun (nur Druck/Präsentation):** Die Wortmarke nutzt derzeit eine Systemschrift. Für den Einsatz in der Webapp die Schrift festlegen (z. B. «Nunito Sans») und die Schrift im SVG in Pfade umwandeln, damit das Logo überall gleich aussieht.
 
 ---
 

@@ -4,6 +4,7 @@ import {structureTool} from 'sanity/structure'
 import {apiVersion} from './env'
 import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
+import {NordvikIcon} from './components/NordvikIcon'
 
 type StudioOptions = {
   projectId: string
@@ -20,6 +21,7 @@ export function createStudioConfig({projectId, dataset, basePath}: StudioOptions
   return defineConfig({
     name: 'default',
     title: 'Onboarding Hub Nordvik',
+    icon: NordvikIcon,
     projectId,
     dataset,
     basePath,

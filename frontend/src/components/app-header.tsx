@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {DesktopNav, MobileNav} from './nav-links'
 import {SignOutButton} from './sign-out-button'
-import {IconLogo} from './ui/icons'
+import {BrandMark} from './ui/brand'
 import {Avatar, Container} from './ui/primitives'
 
 /** Kopfzeile wie in der Vorlage: Marke links, Navigation mittig, Person und Abmelden rechts. */
@@ -9,11 +9,8 @@ export function AppHeader({name, showNav = true}: {name?: string; showNav?: bool
   return (
     <header className="sticky top-0 z-30 border-b border-line/70 bg-white/85 backdrop-blur supports-[backdrop-filter]:bg-white/75">
       <Container className="relative flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-ink">
-          <IconLogo />
-          <span className="text-[1.15rem] font-medium tracking-[-0.03em]">
-            Nordvik <span className="text-ink-subtle">Onboarding</span>
-          </span>
+        <Link href="/" aria-label="Nordvik Onboarding, zur Übersicht" className="inline-flex min-h-11 items-center rounded-lg text-ink">
+          <BrandMark />
         </Link>
 
         {showNav && (

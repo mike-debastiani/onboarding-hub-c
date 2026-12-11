@@ -160,10 +160,3 @@ export const IconAlert = (p: IconProps) => (
     <path d="M12 10v4M12 17v.1" />
   </Icon>
 )
-export const IconLogo = (p: IconProps) => (
-  <svg width={p.size ?? 28} height={p.size ?? 28} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-    <rect width="28" height="28" rx="8" fill="#18181b" />
-    {/* Nordvik-Zeichen: stilisiertes N als Dachlinie, eigene Gestaltung */}
-    <path d="M8 19V9.5l12 9V9" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Nordvik</title>
+  <!-- Signet aus docs/design/logo/nordvik-signet.svg (ENT-30) auf hellem Grund, damit es auch in dunklen Tab-Leisten sichtbar ist -->
+  <rect width="48" height="48" rx="11" fill="#ffffff"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <path d="M6 20 L24 7 L42 20" stroke="#3E5C76"/>
+    <path d="M12 40 V21" stroke="#3E5C76"/>
+    <path d="M36 40 V21" stroke="#3E5C76"/>
+    <path d="M12 21 L36 40" stroke="#8FA98F"/>
+  </g>
+</svg>
