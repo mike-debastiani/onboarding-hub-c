@@ -115,7 +115,7 @@ Testmatrix SEC-02 (Stand 11.12.2026, per MCP als Draft angelegt, Publizieren dur
 
 `audience=persons` ist noch ohne Testfall, weil ein Draft nur publizierte Personen referenzieren kann. Nach dem Publish von Lea Brunner nachholen.
 
-`studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example`), Modul- und Blockvorlagen. Import mit `npm run seed:import` (legt nur fehlende Dokumente an), erzeugt durch `studio/seed/build-seed.py`.
+`studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example.com`), Modul- und Blockvorlagen. Import mit `npm run seed:import` (legt nur fehlende Dokumente an), erzeugt durch `studio/seed/build-seed.py`.
 
 ## Sichtbarkeit
 

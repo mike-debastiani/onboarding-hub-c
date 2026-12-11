@@ -28,6 +28,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-18 | Auth-Provider Clerk, Login mit E-Mail und Passwort, keine Registrierung | Security | 11.12.2026 | gilt | APP-01, SEC-01, SEC-03, Entscheidung 1 |
 | ENT-19 | Zuordnung Login → Person über verifizierte Haupt-E-Mail | Security | 11.12.2026 | gilt | APP-01, SEC-02 |
 | ENT-20 | Sichtbarkeit in der Query, Cache pro Person und Rolle | Security | 11.12.2026 | gilt | SEC-02, CMS-05 |
+| ENT-21 | Login per E-Mail-Code statt Passwort, Testdomain `nordvik.example.com` | Security | 11.12.2026 | gilt, ändert ENT-18 und ENT-13 | APP-01, PRI-02 |
 
 ## Repo und Werkzeuge
 
@@ -109,7 +110,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 ### ENT-13 · Fiktive Seed-Daten im Repo
 
 - **Entscheid:**
-  - `studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example`) sowie Modul- und Blockvorlagen.
+  - `studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example.com`) sowie Modul- und Blockvorlagen.
   - Erzeugt wird die Datei durch `studio/seed/build-seed.py`.
   - Importiert wird sie mit `npm run seed:import`, und zwar nur fehlende Dokumente.
 - **Begründung:** Alle im Team haben denselben Testinhalt, und ein Dataset lässt sich jederzeit neu aufsetzen. `.example` ist eine reservierte Domain, echte Adressen sind damit ausgeschlossen (PRI-02).
@@ -203,10 +204,10 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 ### ENT-18 · Auth-Provider Clerk
 
 - **Kontext:** Offene Entscheidung 1 blockierte APP-01, SEC-01 und SEC-03. Zur Wahl standen Clerk, Auth.js mit Magic Link und Supabase Auth.
-- **Entscheid:** Clerk (`@clerk/nextjs` 7) mit E-Mail und Passwort. Registrierung ist gesperrt (Sign-up mode «Restricted»), Konten legt ein Mensch im Clerk-Dashboard an. Login-Seite `/sign-in` mit der Clerk-Komponente auf Deutsch, Logout im Header.
+- **Entscheid:** Clerk (`@clerk/nextjs` 7) mit E-Mail (Anmeldeart siehe ENT-21). Registrierung ist gesperrt (Sign-up mode «Restricted»), Konten legt ein Mensch im Clerk-Dashboard an. Login-Seite `/sign-in` mit der Clerk-Komponente auf Deutsch, Logout im Header.
 - **Begründung:**
   - Schnellste Integration in Next.js, Gratis-Tier, kein eigener Mail-Versand nötig.
-  - Fiktive Adressen `@nordvik.example` können keine Mails empfangen. Magic Link fällt damit für die Demo weg, Passwort funktioniert.
+  - Fiktive Adressen `@nordvik.example.com` können keine Mails empfangen. Magic Link fällt damit für die Demo weg, Passwort funktioniert.
   - Throttling, Lockout, generische Fehlermeldungen und Session-Ablauf liefert der Provider (SEC-01, SEC-03).
 - **Umsetzung:**
   - `src/proxy.ts` (Next.js 16, früher Middleware) leitet ohne Session auf `/sign-in` um. Ausgenommen: `/sign-in`, `/studio` (eigener Sanity-Login), `/api/revalidate` (Signaturprüfung).
@@ -220,7 +221,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 ### ENT-19 · Zuordnung Login → Person über E-Mail
 
 - **Entscheid:** `src/lib/auth/viewer.ts` liest die **verifizierte Haupt-E-Mail** aus Clerk und sucht `person.email` in Sanity (ohne Gross-/Kleinschreibung). Gefunden: Person-ID und Rollen-ID für die Filter. Nicht gefunden oder nicht verifiziert: Hinweis «Für dein Konto ist noch kein Onboarding hinterlegt», keine Inhalte.
-- **Clerk-Testadressen:** In der Development-Instanz (`pk_test_`) wird der Zusatz `+clerk_test` vor dem `@` ignoriert. So können Testkonten wie `luca.meier+clerk_test@nordvik.example` den festen Code 424242 nutzen, falls Clerk eine Bestätigung verlangt. In einer Production-Instanz wird nichts entfernt.
+- **Clerk-Testadressen:** In der Development-Instanz (`pk_test_`) wird der Zusatz `+clerk_test` vor dem `@` ignoriert. So können Testkonten wie `luca.meier+clerk_test@nordvik.example.com` den festen Code 424242 nutzen, falls Clerk eine Bestätigung verlangt. In einer Production-Instanz wird nichts entfernt.
 - **Begründung:** `person.email` ist in Sanity eindeutig validiert (CMS-01). Die E-Mail wird nicht geloggt und nicht als Cache-Schlüssel verwendet.
 
 ### ENT-20 · Sichtbarkeit in der Query, Cache pro Person
@@ -231,3 +232,12 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Die gecachten Funktionen (`'use cache'`, Tag `onboarding`) sind nicht exportiert und haben Person-ID und Rollen-ID im Cache-Schlüssel. Zwei Personen teilen sich nie einen Eintrag. Der Webhook macht alle Einträge mit einem Publish ungültig (ENT-09).
   - Die Personensuche selbst ist nicht gecacht, damit keine E-Mail im Cache-Schlüssel steht.
 - **Begründung:** Next.js empfiehlt für Cache Components genau dieses Muster (Session ausserhalb lesen, ID in `use cache` übergeben). Ein Cache nur pro Rolle wäre bei `audience=persons` falsch.
+
+### ENT-21 · E-Mail-Code statt Passwort, Testdomain `nordvik.example.com`
+
+- **Kontext:** Clerk lehnt Adressen mit der Endung `.example` als ungültig ab (E, 11.12.2026). Der Agent darf zudem keine Passwörter setzen.
+- **Entscheid:**
+  - Fiktive Adressen laufen neu auf `@nordvik.example.com`. `example.com` ist ebenfalls reserviert (RFC 2606), echte Postfächer bleiben ausgeschlossen (PRI-02). Seed, Docs und Personen in Sanity (als Draft) sind angepasst.
+  - Login per E-Mail-Code, Passwort ist optional. Testkonten haben die Adresse `vorname.nachname+clerk_test@nordvik.example.com` und melden sich in der Development-Instanz mit dem festen Code **424242** an. Es wird kein Mail verschickt.
+- **Clerk-Einstellungen (per Clerk MCP gesetzt, 11.12.2026):** Sign-up mode «restricted», Passwort nicht Pflicht, User Lockout nach 10 Fehlversuchen für 60 Minuten (Standard), Inaktivitäts-Timeout 8 Stunden, maximale Session-Dauer 7 Tage. Organisationen und GitHub-Login sind ausgeschaltet. Die Clerk-Vorlage hatte nach dem Login eine Organisation verlangt (E, 11.12.2026).
+- **Testkonten in Clerk:** Luca Meier, Lea Brunner und «Test Unbekannt» (ohne Person in Sanity, für den Hinweis aus ENT-19).
