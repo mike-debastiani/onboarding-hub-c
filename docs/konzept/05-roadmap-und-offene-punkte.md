@@ -14,7 +14,7 @@ flowchart LR
 | Phase | Ergebnis | Fertig, wenn | Stand 11.12.2026 |
 |---|---|---|---|
 | 1 | Schema und Studio unter `/studio` | Ein Onboarding lässt sich von Hand anlegen und publizieren | ✅ umgesetzt (PR #3), CMS-02 noch In Review |
-| 2 | Seiten «Meine Onboardings» und Detail | Publiziertes Onboarding erscheint nach Webhook ohne Redeploy | ✅ umgesetzt (PR #6, #9), CMS-05-Nachweis in Production offen |
+| 2 | Seiten «Meine Onboardings» und Detail | Publiziertes Onboarding erscheint nach Webhook ohne Redeploy | ✅ umgesetzt (PR #6, #9), Publish in Production nach rund 2 s sichtbar (E, CMS-05) |
 | 3 | Login, Personen- und Rollenzuordnung | Zwei Testpersonen sehen unterschiedliche Onboardings | ✅ umgesetzt (ENT-18 bis ENT-20, ENT-23, ENT-24), in Production mit Luca und Lea belegt (E, 11.12.2026) |
 | 4 | `CLAUDE.md`, Skills, Sanity MCP | Agent erstellt per Chat einen gültigen Draft | Sanity MCP eingerichtet ([ENT-14](06-entscheidungen.md#ent-14--sanity-mcp-projektweit-in-mcpjson)), Harness offen |
 | 5 | Notion MCP, Quellenpflicht | Draft enthält belegte Quellen aus Notion | offen |
@@ -56,6 +56,7 @@ Getroffene Entscheidungen mit Begründung stehen im [Entscheidungslog](06-entsch
 | Falsche Sichtbarkeit | Privates Dataset, Filter in der Query, Tests mit Testpersonen |
 | MCP-Logins pro Person | Setup-Anleitung analog [team-setup.md](../team-setup.md) |
 | Scope wächst | MVP-Schnitt oben gilt bis zur ersten Demo |
+| Clerk läuft in Production als Development-Instanz (Banner «Development mode», Testcode 424242, Inaktivitäts-Timeout als Pro-Funktion gratis) | Nach dem MVP Production-Instanz mit eigener Domain, dann Pro-Plan oder Timeout weglassen ([ENT-23](06-entscheidungen.md#ent-23--e-mail-code-statt-passwort-testdomain-nordvikexamplecom)) |
 | Sanity-Testphase endet (etwa 09.01.2027) | Danach prüfen, ob Dataset privat bleibt und Limits reichen ([ENT-04](06-entscheidungen.md#ent-04--eigene-sanity-organisation-und-eigenes-projekt)) |
 | Rate-Limit gilt nur pro Server-Instanz | Signatur schützt zusätzlich; bei Bedarf Vercel Firewall ([ENT-10](06-entscheidungen.md#ent-10--webhook-mit-signaturprüfung-und-rate-limit)) |
 | Team-Rechner mit Node unter 22.12 | Mindestversion in [team-setup.md](../team-setup.md), Upgrade auf Sanity 7 erst ab Node 22.21 ([ENT-03](06-entscheidungen.md#ent-03--sanity628-statt-version-7)) |
