@@ -16,8 +16,8 @@ export function ProgressBar({
   showText?: boolean
 }) {
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
-  const track = tone === 'dark' ? 'bg-white/15' : 'bg-surface-strong'
-  const fill = tone === 'dark' ? 'bg-white' : 'bg-accent'
+  const track = tone === 'dark' ? 'bg-on-night/15' : 'bg-surface-strong'
+  const fill = tone === 'dark' ? 'bg-on-night' : 'bg-accent'
   const text = tone === 'dark' ? 'text-ink-on-dark-muted' : 'text-ink-muted'
   return (
     <div>
@@ -62,14 +62,14 @@ export function ProgressRing({done, total, label, size = 112}: {done: number; to
           cy="50"
           r={radius}
           fill="none"
-          stroke="#ffffff"
+          stroke="var(--color-on-night)"
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - ratio)}
         />
       </svg>
-      <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center text-white">
+      <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center text-on-night">
         <span className="font-display text-[1.75rem] leading-none">{Math.round(ratio * 100)}%</span>
       </span>
     </div>

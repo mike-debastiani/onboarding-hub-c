@@ -19,7 +19,7 @@ export function ResetProgress({disabled}: {disabled: boolean}) {
           Gespeicherten Fortschritt löschen
         </button>
       ) : (
-        <div className="rounded-2xl border border-danger/30 bg-white p-4">
+        <div className="rounded-2xl border border-danger/30 bg-card p-4">
           <p className="text-sm text-ink">Alle Häkchen in allen Onboardings werden gelöscht. Das lässt sich nicht rückgängig machen.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button

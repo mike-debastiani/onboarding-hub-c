@@ -3,6 +3,7 @@ import {SignIn} from '@clerk/nextjs'
 import {Suspense} from 'react'
 import {BrandMark} from '@/components/ui/brand'
 import {IconCheck} from '@/components/ui/icons'
+import {ThemeToggle} from '@/components/theme-toggle'
 
 export const metadata: Metadata = {title: 'Anmelden'}
 
@@ -13,15 +14,18 @@ export const metadata: Metadata = {title: 'Anmelden'}
  */
 export default function SignInPage() {
   return (
-    <main id="inhalt" className="flex flex-1 flex-col bg-white lg:flex-row">
+    <main id="inhalt" className="flex flex-1 flex-col bg-canvas lg:flex-row">
       {/* Linke Seite: Marke und Versprechen, auf Mobile kompakt oben */}
       <section
         aria-labelledby="willkommen"
         className="relative m-3 flex flex-col justify-between overflow-hidden rounded-[var(--radius-section)] nv-gradient p-6 sm:p-10 lg:m-4 lg:w-[52%] lg:p-14"
       >
-        <p className="text-ink">
-          <BrandMark />
-        </p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-ink">
+            <BrandMark />
+          </p>
+          <ThemeToggle />
+        </div>
         <div className="mt-10 lg:mt-0">
           <h1 id="willkommen" className="font-display text-[2.5rem] text-ink sm:text-[3.5rem] lg:text-[4rem]">
             Willkommen bei Nordvik.
@@ -32,7 +36,7 @@ export default function SignInPage() {
             {['Dein persönlicher Plan für die ersten 90 Tage', 'Wer dir wobei hilft, auf einen Blick', 'Dein Fortschritt, gespeichert auf jedem Gerät'].map(
               (text) => (
                 <li key={text} className="flex items-center gap-3">
-                  <span className="inline-flex size-7 items-center justify-center rounded-full bg-white/80 text-accent-strong">
+                  <span className="inline-flex size-7 items-center justify-center rounded-full bg-card/80 text-accent-strong">
                     <IconCheck size={16} />
                   </span>
                   {text}

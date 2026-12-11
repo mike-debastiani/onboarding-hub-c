@@ -23,7 +23,7 @@ export function SignOutButton({block = false}: {block?: boolean}) {
       className={
         block
           ? 'flex min-h-12 w-full items-center rounded-2xl px-4 text-left text-base text-ink hover:bg-surface disabled:opacity-60'
-          : 'nv-transition inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-ink disabled:opacity-60'
+          : 'nv-transition inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 text-sm font-medium text-ink hover:border-ink disabled:opacity-60'
       }
     >
       {pending ? 'Abmelden …' : 'Abmelden'}

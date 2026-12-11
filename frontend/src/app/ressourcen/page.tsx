@@ -86,7 +86,7 @@ function ResourceGrid({entries}: {entries: ResourceEntry[]}) {
             href={entry.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="nv-transition group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-5 hover:border-ink hover:shadow-[var(--shadow-float)]"
+            className="nv-transition group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-card p-5 hover:border-ink hover:shadow-[var(--shadow-float)]"
           >
             <span className="flex items-center justify-between gap-3">
               <span className="inline-flex size-10 items-center justify-center rounded-xl bg-surface text-ink">

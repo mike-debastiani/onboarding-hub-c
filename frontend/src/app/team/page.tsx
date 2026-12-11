@@ -54,7 +54,7 @@ async function Team() {
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {people.map((entry) => (
                 <li key={entry.person._id}>
-                  <article className="flex h-full flex-col rounded-[var(--radius-panel)] border border-line bg-white p-6">
+                  <article className="flex h-full flex-col rounded-[var(--radius-panel)] border border-line bg-card p-6">
                     <div className="flex items-center gap-4">
                       <Avatar name={entry.person.name} size="lg" />
                       <div className="min-w-0">

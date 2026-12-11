@@ -72,7 +72,7 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
                   </h1>
                   {onboarding.summary && <p className="mt-4 max-w-2xl text-lg text-ink-muted">{onboarding.summary}</p>}
                 </div>
-                <div className="rounded-[var(--radius-panel)] bg-white/80 p-5 shadow-[var(--shadow-ring)] backdrop-blur sm:p-6">
+                <div className="rounded-[var(--radius-panel)] bg-card/80 p-5 shadow-[var(--shadow-ring)] backdrop-blur sm:p-6">
                   <p className="text-sm font-medium text-ink">Dein Fortschritt</p>
                   <div className="mt-3">
                     <LiveProgress ids={items.map((item) => item.id)} label={`Fortschritt ${onboarding.title}`} />
@@ -89,7 +89,7 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
           </Container>
 
           {sections.length > 0 && (
-            <nav aria-label="Zeitabschnitte" className="sticky top-16 z-20 mt-6 border-b border-line/70 bg-white/85 backdrop-blur">
+            <nav aria-label="Zeitabschnitte" className="sticky top-16 z-20 mt-6 border-b border-line/70 bg-canvas/85 backdrop-blur">
               <Container>
                 <ol className="-mx-1 flex gap-1 overflow-x-auto py-2">
                   {sections.map((section) => (
@@ -155,7 +155,7 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
                           href={safeUrl(source.url) ?? '#'}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="nv-transition flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 hover:shadow-[var(--shadow-float)]"
+                          className="nv-transition flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 hover:shadow-[var(--shadow-float)]"
                         >
                           <span className="text-ink">{source.title}</span>
                           <IconExternal size={16} className="shrink-0 text-ink-subtle" />
@@ -178,7 +178,7 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
 function ModuleSection({module, startDate, items}: {module: Module; startDate: string | null; items: ReturnType<typeof trackItems>}) {
   const moduleIds = items.filter((item) => item.moduleKey === module._key).map((item) => item.id)
   return (
-    <article id={`modul-${module._key}`} aria-labelledby={`t-${module._key}`} className="scroll-mt-32 rounded-[var(--radius-panel)] border border-line bg-white p-5 sm:p-8">
+    <article id={`modul-${module._key}`} aria-labelledby={`t-${module._key}`} className="scroll-mt-32 rounded-[var(--radius-panel)] border border-line bg-card p-5 sm:p-8">
       <header className="grid gap-4 md:grid-cols-[1fr_220px] md:items-start">
         <div>
           <h3 id={`t-${module._key}`} className="font-display text-[1.625rem] text-ink sm:text-[2rem]">

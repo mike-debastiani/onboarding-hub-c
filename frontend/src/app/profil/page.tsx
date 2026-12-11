@@ -37,7 +37,7 @@ async function Profile() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
-            <section aria-labelledby="person" className="rounded-[var(--radius-panel)] border border-line bg-white p-6 sm:p-8">
+            <section aria-labelledby="person" className="rounded-[var(--radius-panel)] border border-line bg-card p-6 sm:p-8">
               <div className="flex items-center gap-4">
                 <Avatar name={viewer.name} size="lg" />
                 <div>
@@ -57,11 +57,11 @@ async function Profile() {
                 Deine Daten
               </h2>
               <dl className="mt-5 grid gap-4 text-sm">
-                <div className="rounded-2xl bg-white p-4">
+                <div className="rounded-2xl bg-card p-4">
                   <dt className="font-medium text-ink">Im Onboarding-System (Sanity)</dt>
                   <dd className="mt-1 text-ink-muted">Name, geschäftliche E-Mail und Rolle. Daraus ergibt sich, welche Onboardings du siehst.</dd>
                 </div>
-                <div className="rounded-2xl bg-white p-4">
+                <div className="rounded-2xl bg-card p-4">
                   <dt className="font-medium text-ink">In deinem Login-Konto (Clerk)</dt>
                   <dd className="mt-1 text-ink-muted">
                     Welche Aufgaben, Tasks, Quiz und Meilensteine du abgehakt hast: zurzeit {storedItems}{' '}

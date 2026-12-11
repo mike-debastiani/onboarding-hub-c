@@ -70,7 +70,7 @@ export function ProgressProvider({
         aria-live="polite"
         className={`pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto max-w-sm rounded-full px-5 py-3 text-center text-sm shadow-[var(--shadow-float)] transition-opacity sm:bottom-6 ${
           message ? 'opacity-100' : 'opacity-0'
-        } ${message?.error ? 'bg-danger text-white' : 'bg-ink text-white'}`}
+        } ${message?.error ? 'bg-danger text-canvas' : 'bg-ink text-canvas'}`}
       >
         {message?.text}
       </div>

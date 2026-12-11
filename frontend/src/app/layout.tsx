@@ -1,8 +1,10 @@
 import type {Metadata, Viewport} from 'next'
+import Script from 'next/script'
 import {ClerkProvider} from '@clerk/nextjs'
 import {deDE} from '@clerk/localizations'
 import {Geist, Hedvig_Letters_Serif, Nunito_Sans} from 'next/font/google'
 import {clerkAppearance} from '@/lib/clerk-appearance'
+import {themeInitScript} from '@/lib/theme'
 import './globals.css'
 
 const geistSans = Geist({variable: '--font-geist-sans', subsets: ['latin']})
@@ -19,22 +21,30 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: [
+    {media: '(prefers-color-scheme: light)', color: '#ffffff'},
+    {media: '(prefers-color-scheme: dark)', color: '#111113'},
+  ],
 }
 
 export default function RootLayout({children}: LayoutProps<'/'>) {
   return (
-    <html lang="de-CH" className={`${geistSans.variable} ${hedvig.variable} ${nunito.variable} h-full antialiased`}>
+    // suppressHydrationWarning: Das Skript setzt die Klasse «dark» vor React (ENT-32)
+    <html lang="de-CH" suppressHydrationWarning className={`${geistSans.variable} ${hedvig.variable} ${nunito.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#inhalt"
-          className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Zum Inhalt
         </a>
         <ClerkProvider localization={deDE} appearance={clerkAppearance} afterSignOutUrl="/sign-in">
           {children}
         </ClerkProvider>
+        {/* Setzt Hell/Dunkel vor der Hydration, damit nichts aufblitzt (ENT-32) */}
+        <Script id="nv-theme" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
       </body>
     </html>
   )

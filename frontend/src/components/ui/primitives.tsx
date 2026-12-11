@@ -13,10 +13,11 @@ const buttonBase =
   'nv-transition inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[0.95rem] font-medium disabled:cursor-not-allowed disabled:opacity-60'
 
 const buttonVariants: Record<Variant, string> = {
-  primary: 'bg-ink text-white shadow-[var(--shadow-button)] hover:bg-zinc-800',
-  secondary: 'border border-line bg-white text-ink hover:border-ink',
+  primary: 'bg-ink text-canvas shadow-[var(--shadow-button)] hover:bg-ink/85',
+  secondary: 'border border-line bg-card text-ink hover:border-ink',
   ghost: 'text-ink hover:bg-surface',
-  inverse: 'bg-white text-ink hover:bg-zinc-100',
+  // weisse Pille für dunkle Flächen (bg-night), in beiden Modi gleich
+  inverse: 'bg-on-night text-night hover:bg-on-night/90',
 }
 
 export function buttonClass(variant: Variant = 'primary', extra = '') {
@@ -69,7 +70,7 @@ export function SectionTitle({id, children, action}: {id: string; children: Reac
 
 export function Card({children, className = '', as = 'div'}: {children: ReactNode; className?: string; as?: 'div' | 'article' | 'section' | 'li'}) {
   const Tag = as
-  return <Tag className={`rounded-[var(--radius-card)] border border-line bg-white p-5 sm:p-6 ${className}`}>{children}</Tag>
+  return <Tag className={`rounded-[var(--radius-card)] border border-line bg-card p-5 sm:p-6 ${className}`}>{children}</Tag>
 }
 
 export function Badge({children, tone = 'neutral', icon}: {children: ReactNode; tone?: 'neutral' | 'accent' | 'warm' | 'dark'; icon?: ReactNode}) {
@@ -77,7 +78,7 @@ export function Badge({children, tone = 'neutral', icon}: {children: ReactNode; 
     neutral: 'bg-surface-strong text-ink-muted',
     accent: 'bg-accent-soft text-accent-strong',
     warm: 'bg-warm-soft text-warm',
-    dark: 'bg-ink text-white',
+    dark: 'bg-night text-on-night',
   }
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${tones[tone]}`}>
@@ -89,7 +90,7 @@ export function Badge({children, tone = 'neutral', icon}: {children: ReactNode; 
 
 export function Avatar({name, size = 'md', tone = 'light'}: {name: string | null | undefined; size?: 'sm' | 'md' | 'lg'; tone?: 'light' | 'dark'}) {
   const sizes = {sm: 'size-8 text-xs', md: 'size-11 text-sm', lg: 'size-14 text-base'}
-  const tones = {light: 'bg-accent-soft text-accent-strong', dark: 'bg-white/10 text-white'}
+  const tones = {light: 'bg-accent-soft text-accent-strong', dark: 'bg-on-night/10 text-on-night'}
   return (
     <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center rounded-full font-medium ${sizes[size]} ${tones[tone]}`}>
       {initials(name)}
@@ -100,7 +101,7 @@ export function Avatar({name, size = 'md', tone = 'light'}: {name: string | null
 /** Kennzahl im Stil der Dashboard-Karten der Vorlage (Serif-Zahl) */
 export function StatCard({label, value, hint}: {label: string; value: ReactNode; hint?: ReactNode}) {
   return (
-    <div className="rounded-[var(--radius-card)] border border-line bg-white p-4 sm:p-5">
+    <div className="rounded-[var(--radius-card)] border border-line bg-card p-4 sm:p-5">
       <p className="text-sm text-ink-muted">{label}</p>
       <p className="font-display mt-2 text-[2rem] text-ink sm:text-[2.5rem]">{value}</p>
       {hint && <p className="mt-1 text-sm text-ink-subtle">{hint}</p>}

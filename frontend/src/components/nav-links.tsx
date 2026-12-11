@@ -65,11 +65,11 @@ export function MobileNav({children}: {children?: React.ReactNode}) {
         }
       }}
     >
-      <summary className="nv-transition inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-white hover:border-ink">
+      <summary className="nv-transition inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-card hover:border-ink">
         <IconMenu />
         <span className="sr-only">Menü</span>
       </summary>
-      <div className="absolute inset-x-4 top-[4.25rem] z-40 rounded-[var(--radius-panel)] border border-line bg-white p-3 shadow-[var(--shadow-float)]">
+      <div className="absolute inset-x-4 top-[4.25rem] z-40 rounded-[var(--radius-panel)] border border-line bg-card p-3 shadow-[var(--shadow-float)]">
         <ul className="grid gap-1">
           {NAV_ITEMS.map((item) => {
             const active = isActive(pathname, item.href)
