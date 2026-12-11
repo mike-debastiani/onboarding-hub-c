@@ -231,6 +231,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Die Detailseite fragt mit demselben Filter plus Slug ab. Fremd oder unbekannt ergibt 404 mit identischer Meldung.
   - Die gecachten Funktionen (`'use cache'`, Tag `onboarding`) sind nicht exportiert und haben Person-ID und Rollen-ID im Cache-Schlüssel. Zwei Personen teilen sich nie einen Eintrag. Der Webhook macht alle Einträge mit einem Publish ungültig (ENT-09).
   - Die Personensuche selbst ist nicht gecacht, damit keine E-Mail im Cache-Schlüssel steht.
+  - Die Detailseite ist eine blockierende Route (`export const instant = false`). Mit Streaming wäre die Antwort schon mit Status 200 unterwegs, bevor `notFound()` greift (E, 11.12.2026). Blockierend kommt ein echter HTTP-Status 404.
 - **Begründung:** Next.js empfiehlt für Cache Components genau dieses Muster (Session ausserhalb lesen, ID in `use cache` übergeben). Ein Cache nur pro Rolle wäre bei `audience=persons` falsch.
 
 ### ENT-21 · E-Mail-Code statt Passwort, Testdomain `nordvik.example.com`

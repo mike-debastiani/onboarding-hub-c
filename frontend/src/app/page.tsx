@@ -61,7 +61,7 @@ async function MyOnboardings() {
                     {onboarding.summary && <p className="mt-1 text-zinc-600">{onboarding.summary}</p>}
                     <p className="mt-3 text-sm text-zinc-500">
                       {start ? `Start am ${start}` : 'Startdatum folgt'}
-                      {onboarding.moduleCount ? ` · ${onboarding.moduleCount} Module` : ''}
+                      {onboarding.moduleCount ? ` · ${onboarding.moduleCount} ${onboarding.moduleCount === 1 ? 'Modul' : 'Module'}` : ''}
                     </p>
                   </Link>
                 </li>

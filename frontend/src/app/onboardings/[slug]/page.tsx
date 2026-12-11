@@ -2,9 +2,8 @@ import type {Metadata} from 'next'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {PortableText} from 'next-sanity'
-import {Suspense} from 'react'
 import {AppHeader, PageShell} from '@/components/app-header'
-import {LoadingList, UnassignedNotice} from '@/components/states'
+import {UnassignedNotice} from '@/components/states'
 import {getViewer} from '@/lib/auth/viewer'
 import {formatDate, safeUrl, TIMINGS} from '@/lib/format'
 import {getMyOnboarding} from '@/sanity/lib/onboardings'
@@ -18,16 +17,14 @@ type Module = NonNullable<Onboarding['modules']>[number]
 type Block = NonNullable<Module['blocks']>[number]
 type Contact = {name: string | null; email: string | null; roleName: string | null} | null
 
-/** Detail nach Zeitabschnitten (APP-04) mit Ansprechpersonen (APP-05). */
-export default function OnboardingPage({params}: PageProps<'/onboardings/[slug]'>) {
-  return (
-    <Suspense fallback={<LoadingList />}>
-      <OnboardingDetail params={params} />
-    </Suspense>
-  )
-}
+/*
+ * Blockierende Route statt Streaming: Die Berechtigung wird geprüft, bevor der erste Byte
+ * gesendet wird. Nur so liefert ein fremdes Onboarding echten HTTP-Status 404 (SEC-02).
+ */
+export const instant = false
 
-async function OnboardingDetail({params}: {params: PageProps<'/onboardings/[slug]'>['params']}) {
+/** Detail nach Zeitabschnitten (APP-04) mit Ansprechpersonen (APP-05). */
+export default async function OnboardingPage({params}: PageProps<'/onboardings/[slug]'>) {
   const {slug} = await params
   const result = await getViewer()
   if (result.status !== 'assigned') return <UnassignedNotice />
@@ -197,7 +194,7 @@ function ContactCard({contact}: {contact: Contact}) {
       <p className="font-semibold text-zinc-900">{contact.name}</p>
       {contact.roleName && <p className="text-sm text-zinc-600">{contact.roleName}</p>}
       {contact.email && (
-        <a href={`mailto:${contact.email}`} className="mt-1 inline-flex min-h-11 items-center text-emerald-800 underline">
+        <a href={`mailto:${contact.email}`} className="mt-1 inline-flex min-h-11 items-center break-all text-emerald-800 underline">
           {contact.email}
         </a>
       )}
