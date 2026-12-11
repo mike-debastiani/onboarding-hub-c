@@ -6,6 +6,7 @@ import {cache} from 'react'
 import {PERSON_BY_EMAIL_QUERY} from '@/sanity/lib/queries'
 import {sanityFetch} from '@/sanity/lib/server-client'
 import type {PERSON_BY_EMAIL_QUERY_RESULT} from '@/sanity/types'
+import {normalizeEmail} from './email'
 
 /** Angemeldete Person, wie sie in Sanity steht. Nur IDs und Anzeigenamen, keine E-Mail. */
 export type Viewer = {
@@ -16,18 +17,6 @@ export type Viewer = {
 }
 
 export type ViewerResult = {status: 'assigned'; viewer: Viewer} | {status: 'unassigned'}
-
-/**
- * Clerk-Testadressen (nur Development-Instanz) tragen den Zusatz «+clerk_test»,
- * damit Clerk den festen Code 424242 akzeptiert. Für die Zuordnung zählt die Adresse ohne Zusatz.
- * In einer Production-Instanz (pk_live_) wird nichts entfernt.
- */
-const isClerkDevInstance = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith('pk_test_') ?? false
-
-export function normalizeEmail(email: string): string {
-  const lower = email.trim().toLowerCase()
-  return isClerkDevInstance ? lower.replace(/\+clerk_test(?=@)/, '') : lower
-}
 
 /**
  * Data Access Layer (SEC-02): ordnet die Session über die verifizierte Haupt-E-Mail

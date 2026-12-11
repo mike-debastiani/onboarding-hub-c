@@ -31,6 +31,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-21 | Knowledge Base: vier Notion-Datenbanken, Wiki-Seiten mit gefilterten Ansichten | Wissensbasis | 11.12.2026 | gilt | KB-01, KB-02, KB-04 bis KB-06, Entscheidung 7 |
 | ENT-22 | Knowledge Base als private Seite bis zur Freigabe | Wissensbasis | 11.12.2026 | gilt, vorläufig | AST-04, Sicherheitsregeln 5 und 6 |
 | ENT-23 | Login per E-Mail-Code statt Passwort, Testdomain `nordvik.example.com` | Security | 11.12.2026 | gilt, ändert ENT-18 und ENT-13 | APP-01, PRI-02 |
+| ENT-24 | Echter HTTP-404 über Vorprüfung im Proxy, E-Mail als Session-Claim | Security | 11.12.2026 | gilt | SEC-02 |
 
 ## Repo und Werkzeuge
 
@@ -233,7 +234,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Die Detailseite fragt mit demselben Filter plus Slug ab. Fremd oder unbekannt ergibt 404 mit identischer Meldung.
   - Die gecachten Funktionen (`'use cache'`, Tag `onboarding`) sind nicht exportiert und haben Person-ID und Rollen-ID im Cache-Schlüssel. Zwei Personen teilen sich nie einen Eintrag. Der Webhook macht alle Einträge mit einem Publish ungültig (ENT-09).
   - Die Personensuche selbst ist nicht gecacht, damit keine E-Mail im Cache-Schlüssel steht.
-  - Die Detailseite ist eine blockierende Route (`export const instant = false`). Mit Streaming wäre die Antwort schon mit Status 200 unterwegs, bevor `notFound()` greift (E, 11.12.2026). Blockierend kommt ein echter HTTP-Status 404.
+  - Den HTTP-Status 404 setzt der Proxy, siehe ENT-24.
 - **Begründung:** Next.js empfiehlt für Cache Components genau dieses Muster (Session ausserhalb lesen, ID in `use cache` übergeben). Ein Cache nur pro Rolle wäre bei `audience=persons` falsch.
 
 ### ENT-23 · E-Mail-Code statt Passwort, Testdomain `nordvik.example.com`
@@ -244,6 +245,15 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Login per E-Mail-Code, Passwort ist optional. Testkonten haben die Adresse `vorname.nachname+clerk_test@nordvik.example.com` und melden sich in der Development-Instanz mit dem festen Code **424242** an. Es wird kein Mail verschickt.
 - **Clerk-Einstellungen (per Clerk MCP gesetzt, 11.12.2026):** Sign-up mode «restricted», Passwort nicht Pflicht, User Lockout nach 10 Fehlversuchen für 60 Minuten (Standard), Inaktivitäts-Timeout 8 Stunden, maximale Session-Dauer 7 Tage. Organisationen und GitHub-Login sind ausgeschaltet. Die Clerk-Vorlage hatte nach dem Login eine Organisation verlangt (E, 11.12.2026).
 - **Testkonten in Clerk:** Luca Meier, Lea Brunner und «Test Unbekannt» (ohne Person in Sanity, für den Hinweis aus ENT-19).
+### ENT-24 · Echter HTTP-404 über Vorprüfung im Proxy
+
+- **Kontext:** Mit Cache Components schickt Next.js die vorgerenderte Seitenhülle sofort mit Status 200. Ein `notFound()` in der Seite zeigt zwar die 404-Ansicht ohne Inhalt, der Status bleibt aber 200, auch mit `instant = false` (E, Production 11.12.2026, und Next.js-Doku zu «Status codes»). SEC-02 verlangt 404.
+- **Entscheid:**
+  - `src/proxy.ts` prüft für `/onboardings/[slug]` vor dem Rendern mit einer GROQ-Abfrage (`CAN_VIEW_ONBOARDING_QUERY`), ob die Person das Onboarding sehen darf. Sonst: Rewrite auf `/nicht-gefunden` mit Status 404.
+  - Die E-Mail kommt als Claim `email` aus dem Clerk-Session-Token (Clerk-Einstellung `session.claims`, per MCP gesetzt). So braucht der Proxy keinen Aufruf der Clerk-API.
+  - Die Seite prüft danach weiterhin selbst (ENT-20). Fällt die Vorprüfung weg, bleibt der Inhalt geschützt, nur der Status wäre 200.
+- **Kosten:** eine zusätzliche, ungecachte Sanity-Abfrage pro Aufruf einer Detailseite.
+
 ## Wissensbasis
 
 ### ENT-21 · Knowledge Base mit vier Notion-Datenbanken

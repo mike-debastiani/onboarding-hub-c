@@ -60,3 +60,17 @@ export const VISIBLE_ONBOARDING_BY_SLUG_QUERY = defineQuery(`
     }
   }
 `)
+
+/**
+ * Vorprüfung im Proxy (SEC-02): Darf die Person mit dieser E-Mail das Onboarding sehen?
+ * Gleicher Filter wie oben, aber Person und Rolle werden in der Abfrage selbst aufgelöst.
+ */
+export const CAN_VIEW_ONBOARDING_QUERY = defineQuery(`
+  *[_type == "person" && lower(email) == $email] | order(_createdAt asc)[0] {
+    "allowed": count(*[_type == "onboarding" && slug.current == $slug && status == "aktiv" && (
+      audience == "all" ||
+      (audience == "roles" && ^.role._ref in roles[]._ref) ||
+      (audience == "persons" && ^._id in persons[]._ref)
+    )]) > 0
+  }.allowed
+`)
