@@ -37,6 +37,8 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-27 | Gestaltung angelehnt an eine Framer-Vorlage, eigene Tokens | Webapp | 11.12.2026 | gilt | UX-04, A11Y-01 bis A11Y-03 |
 | ENT-28 | Lokale Draft-Vorschau nur mit `SANITY_LOCAL_DRAFTS=1` in `next dev` | Webapp | 11.12.2026 | gilt | CMS-05, SEC-02 |
 | ENT-29 | Videos werden verlinkt, nicht eingebettet, mit Transkript | Webapp | 11.12.2026 | gilt | CMS-09, PRI-01, A11Y-01 |
+| ENT-30 | Logo von Pia in Webapp und Studio, Wortmarke als Text in Nunito Sans | Webapp | 11.12.2026 | gilt | UX-05, A11Y-03 |
+| ENT-31 | Design-System als verbindliche Styling-Guidelines, Abweichungen nur mit Hinweis | Webapp | 11.12.2026 | gilt | UX-01, A11Y-03, ENT-27 |
 
 ## Repo und Werkzeuge
 
@@ -331,4 +333,20 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 - **Kontext:** Der `videoBlock` könnte YouTube oder Vimeo einbetten.
 - **Entscheid:** Das Video wird als Karte verlinkt (öffnet in neuem Tab), die Webapp lädt keinen Drittanbieter-Player. Das Feld Transkript ist empfohlen (Warnung im Studio, wenn es fehlt), die Webapp zeigt es aufklappbar.
 - **Begründung:** Kein Tracking und keine Cookies Dritter ohne Einwilligung (PRI-01). Transkript für Barrierefreiheit (WCAG 1.2.1) und zum Lesen in der Pause ohne Ton.
+
+### ENT-30 · Logo von Pia in Webapp und Studio
+
+- **Kontext:** Pia hat entschieden, dass Nordvik ein eigenes Logo bekommt, und einen Entwurf abgelegt ([layout-ideen.md](../layout-ideen.md#6--logo), `docs/design/logo/`). Bisher zeigte die Webapp ein Platzhalter-Zeichen.
+- **Entscheid:**
+  - Signet als Inline-SVG (`BrandMark`, `NordvikSignet` in `frontend/src/components/ui/brand.tsx`) im Header und auf der Login-Seite. Favicon `icon.svg`, `apple-icon.png`, Studio-Workspace-Icon.
+  - Die Wortmarke «nordvik» ist echter Text in Nunito Sans 600 (next/font, OFL), nicht SVG-Text. Damit ist der offene Punkt aus dem Entwurf («Schrift festlegen, in Pfade umwandeln») für die Webapp gelöst: Die Schrift wird mitgeliefert, Screenreader lesen den Namen.
+  - Logo-Farben sind eigene Tokens (`brand-*`) und nur im Logo erlaubt.
+- **Begründung:** Inline-SVG lädt ohne Anfrage und bleibt scharf. Text statt Pfade ist barrierefrei und lässt sich leicht anpassen.
+- **Offen:** Für Druck oder Präsentation braucht es weiterhin eine SVG-Version mit Pfaden (H).
+
+### ENT-31 · Design-System als verbindliche Styling-Guidelines
+
+- **Kontext:** Das Frontend-Design (ENT-27, ENT-30) ist abgenommen. Mehrere Personen und Agenten arbeiten parallel am Frontend, und [layout-ideen.md](../layout-ideen.md) sammelt weitere Vorschläge (z. B. Farbrichtung, Bilder). Ohne feste Regeln driftet das Erscheinungsbild auseinander.
+- **Entscheid:** [design-system.md](../design/design-system.md) ist verbindlich. Änderungen sind erlaubt, aber nie stillschweigend: Vor der Umsetzung wird auf die Abweichung hingewiesen (betroffene Regel oder Token, Änderung, Grund), danach werden Dokument, `globals.css` und dieses Log nachgeführt. Die Regel steht auch in `CLAUDE.md`, damit Claude in jeder Session darauf achtet.
+- **Konsequenzen:** Vorschläge aus layout-ideen.md, die vom Design-System abweichen (z. B. Off-White statt Weiss, neue Akzentfarben, Fotos), brauchen einen Entscheid und ein Update des Design-Systems, bevor sie umgesetzt werden.
 

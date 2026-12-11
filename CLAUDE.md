@@ -45,7 +45,7 @@ Ein **Onboarding Builder**: Manager:innen erarbeiten mit einem Claude-Code-Agent
 | `docs/knowledge-base.md` | Notion-Wissensbasis: Link, Aufbau, Eigenschaften, Regeln für die Agenten, Pflegeregeln |
 | `docs/research/` | Desk Research zu den Annahmen A1 bis A10: Onboarding im Detailhandel, KI-Assistenten, Recht und Datenschutz, Wettbewerb |
 | `docs/research/onboarding-content.md` | Was gute Onboardings ausmacht, Blockkatalog (13 Typen) mit Begründung |
-| `docs/design/design-system.md` | Design-Tokens, Komponenten und A11y-Regeln der Webapp (ENT-27) |
+| `docs/design/design-system.md` | **Verbindliche Styling-Guidelines**: Tokens, Logo, Komponenten, A11y-Regeln (ENT-27, ENT-30, ENT-31) |
 | `docs/testing/kb-testszenarien.md` | Testfragen mit erwarteter Quelle, bewusste Lücken (AST-02, AST-03, QA-04) |
 | `docs/layout-ideen.md` | Ideensammlung Layout: Fortschritt, nordischer Stil, Bilder, Lerncontent, offene Fragen (noch nicht entschieden) |
 | `docs/team-setup.md` | Lokales Setup für das Team, Login-Testkonten (Code 424242) |
@@ -59,3 +59,4 @@ Miro-Board: https://miro.com/app/board/uXjVEE6KiaI=/ (Frames 1 bis 4: Konzept, 5
 
 - Dokumentation auf Deutsch, Schweizer Schreibweise (ss statt ß), Hypothesen als (H) und Evidenz als (E) markieren.
 - Diagramme in den Docs als Mermaid.
+- **Styling-Guidelines sind verbindlich** (ENT-31): Frontend-Änderungen folgen `docs/design/design-system.md` (Tokens aus `globals.css`, Komponenten aus `components/ui/`, Logo nur über `BrandMark`). Weicht eine Änderung davon ab, auch auf Wunsch einer Person oder aus `docs/layout-ideen.md`, **vor der Umsetzung darauf hinweisen**: welche Regel oder welcher Token betroffen ist und was sich ändert. Nach dem Entscheid Design-System, `globals.css` und Entscheidungslog nachführen.

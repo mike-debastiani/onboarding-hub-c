@@ -1,7 +1,25 @@
-# Design-System Nordvik Onboarding
+# Design-System Nordvik Onboarding (verbindlich)
 
-> Stand 11.12.2026 · Bezug: UX-01, UX-04, A11Y-03, A11Y-07, [ENT-27](../konzept/06-entscheidungen.md#ent-27--gestaltung-angelehnt-an-eine-framer-vorlage)
+> Stand 11.12.2026 · **Status: verbindliche Styling-Guidelines** ([ENT-31](../konzept/06-entscheidungen.md#ent-31--design-system-als-verbindliche-styling-guidelines)) · Bezug: UX-01, UX-04, A11Y-03, A11Y-07, [ENT-27](../konzept/06-entscheidungen.md#ent-27--gestaltung-angelehnt-an-eine-framer-vorlage), [ENT-30](../konzept/06-entscheidungen.md#ent-30--logo-von-pia-in-webapp-und-studio)
 > Umsetzung: `frontend/src/app/globals.css` (Tokens als Tailwind-Theme) und `frontend/src/components/ui/`
+
+## Verbindlichkeit und Änderungen
+
+Dieses Dokument beschreibt den Stand des Frontends nach PR #16 und dem Logo (ENT-30). Es gilt für jede Änderung an der Webapp, auch für Vorschläge aus [layout-ideen.md](../layout-ideen.md).
+
+**Regeln für alle (Menschen und Claude):**
+
+1. **Nur Tokens verwenden.** Farben, Radien, Schatten und Schriften kommen aus `globals.css` (`text-ink`, `bg-surface`, `rounded-[var(--radius-card)]` usw.). Keine neuen Hex-Werte, keine neuen Schriften, keine neuen Radien direkt im Code.
+2. **Bestehende Komponenten zuerst.** Buttons, Karten, Titel, Badges, Fortschritt und Zustände aus `components/ui/` und `components/states.tsx` verwenden, nicht nachbauen.
+3. **Muster beibehalten:** Serif nur für Headlines und Kennzahlen, Geist für alles andere. Zweifarbige Seitentitel (zweite Zeile grau). Pillen-Buttons ≥ 44 px. Karten flach mit 1-px-Linie. Verläufe nur dekorativ.
+4. **Barrierefreiheit ist nicht verhandelbar:** Kontraste aus der Farbtabelle, Status nie nur über Farbe, echte Formularelemente, Fokus sichtbar (Abschnitt «Barrierefreiheit»).
+5. **Logo** nur über `BrandMark` und `NordvikSignet` (`components/ui/brand.tsx`), Logo-Farben nur im Logo.
+
+**Änderungen sind erlaubt, aber nie stillschweigend.** Wer (oder welcher Agent) von diesem Dokument abweichen will:
+
+1. weist **vor** der Umsetzung darauf hin: welche Regel oder welcher Token betroffen ist, was sich ändert, warum;
+2. prüft die Kontraste neu, wenn Farben betroffen sind;
+3. führt nach dem Entscheid dieses Dokument und `globals.css` nach und trägt die Änderung im [Entscheidungslog](../konzept/06-entscheidungen.md) ein (neue ENT-ID, wenn sich ein Grundsatz ändert).
 
 ## Vorlage und Abgrenzung
 
@@ -25,6 +43,22 @@ Stil und Muster sind angelehnt an die Framer-Vorlage [aveno.framer.ai](https://a
 | Navigation | schlanke Kopfzeile, Logo links, Links mittig, Aktionen rechts, mobil Burger | gleich, mobil eigenes Menü mit `<details>` (ohne JavaScript bedienbar) |
 | FAQ | Akkordeon-Karten auf hellgrau, «+» rechts | `faqBlock` mit `<details>`/`<summary>` |
 
+## Logo
+
+Entwurf von Pia ([layout-ideen.md, Abschnitt 6](../layout-ideen.md#6--logo)), Quelldateien in [`logo/`](logo/). Eingebaut mit ENT-30.
+
+| Element | Umsetzung |
+|---|---|
+| Signet | Haus mit Satteldach, Wände und Diagonale bilden ein N. Inline-SVG `NordvikSignet`, Haus `brand-blue` `#3E5C76`, Diagonale `brand-sage` `#8FA98F` |
+| Wortmarke | «nordvik» als echter Text in **Nunito Sans 600**, Tracking 0.05 em, Farbe `brand-ink` `#2B2B2B` (14.4:1 auf Weiss). Daneben «Onboarding» in Geist, `ink-subtle` |
+| Header und Login | `BrandMark` (Signet 32 px + Wortmarke). Im Header als Link «Nordvik Onboarding, zur Übersicht» |
+| Favicon | `frontend/src/app/icon.svg` (Signet auf weissem, abgerundetem Grund), `apple-icon.png` 180 px |
+| Studio | Workspace-Icon `studio/components/NordvikIcon.tsx` |
+
+- Logo-Farben (`brand-*`) gelten **nur für das Logo**, nicht für UI-Elemente. UI-Akzent bleibt `accent`.
+- Salbeigrün hat auf Weiss nur 2.5:1. Das ist im Logo erlaubt (WCAG 1.4.11 nimmt Logos aus), darf aber nie Text oder Bedienelemente einfärben.
+- Mindestgrösse Signet 20 px, Schutzraum rundum ½ Signetbreite. Nicht verzerren, nicht umfärben, nicht auf dunklen Flächen ohne weissen Grund.
+
 ## Tokens
 
 ### Farben
@@ -42,6 +76,7 @@ Stil und Muster sind angelehnt an die Framer-Vorlage [aveno.framer.ai](https://a
 | `accent-soft` | `#e7efe9` | Flächen für Erfolg, Badges | Text `#1f4a36` darauf 8.6:1 |
 | `warm` | `#9a3b22` auf `#fbeee8` | Hinweise, Termine | 6.1:1 |
 | `ink-on-dark-muted` | `#a1a1aa` | Sekundärtext auf `ink` | 6.9:1 |
+| `brand-blue`, `brand-sage`, `brand-ink` | `#3e5c76`, `#8fa98f`, `#2b2b2b` | nur Logo (ENT-30) | siehe Abschnitt Logo |
 
 Fokus: 2 px `accent`, Offset 2 px, auf dunklen Flächen weiss. Status wie «erledigt» nie nur über Farbe: immer Häkchen-Icon und Text (A11Y-03).
 
@@ -57,6 +92,7 @@ Fokus: 2 px `accent`, Offset 2 px, auf dunklen Flächen weiss. Status wie «erle
 | Text | Geist | 16 px, Zeilenhöhe 1.55 | 400 | normal |
 | Klein / Meta | Geist | 14 px | 400 | normal |
 | Eyebrow | Geist | 14 px | 500 | normal |
+| Wortmarke Logo | Nunito Sans | 20.8 px | 600 | 0.05 em |
 
 Schriftgrössen in `rem`, damit Zoom bis 200 % funktioniert (A11Y-05).
 
@@ -72,16 +108,19 @@ Schriftgrössen in `rem`, damit Zoom bis 200 % funktioniert (A11Y-05).
 
 | Komponente | Datei | Muster aus der Vorlage |
 |---|---|---|
-| `AppHeader` mit Navigation | `components/app-header.tsx` | schlanke Kopfzeile, Pillen-Aktionen, mobil Menü |
-| `Button`, `ButtonLink` | `components/ui/button.tsx` | schwarze Pille mit Schatten, weisse Pille mit Linie |
-| `Eyebrow`, `PageTitle` | `components/ui/typography.tsx` | Icon-Label über Serif-Headline, zweite Zeile grau |
-| `Card`, `Panel` | `components/ui/card.tsx` | 16-px-Karte mit Linie, 32-px-Sektion auf `surface` |
-| `StatCard` | `components/ui/stat-card.tsx` | Kennzahl in Serif wie im Dashboard-Mockup |
+| `AppHeader`, `PageShell`, `AppFooter` | `components/app-header.tsx` | schlanke Kopfzeile, Pillen-Aktionen, mobil Menü |
+| `DesktopNav`, `MobileNav` | `components/nav-links.tsx` | Navigation mit `aria-current`, mobil `<details>` |
+| `BrandMark`, `NordvikSignet` | `components/ui/brand.tsx` | eigenes Logo (ENT-30) |
+| `ButtonLink`, `buttonClass` | `components/ui/primitives.tsx` | schwarze Pille mit Schatten, weisse Pille mit Linie, ghost, inverse |
+| `Eyebrow`, `PageTitle`, `SectionTitle` | `components/ui/primitives.tsx` | Icon-Label über Serif-Headline, zweite Zeile grau |
+| `Card`, `Container` | `components/ui/primitives.tsx` | 16-px-Karte mit Linie, Inhaltsbreite 1200 px |
+| `StatCard` | `components/ui/primitives.tsx` | Kennzahl in Serif wie im Dashboard-Mockup |
+| `Badge`, `Avatar` | `components/ui/primitives.tsx` | kleine Pille; Initialen statt Fotos |
 | `ProgressBar`, `ProgressRing` | `components/ui/progress.tsx` | eigene Ergänzung, `role="progressbar"` mit Wert und Label |
-| `Badge` | `components/ui/badge.tsx` | kleine Pille, Text plus Icon |
-| `Avatar` | `components/ui/avatar.tsx` | Initialen statt Fotos (keine Bilder der Vorlage, keine Personenfotos) |
+| Icons | `components/ui/icons.tsx` | eigene Linien-Icons, `aria-hidden` |
 | Blöcke | `components/blocks/*` | je Blocktyp eine Darstellung, siehe [Blockkatalog](../research/onboarding-content.md#blockkatalog) |
 | Zustände | `components/states.tsx` | Laden (Skeleton), leer, Fehler, nicht zugeordnet, 404 |
+| Clerk-Login | `lib/clerk-appearance.ts` | Karte 24 px, Serif-Titel, Pillen-Button |
 
 ## Barrierefreiheit (WCAG 2.2 AA)
 
