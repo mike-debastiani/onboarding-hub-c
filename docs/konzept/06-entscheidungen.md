@@ -32,6 +32,11 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-22 | Knowledge Base als private Seite bis zur Freigabe | Wissensbasis | 11.12.2026 | gilt, vorläufig | AST-04, Sicherheitsregeln 5 und 6 |
 | ENT-23 | Login per E-Mail-Code statt Passwort, Testdomain `nordvik.example.com` | Security | 11.12.2026 | gilt, ändert ENT-18 und ENT-13 | APP-01, PRI-02 |
 | ENT-24 | Echter HTTP-404 über Vorprüfung im Proxy, E-Mail als Session-Claim | Security | 11.12.2026 | gilt | SEC-02 |
+| ENT-25 | Neun neue Blocktypen, Zeitbezug als relativer Tag | Datenmodell | 11.12.2026 | gilt | CMS-09, CMS-08 |
+| ENT-26 | Fortschritt in Clerk `privateMetadata`, nur serverseitig, nur Item-IDs | Security | 11.12.2026 | gilt, erledigt Entscheidung 4 | APP-13, PRI-01, FUT-01 |
+| ENT-27 | Gestaltung angelehnt an eine Framer-Vorlage, eigene Tokens | Webapp | 11.12.2026 | gilt | UX-04, A11Y-01 bis A11Y-03 |
+| ENT-28 | Lokale Draft-Vorschau nur mit `SANITY_LOCAL_DRAFTS=1` in `next dev` | Webapp | 11.12.2026 | gilt | CMS-05, SEC-02 |
+| ENT-29 | Videos werden verlinkt, nicht eingebettet, mit Transkript | Webapp | 11.12.2026 | gilt | CMS-09, PRI-01, A11Y-01 |
 
 ## Repo und Werkzeuge
 
@@ -277,3 +282,53 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 - **Konsequenzen:**
   - Konzept 02 nennt einen freigegebenen Teamspace «Onboarding-Wissen». Bis zur Freigabe sehen nur die Kontoinhaberin bzw. der Kontoinhaber und deren MCP-Verbindungen die Seite.
   - Vor dem Test der Agenten (AST-04, QA-04) Seite teilen oder in einen Teamspace verschieben, der Onboarding-Agent nur mit Leserechten.
+
+## Inhalte, Fortschritt und Gestaltung
+
+### ENT-25 · Neun neue Blocktypen, Zeitbezug als relativer Tag
+
+- **Kontext:** Bisher gab es vier Blocktypen (CMS-01). CMS-08 nannte toolIntro, video, quiz und task als «Could». Die Recherche in [onboarding-content.md](../research/onboarding-content.md) zeigt, welche Bausteine Plattformen nutzen und was die Forschung stützt.
+- **Entscheid:**
+  - Neu: `videoBlock`, `toolIntroBlock`, `quizBlock`, `taskBlock`, `milestoneBlock`, `eventBlock`, `faqBlock`, `quoteBlock`, `resourceListBlock`. Alle mit `basedOn`/`adapted` (ENT-08), Validierung und Studio-Preview. Die vier bestehenden Typen bleiben kompatibel, `contactBlock` bekommt das optionale Feld `relation`.
+  - Termine, Tasks und Meilensteine haben einen **relativen Tag** (`day`, `dueDay`): Tag 1 = `startDate`, Kalendertage, gerechnet in Europe/Zurich. Ohne Startdatum zeigt die Webapp «Tag n».
+  - Nicht umgesetzt: Umfrage, Formular, Gamification, SCORM (Begründung im Research-Dokument).
+- **Begründung:** Relative Tage machen Vorlagen wiederverwendbar. Ein festes Datum müsste in jedem kopierten Onboarding angepasst werden. (H) Sandra plant in Wochen ab Start, nicht in Kalenderdaten.
+- **Konsequenzen:** Schema deployt, Typen neu generiert. Der Builder-Agent muss die neuen Typen kennen (BLD-08).
+
+### ENT-26 · Fortschritt in Clerk `privateMetadata`
+
+- **Kontext:** Offene Entscheidung 4 («Fortschritt speichern»). Das Dashboard (APP-09) zeigt Fortschritt, und Abhaken soll auf allen Geräten gelten. PRI-01 verlangt: keine Personendaten ausserhalb des Nötigen.
+- **Optionen:**
+  1. Nur im Browser (`localStorage`): keine Daten auf dem Server, aber nicht geräteübergreifend und beim Löschen des Browsers weg.
+  2. Eigenes Sanity-Dokument pro Person mit Write-Token auf dem Server: mischt Personendaten mit redaktionellem Inhalt, braucht einen Schreib-Token in der Webapp und Regeln, damit das Studio diese Dokumente nicht anzeigt.
+  3. Supabase o. ä.: zusätzlicher Dienst, zusätzlicher Vertrag, zusätzliche Secrets.
+  4. **Clerk `privateMetadata`** am Benutzerkonto.
+- **Entscheid:** Option 4.
+  - Gespeichert werden nur IDs abgehakter Einheiten pro Onboarding: `{ onboardingProgress: { <onboardingId>: ["<modulKey>.<blockKey>[.<hash>]", …] } }`. Keine Texte, keine Zeitstempel, keine Quiz-Antworten.
+  - `privateMetadata` ist nur serverseitig lesbar und schreibbar (E, Clerk-Doku). Schreiben nur über die Server Action `setItemDone`: Session prüfen, Rate-Limit 60/min, Person zugeordnet, Onboarding in der sichtbaren Liste (ENT-20), Item-ID existiert im Onboarding. Max. 200 Einträge pro Onboarding.
+  - Die Person sieht unter `/profil`, was gespeichert ist, und kann es löschen. Mit dem Clerk-Konto wird der Fortschritt mitgelöscht.
+- **Begründung:** Keine neue Infrastruktur, kein neues Secret (`CLERK_SECRET_KEY` existiert), geräteübergreifend, Löschkonzept gratis. Daten bleiben beim Dienst, der die Person ohnehin kennt.
+- **Grenzen:**
+  - Limit 8 KB Metadaten pro Konto (E, Clerk). Reicht für mehrere hundert IDs.
+  - Führungskräfte sehen den Fortschritt nicht. Das ist gewollt (Vertrauen, PRI-01). Eine Team-Übersicht wäre eine neue Entscheidung.
+  - Checklisten-IDs enthalten einen Hash des Textes. Ändert jemand den Text, ist der Haken für diesen Punkt weg (H, selten und unkritisch).
+  - Read-Modify-Write ohne Sperre: Zwei gleichzeitige Klicks auf zwei Geräten können sich überschreiben (H, selten).
+
+### ENT-27 · Gestaltung angelehnt an eine Framer-Vorlage
+
+- **Kontext:** Die Webapp soll professionell wirken. Vorgabe: Stil der Vorlage «Aveno» (Framer) übernehmen, aber keine Logos, Texte oder Bilder.
+- **Entscheid:** Eigene Tokens nach der Analyse der Vorlage, festgehalten in [design-system.md](../design/design-system.md): Serif-Headlines (Hedvig Letters Serif), Geist als Fliesstext, Zinc-Grautöne, grosse Radien, Pillenbuttons, weiche Verläufe. Eigenes Akzentgrün `#2f6b4f` für Nordvik. Eigene Icons und eigenes Logo-Zeichen. Clerk-Login per `appearance`.
+- **Begründung:** Alle Farbpaare erfüllen WCAG 2.2 AA (Kontraste im Design-System-Dokument). Keine Bilder nötig, die Verläufe sind CSS.
+
+### ENT-28 · Lokale Draft-Vorschau nur mit Schalter
+
+- **Kontext:** Die Beispiel-Onboardings liegen als Draft vor (ENT-15). Um sie lokal anzusehen, ohne sie zu publizieren, braucht die Webapp die Perspektive `drafts`.
+- **Entscheid:** `SANITY_LOCAL_DRAFTS=1` schaltet die Perspektive `drafts` ein, aber nur wenn `NODE_ENV=development` und `VERCEL` nicht gesetzt ist. In Production und auf Vercel gilt immer `published`.
+- **Begründung:** Ein Schalter allein wäre gefährlich (ein falsch gesetztes Env in Vercel würde Drafts zeigen). Die doppelte Bedingung schliesst das aus. Sichtbarkeit (ENT-20) gilt auch für Drafts.
+
+### ENT-29 · Videos verlinken statt einbetten
+
+- **Kontext:** Der `videoBlock` könnte YouTube oder Vimeo einbetten.
+- **Entscheid:** Das Video wird als Karte verlinkt (öffnet in neuem Tab), die Webapp lädt keinen Drittanbieter-Player. Das Feld Transkript ist empfohlen (Warnung im Studio, wenn es fehlt), die Webapp zeigt es aufklappbar.
+- **Begründung:** Kein Tracking und keine Cookies Dritter ohne Einwilligung (PRI-01). Transkript für Barrierefreiheit (WCAG 1.2.1) und zum Lesen in der Pause ohne Ton.
+

@@ -29,7 +29,8 @@ Abgeleitet aus dem [Product Brief](../product-brief.md#5-scope-für-vier-tage), 
 - Builder-Agent erstellt einen Draft live im Chat (Demo-Moment)
 - Mitarbeitenden-Agent in einfacher Form: ein Rollen-Prompt und Lesezugriff auf die Demo-Wissensbasis
 - Demo-Wissensbasis in Notion: erste Version mit 60 fiktiven Wissensartikeln, 20 Ansprechpersonen, 8 Standorten und 11 Trainings ([knowledge-base.md](../knowledge-base.md))
-- **Nicht im MVP:** Fortschritt speichern, Quiz, Kompetenz-Check, Team-Übersicht, Workshop-Empfehlungen, SSO und HR-Anbindung, Mehrsprachigkeit, Vektor-Sync
+- **Nicht im MVP:** Kompetenz-Check, Team-Übersicht für Führungskräfte, Workshop-Empfehlungen, SSO und HR-Anbindung, Mehrsprachigkeit, Vektor-Sync
+- **Nach MVP umgesetzt (11.12.2026):** Fortschritt speichern (ENT-26), Quiz und weitere Blocktypen (ENT-25), Dashboard, Ansprechpersonen, Ressourcen, Profil (APP-09 bis APP-13)
 
 Die Phasen 1 bis 6 oben passen in den Tagesplan des Product Briefs: Tag 1 = Phase 1, Tag 2 = Phase 2, Tag 3 = Phasen 3 bis 5, Tag 4 = Phase 6 und Durchstich.
 
@@ -42,7 +43,7 @@ Getroffene Entscheidungen mit Begründung stehen im [Entscheidungslog](06-entsch
 | 1 | ~~Auth-Provider~~ | Clerk · Auth.js (Magic Link) · Supabase Auth | **Entschieden:** Clerk mit E-Mail und Passwort, siehe [ENT-18](06-entscheidungen.md#ent-18--auth-provider-clerk) |
 | 2 | Wo liegen die Agent Harnesses? | Ordner `agents/` im Repo · eigenes Repo | Im Repo, damit Schema und Agent-Regeln zusammen versioniert sind |
 | 3 | ~~Studio-Hosting~~ | eingebettet unter `/studio` · Sanity-Hosting | **Entschieden:** eingebettet, siehe [ENT-02](06-entscheidungen.md#ent-02--studio-eingebettet-unter-studio) |
-| 4 | Fortschritt speichern | gar nicht · Sanity · Supabase | Erst nach MVP entscheiden |
+| 4 | ~~Fortschritt speichern~~ | gar nicht · Sanity · Supabase · Clerk | **Entschieden:** Clerk `privateMetadata`, nur serverseitig, nur IDs, siehe [ENT-26](06-entscheidungen.md#ent-26--fortschritt-in-clerk-privatemetadata) |
 | 5 | Wo läuft der Onboarding-Agent? | Claude-Projekt in der Claude-App · Claude Code | Claude-Projekt: kein Terminal nötig, niedrigere Hürde für neue Personen |
 | 6 | Haben neue Personen einen Claude-Zugang? | Team-Plan · eigener Account · nur in der Demo | Für das Bootcamp klären |
 | 7 | ~~Notion-Struktur~~ | ein Teamspace · Datenbank mit Tags | **Entschieden:** vier Datenbanken mit Wiki-Seiten, siehe [ENT-21](06-entscheidungen.md#ent-21--knowledge-base-mit-vier-notion-datenbanken) und [knowledge-base.md](../knowledge-base.md) |

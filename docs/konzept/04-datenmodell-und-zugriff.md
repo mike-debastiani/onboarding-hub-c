@@ -39,7 +39,7 @@ erDiagram
         boolean adapted
     }
     BLOCK {
-        string _type "textBlock | checklistBlock | linkBlock | contactBlock"
+        string _type "13 Typen, siehe Blocktypen"
         reference basedOn "blockTemplate, nur lesen"
         boolean adapted
     }
@@ -92,16 +92,33 @@ Vorlagen werden ins Onboarding **kopiert, nicht referenziert**. Im Studio geht d
 
 ### Blocktypen (MVP fett)
 
-| Typ | Schema-Name | Inhalt |
+Seit 11.12.2026 13 Typen ([ENT-25](06-entscheidungen.md#ent-25--neun-neue-blocktypen-zeitbezug-als-relativer-tag), CMS-09). Herleitung und Einsatz: [Blockkatalog](../research/onboarding-content.md#blockkatalog). Alle Blöcke haben `basedOn` und `adapted`. «Tag» heisst relativ zum `startDate` (Tag 1 = Start, Kalendertage, negativ = vor dem Start).
+
+| Typ | Schema-Name | Inhalt | abhakbar |
+|---|---|---|---|
+| **text** | `textBlock` | Überschrift, Portable Text (Normal, Zwischentitel, Listen) | – |
+| **checklist** | `checklistBlock` | Titel, Liste von Aufgaben (mind. 1, eindeutig) | jeder Punkt |
+| **link** | `linkBlock` | Titel, URL (http/https), Beschreibung | – |
+| **contact** | `contactBlock` | Referenz auf Person, Beziehung (`buddy`, `fuehrung`, `fachlich`, `support`, optional), Grund | – |
+| video | `videoBlock` | Titel, URL (https), Dauer (Warnung ab 6 Min.), Beschreibung, Transkript (empfohlen) | – |
+| toolIntro | `toolIntroBlock` | Tool, Zweck, Zugang, erste Schritte (1–7), URL, Kontakt (Person) | – |
+| quiz | `quizBlock` | Titel, Einleitung, 1–10 Fragen mit 2–5 Optionen, genau eine richtig, Erklärung | ja, wenn alles richtig |
+| task | `taskBlock` | Titel, Ziel, Schritte (max. 7), Ergebnis (Pflicht), fällig an Tag, Reviewer (Person) | ja |
+| milestone | `milestoneBlock` | Titel, Tag (Pflicht, −30 bis 365), Beschreibung, Kriterien (1–6), Gespräch mit (Person) | ja |
+| event | `eventBlock` | Titel, Tag, Uhrzeit (HH:MM), Dauer, Ort, Beschreibung, mitbringen, Gastgeber:in (Person) | – |
+| faq | `faqBlock` | Titel, 1–12 Fragen mit Antwort | – |
+| quote | `quoteBlock` | Wert, Zitat (max. 400 Zeichen), Person, Funktion | – |
+| resourceList | `resourceListBlock` | Titel, Einträge mit Titel, URL, Beschreibung, Art (Artikel, Video, Dokument, Tool, Kurs) | – |
+
+### Fortschritt (ENT-26)
+
+| Was | Wo | Inhalt |
 |---|---|---|
-| **text** | `textBlock` | Überschrift, Portable Text (Normal, Zwischentitel, Listen) |
-| **checklist** | `checklistBlock` | Titel, Liste von Aufgaben (mind. 1) |
-| **link** | `linkBlock` | Titel, URL (http/https), Beschreibung |
-| **contact** | `contactBlock` | Referenz auf Person, Grund («Fragen zum Planungsassistenten») |
-| toolIntro | – | Tool-Name, Zweck, Zugang beantragen, erste Schritte |
-| video | – | URL, Dauer |
-| quiz | – | Fragen mit Antworten |
-| task | – | «Dein erster Task» mit Ziel und Abgabe |
+| Abgehakte Einheiten | Clerk `privateMetadata.onboardingProgress` | `{ <onboardingId>: ["<modulKey>.<blockKey>", "<modulKey>.<blockKey>.<hash>"] }`, max. 200 pro Onboarding |
+
+- Item-IDs: Checkliste `<modulKey>.<blockKey>.<djb2-Hash des Punkts>`, sonst `<modulKey>.<blockKey>` (`frontend/src/lib/progress/items.ts`).
+- Schreiben nur über die Server Action `setItemDone` (`frontend/src/app/actions/progress.ts`) mit Prüfung von Session, Rate-Limit, Sichtbarkeit und Item-ID. Lesen nur serverseitig.
+- Keine Zeitstempel, keine Quiz-Antworten, keine Texte. Einsicht und Löschen unter `/profil`.
 
 ### Testdaten
 
@@ -112,6 +129,16 @@ Testmatrix SEC-02 (Stand 11.12.2026, per MCP als Draft angelegt, von Hand publiz
 | Luca Meier | Verkaufsberater:in Küche & Bad | «Onboarding Verkaufsberater:in Küche & Bad», «Willkommen bei Nordvik» |
 | Lea Brunner (neu) | Verkaufsberater:in Wohnen | «Onboarding Verkaufsberater:in Wohnen», «Willkommen bei Nordvik», «Persönliche Einarbeitung Lea» (`audience=persons`) |
 | Nadia Frei | IT-Support | «Willkommen bei Nordvik» |
+
+Beispiel-Onboardings für die neuen Blöcke (11.12.2026, per MCP als **Draft** angelegt, Publish durch einen Menschen, Quellen aus der Notion-Wissensbasis):
+
+| Draft-ID | Titel | `audience` | Start |
+|---|---|---|---|
+| `drafts.onboarding-90-tage-kueche-bad` | Deine ersten 90 Tage: Verkauf Küche & Bad | roles: Küche & Bad | 7.12.2026 |
+| `drafts.onboarding-nordvik-grundlagen` | Nordvik-Grundlagen: Werte, Sicherheit und Organisation | all | – |
+| `drafts.onboarding-einstieg-wohnen` | Einstieg Verkauf Wohnen | roles: Wohnen | 14.12.2026 |
+| `drafts.onboarding-luca-planungsassistent` | Luca: Dein Plan für den KI-Planungsassistenten | persons: Luca | 7.12.2026 |
+| `drafts.onboarding-einfuehrungstag-dezember` | Einführungstag für Neue im Dezember | persons: Luca, Lea | 15.12.2026 |
 
 Für `audience=persons` gibt es «Persönliche Einarbeitung Lea» (nur Lea Brunner). Fehler beim Laden aus Sanity werden in `sanityFetch` bereinigt: Ins Log gehen nur Statuscode und Korrelations-ID (digest), keine Anfrage-URL mit E-Mail (REL-01).
 
@@ -156,6 +183,7 @@ GROQ-Filter, immer serverseitig mit Werten aus der Session:
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk im Browser (ENT-18) | ja (unkritisch) |
 | `CLERK_SECRET_KEY` | Session-Prüfung auf dem Server | **nein** |
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `/sign-in` | ja |
+| `SANITY_LOCAL_DRAFTS` | nur lokal: `1` zeigt Drafts in `next dev`, wirkt nie auf Vercel (ENT-28) | ja (unkritisch, nicht in Vercel setzen) |
 
 Die Werte stehen lokal in `frontend/.env.local` (Vorlage `frontend/.env.example`) und in Vercel für Production und Preview, Token und Secret als «Sensitive». Für das eigenständige Studio und die Sanity-CLI gibt es `studio/.env` mit `SANITY_STUDIO_PROJECT_ID` und `SANITY_STUDIO_DATASET` (nicht geheim).
 
@@ -170,6 +198,7 @@ Die Werte stehen lokal in `frontend/.env.local` (Vorlage `frontend/.env.example`
 | Webhook | `POST /api/revalidate`: Rate-Limit 10/min (429), Signaturprüfung mit `parseBody` (401), dann `revalidateTag("onboarding", { expire: 0 })`. Filter im Sanity-Webhook: `_type in ["onboarding", "role", "person"]`, Projection `{_type}`, ohne Drafts |
 | Login | Clerk, `src/proxy.ts` leitet ohne Session auf `/sign-in` ([ENT-18](06-entscheidungen.md#ent-18--auth-provider-clerk)) |
 | Zuordnung | verifizierte Haupt-E-Mail → `person.email` in `src/lib/auth/viewer.ts`, unbekannt → Hinweis ohne Inhalte (ENT-19) |
-| Sichtbarkeit | Filter oben in `VISIBLE_ONBOARDINGS_QUERY` und `VISIBLE_ONBOARDING_BY_SLUG_QUERY`, Detail fremd → 404 (ENT-20) |
+| Sichtbarkeit | Filter oben in `VISIBLE_ONBOARDINGS_QUERY`, `VISIBLE_ONBOARDINGS_FULL_QUERY` (Dashboard, Team, Ressourcen) und `VISIBLE_ONBOARDING_BY_SLUG_QUERY`, Detail fremd → 404 (ENT-20) |
+| Fortschritt | Clerk `privateMetadata`, Server Action mit Rate-Limit 60/min pro Konto (ENT-26) |
 | Cache pro Person | `'use cache'` mit Person-ID und Rollen-ID im Schlüssel, nicht exportiert, Tag `onboarding` |
 | Grenze | Das Rate-Limit zählt im Speicher pro Server-Instanz, nicht global |
