@@ -63,6 +63,7 @@ flowchart LR
 4. [Datenmodell und Zugriffsrechte](04-datenmodell-und-zugriff.md): Sanity-Schema, Sichtbarkeit, Sicherheit
 5. [Roadmap und offene Entscheidungen](05-roadmap-und-offene-punkte.md): Phasen, MVP-Schnitt, Risiken
 6. [Entscheidungslog](06-entscheidungen.md): Getroffene Entscheidungen mit Begründung und Konsequenzen
+7. [Website-Architektur](07-website-architektur.md): Sitemap, Aufbau der Seiten mit Menüs, wo welches Kapitel liegt
 
 Discovery-Dokumente: [Product Brief](../product-brief.md) · [Personas mit VPC](../personas.md) · [NABC](../nabc.md)
 
