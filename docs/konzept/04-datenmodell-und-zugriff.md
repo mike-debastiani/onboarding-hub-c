@@ -105,7 +105,17 @@ Vorlagen werden ins Onboarding **kopiert, nicht referenziert**. Im Studio geht d
 
 ### Testdaten
 
-`studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example`), Modul- und Blockvorlagen. Import mit `npm run seed:import` (legt nur fehlende Dokumente an), erzeugt durch `studio/seed/build-seed.py`.
+Testmatrix SEC-02 (Stand 11.12.2026, per MCP als Draft angelegt, Publizieren durch einen Menschen):
+
+| Person | Rolle | sieht |
+|---|---|---|
+| Luca Meier | Verkaufsberater:in Küche & Bad | «Onboarding Verkaufsberater:in Küche & Bad», «Willkommen bei Nordvik» |
+| Lea Brunner (neu) | Verkaufsberater:in Wohnen | «Onboarding Verkaufsberater:in Wohnen», «Willkommen bei Nordvik» |
+| Nadia Frei | IT-Support | «Willkommen bei Nordvik» |
+
+`audience=persons` ist noch ohne Testfall, weil ein Draft nur publizierte Personen referenzieren kann. Nach dem Publish von Lea Brunner nachholen.
+
+`studio/seed/nordvik.ndjson` enthält fiktive Rollen, Personen (`@nordvik.example.com`), Modul- und Blockvorlagen. Import mit `npm run seed:import` (legt nur fehlende Dokumente an), erzeugt durch `studio/seed/build-seed.py`.
 
 ## Sichtbarkeit
 
@@ -143,7 +153,9 @@ GROQ-Filter, immer serverseitig mit Werten aus der Session:
 | `NEXT_PUBLIC_SANITY_DATASET` | Dataset-Name | ja (unkritisch) |
 | `SANITY_API_READ_TOKEN` | Lesen im privaten Dataset | **nein** |
 | `SANITY_REVALIDATE_SECRET` | Signaturprüfung des Webhooks, identisch im Sanity-Webhook | **nein** |
-| Auth-Variablen | je nach Provider | **nein** |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk im Browser (ENT-18) | ja (unkritisch) |
+| `CLERK_SECRET_KEY` | Session-Prüfung auf dem Server | **nein** |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `/sign-in` | ja |
 
 Die Werte stehen lokal in `frontend/.env.local` (Vorlage `frontend/.env.example`) und in Vercel für Production und Preview, Token und Secret als «Sensitive». Für das eigenständige Studio und die Sanity-CLI gibt es `studio/.env` mit `SANITY_STUDIO_PROJECT_ID` und `SANITY_STUDIO_DATASET` (nicht geheim).
 
@@ -156,4 +168,8 @@ Die Werte stehen lokal in `frontend/.env.local` (Vorlage `frontend/.env.example`
 | Lesen | `frontend/src/sanity/lib/server-client.ts` mit `server-only`, Perspektive `published`, ohne CDN |
 | Cache | `'use cache'` mit `cacheTag("onboarding")`, Fallback `cacheLife("hours")` |
 | Webhook | `POST /api/revalidate`: Rate-Limit 10/min (429), Signaturprüfung mit `parseBody` (401), dann `revalidateTag("onboarding", { expire: 0 })`. Filter im Sanity-Webhook: `_type in ["onboarding", "role", "person"]`, Projection `{_type}`, ohne Drafts |
+| Login | Clerk, `src/proxy.ts` leitet ohne Session auf `/sign-in` ([ENT-18](06-entscheidungen.md#ent-18--auth-provider-clerk)) |
+| Zuordnung | verifizierte Haupt-E-Mail → `person.email` in `src/lib/auth/viewer.ts`, unbekannt → Hinweis ohne Inhalte (ENT-19) |
+| Sichtbarkeit | Filter oben in `VISIBLE_ONBOARDINGS_QUERY` und `VISIBLE_ONBOARDING_BY_SLUG_QUERY`, Detail fremd → 404 (ENT-20) |
+| Cache pro Person | `'use cache'` mit Person-ID und Rollen-ID im Schlüssel, nicht exportiert, Tag `onboarding` |
 | Grenze | Das Rate-Limit zählt im Speicher pro Server-Instanz, nicht global |
