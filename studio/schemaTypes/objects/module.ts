@@ -12,7 +12,7 @@ export const timingOptions = [
 ]
 
 /**
- * Themen-Kategorien (CMS-09, ENT-24, docs/research/06-onboarding-kategorien.md).
+ * Themen-Kategorien (CMS-09, ENT-24, docs/research/theorie/06-onboarding-kategorien.md).
  * Zweite Achse neben dem Zeitpunkt. Fixe Liste, damit der Builder-Agent
  * fehlende Kategorien erkennen kann und keine eigenen Werte erfindet.
  */
