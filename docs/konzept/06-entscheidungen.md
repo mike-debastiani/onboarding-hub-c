@@ -101,7 +101,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 
 ### ENT-24 · Kategorie pro Modul mit festen Werten
 
-- **Kontext:** Die Zeitachse (`timing`) sagt, *wann* etwas kommt, aber nicht, *worum* es geht. Das Team hat Onboarding-Kategorien festgelegt; die Recherche hat sie ergänzt ([research/06-onboarding-kategorien.md](../research/06-onboarding-kategorien.md)). Der Builder-Agent soll erkennen, wenn ein Thema wie die KI-Richtlinie fehlt (BLD-05).
+- **Kontext:** Die Zeitachse (`timing`) sagt, *wann* etwas kommt, aber nicht, *worum* es geht. Das Team hat Onboarding-Kategorien festgelegt; die Recherche hat sie ergänzt ([research/theorie/06-onboarding-kategorien.md](../research/theorie/06-onboarding-kategorien.md)). Der Builder-Agent soll erkennen, wenn ein Thema wie die KI-Richtlinie fehlt (BLD-05).
 - **Entscheid:**
   - Neues Pflichtfeld `category` an Modul und Modulvorlage mit den festen Werten `unternehmen`, `fachlich`, `team`, `sicherheit`, `organisation` und `entwicklung`.
   - Die Kategorie hängt am **Modul**, nicht am Block: Module sind thematische Einheiten (z. B. «Den KI-Planungsassistenten kennenlernen»).
