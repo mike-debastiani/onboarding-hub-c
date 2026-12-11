@@ -9,14 +9,22 @@ import {dataset, projectId} from '../env'
  * «server-only» lässt den Build abbrechen, sobald diese Datei in Client-Code
  * importiert wird. So kann der Read-Token nie im Browser-Bundle landen.
  */
+/**
+ * Lokale Draft-Vorschau (ENT-28): Nur mit `next dev` (NODE_ENV=development), ausserhalb von
+ * Vercel und mit SANITY_LOCAL_DRAFTS=1 zeigt die Webapp auch Drafts. Ein Build läuft immer mit
+ * NODE_ENV=production, darum kann die Vorschau in Production und Previews nie aktiv sein.
+ */
+export const localDraftPreview =
+  process.env.NODE_ENV === 'development' && !process.env.VERCEL && process.env.SANITY_LOCAL_DRAFTS === '1'
+
 const client = createClient({
   projectId,
   dataset,
   apiVersion,
   // Kein CDN: Nach einem Publish soll die nächste Abfrage den neuen Stand sehen.
   useCdn: false,
-  // Nur publizierte Inhalte. Drafts des Agenten erscheinen nie in der Webapp.
-  perspective: 'published',
+  // Nur publizierte Inhalte. Drafts des Agenten erscheinen nie in der Webapp (ausser lokal, siehe oben).
+  perspective: localDraftPreview ? 'drafts' : 'published',
 })
 
 /** Führt eine GROQ-Abfrage mit dem Read-Token aus. Der Token wird erst hier gelesen. */

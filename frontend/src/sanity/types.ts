@@ -15,13 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: ../frontend/src/sanity/schema.json
-export type PersonReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "person";
-};
-
 export type BlockTemplateReference = {
   _ref: string;
   _type: "reference";
@@ -29,10 +22,136 @@ export type BlockTemplateReference = {
   [internalGroqTypeReferenceTo]?: "blockTemplate";
 };
 
+export type ResourceListBlock = {
+  _type: "resourceListBlock";
+  title?: string;
+  items?: Array<{
+    title?: string;
+    url?: string;
+    description?: string;
+    kind?: "artikel" | "video" | "dokument" | "tool" | "kurs";
+    _type: "resource";
+    _key: string;
+  }>;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type QuoteBlock = {
+  _type: "quoteBlock";
+  value?: string;
+  quote?: string;
+  author?: string;
+  authorRole?: string;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type FaqBlock = {
+  _type: "faqBlock";
+  title?: string;
+  items?: Array<{
+    question?: string;
+    answer?: string;
+    _type: "faqItem";
+    _key: string;
+  }>;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type PersonReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "person";
+};
+
+export type EventBlock = {
+  _type: "eventBlock";
+  title?: string;
+  day?: number;
+  startTime?: string;
+  durationMinutes?: number;
+  location?: string;
+  description?: string;
+  bring?: Array<string>;
+  host?: PersonReference;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type MilestoneBlock = {
+  _type: "milestoneBlock";
+  title?: string;
+  day?: number;
+  description?: string;
+  criteria?: Array<string>;
+  checkInWith?: PersonReference;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type TaskBlock = {
+  _type: "taskBlock";
+  title?: string;
+  goal?: string;
+  steps?: Array<string>;
+  deliverable?: string;
+  dueDay?: number;
+  reviewer?: PersonReference;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type QuizBlock = {
+  _type: "quizBlock";
+  title?: string;
+  intro?: string;
+  questions?: Array<{
+    question?: string;
+    options?: Array<{
+      text?: string;
+      correct?: boolean;
+      _type: "quizOption";
+      _key: string;
+    }>;
+    explanation?: string;
+    _type: "quizQuestion";
+    _key: string;
+  }>;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type ToolIntroBlock = {
+  _type: "toolIntroBlock";
+  toolName?: string;
+  purpose?: string;
+  access?: string;
+  firstSteps?: Array<string>;
+  url?: string;
+  contact?: PersonReference;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
+export type VideoBlock = {
+  _type: "videoBlock";
+  title?: string;
+  url?: string;
+  durationMinutes?: number;
+  description?: string;
+  transcript?: string;
+  basedOn?: BlockTemplateReference;
+  adapted?: boolean;
+};
+
 export type ContactBlock = {
   _type: "contactBlock";
   person?: PersonReference;
   reason?: string;
+  relation?: "buddy" | "fuehrung" | "fachlich" | "support";
   basedOn?: BlockTemplateReference;
   adapted?: boolean;
 };
@@ -110,6 +229,33 @@ export type Module = {
     | ({
         _key: string;
       } & ContactBlock)
+    | ({
+        _key: string;
+      } & VideoBlock)
+    | ({
+        _key: string;
+      } & ToolIntroBlock)
+    | ({
+        _key: string;
+      } & QuizBlock)
+    | ({
+        _key: string;
+      } & TaskBlock)
+    | ({
+        _key: string;
+      } & MilestoneBlock)
+    | ({
+        _key: string;
+      } & EventBlock)
+    | ({
+        _key: string;
+      } & FaqBlock)
+    | ({
+        _key: string;
+      } & QuoteBlock)
+    | ({
+        _key: string;
+      } & ResourceListBlock)
   >;
   basedOn?: ModuleTemplateReference;
   adapted?: boolean;
@@ -136,6 +282,33 @@ export type BlockTemplate = {
     | ({
         _key: string;
       } & ContactBlock)
+    | ({
+        _key: string;
+      } & VideoBlock)
+    | ({
+        _key: string;
+      } & ToolIntroBlock)
+    | ({
+        _key: string;
+      } & QuizBlock)
+    | ({
+        _key: string;
+      } & TaskBlock)
+    | ({
+        _key: string;
+      } & MilestoneBlock)
+    | ({
+        _key: string;
+      } & EventBlock)
+    | ({
+        _key: string;
+      } & FaqBlock)
+    | ({
+        _key: string;
+      } & QuoteBlock)
+    | ({
+        _key: string;
+      } & ResourceListBlock)
   >;
 };
 
@@ -168,6 +341,33 @@ export type ModuleTemplate = {
     | ({
         _key: string;
       } & ContactBlock)
+    | ({
+        _key: string;
+      } & VideoBlock)
+    | ({
+        _key: string;
+      } & ToolIntroBlock)
+    | ({
+        _key: string;
+      } & QuizBlock)
+    | ({
+        _key: string;
+      } & TaskBlock)
+    | ({
+        _key: string;
+      } & MilestoneBlock)
+    | ({
+        _key: string;
+      } & EventBlock)
+    | ({
+        _key: string;
+      } & FaqBlock)
+    | ({
+        _key: string;
+      } & QuoteBlock)
+    | ({
+        _key: string;
+      } & ResourceListBlock)
   >;
   description?: string;
   roles?: Array<
@@ -391,8 +591,17 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | PersonReference
   | BlockTemplateReference
+  | ResourceListBlock
+  | QuoteBlock
+  | FaqBlock
+  | PersonReference
+  | EventBlock
+  | MilestoneBlock
+  | TaskBlock
+  | QuizBlock
+  | ToolIntroBlock
+  | VideoBlock
   | ContactBlock
   | LinkBlock
   | ChecklistBlock
@@ -443,18 +652,25 @@ export type VISIBLE_ONBOARDINGS_QUERY_RESULT = Array<{
 }>;
 
 // Source: ../frontend/src/sanity/lib/queries.ts
-// Variable: VISIBLE_ONBOARDING_BY_SLUG_QUERY
-// Query: *[_type == "onboarding" && status == "aktiv" && (    audience == "all" ||    (audience == "roles" && $roleId in roles[]._ref) ||    (audience == "persons" && $personId in persons[]._ref)  ) && slug.current == $slug][0] {    _id,    title,    summary,    startDate,    "contactPerson": contactPerson->{name, email, "roleName": role->name},    modules[] {      _key,      title,      timing,      goal,      blocks[] {        _key,        _type,        _type == "textBlock" => {heading, body},        _type == "checklistBlock" => {title, items},        _type == "linkBlock" => {title, url, description},        _type == "contactBlock" => {reason, "person": person->{name, email, "roleName": role->name}}      }    }  }
-export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
+// Variable: VISIBLE_ONBOARDINGS_FULL_QUERY
+// Query: *[_type == "onboarding" && status == "aktiv" && (    audience == "all" ||    (audience == "roles" && $roleId in roles[]._ref) ||    (audience == "persons" && $personId in persons[]._ref)  )] | order(coalesce(startDate, "9999-12-31") asc, title asc) {    _id,    title,    "slug": slug.current,    summary,    startDate,    "contactPerson": contactPerson->{_id, name, email, "roleName": role->name},    sources[] {_key, title, url},    modules[] {    _key,    title,    timing,    goal,    blocks[] {      _key,      _type,      _type == "textBlock" => {heading, body},      _type == "checklistBlock" => {title, items},      _type == "linkBlock" => {title, url, description},      _type == "contactBlock" => {reason, relation, "person": person->{_id, name, email, "roleName": role->name}},      _type == "videoBlock" => {title, url, durationMinutes, description, transcript},      _type == "toolIntroBlock" => {toolName, purpose, access, firstSteps, url, "contact": contact->{_id, name, email, "roleName": role->name}},      _type == "quizBlock" => {title, intro, questions[] {_key, question, explanation, options[] {_key, text, correct}}},      _type == "taskBlock" => {title, goal, steps, deliverable, dueDay, "reviewer": reviewer->{_id, name, email, "roleName": role->name}},      _type == "milestoneBlock" => {title, day, description, criteria, "checkInWith": checkInWith->{_id, name, email, "roleName": role->name}},      _type == "eventBlock" => {title, day, startTime, durationMinutes, location, description, bring, "host": host->{_id, name, email, "roleName": role->name}},      _type == "faqBlock" => {title, items[] {_key, question, answer}},      _type == "quoteBlock" => {value, quote, author, authorRole},      _type == "resourceListBlock" => {title, items[] {_key, title, url, description, kind}}    }  }  }
+export type VISIBLE_ONBOARDINGS_FULL_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
+  slug: string | null;
   summary: string | null;
   startDate: string | null;
   contactPerson: {
+    _id: string;
     name: string | null;
     email: string | null;
     roleName: string | null;
   } | null;
+  sources: Array<{
+    _key: string;
+    title: string | null;
+    url: string | null;
+  }> | null;
   modules: Array<{
     _key: string;
     title: string | null;
@@ -471,7 +687,9 @@ export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
           _key: string;
           _type: "contactBlock";
           reason: string | null;
+          relation: "buddy" | "fachlich" | "fuehrung" | "support" | null;
           person: {
+            _id: string;
             name: string | null;
             email: string | null;
             roleName: string | null;
@@ -479,10 +697,102 @@ export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
         }
       | {
           _key: string;
+          _type: "eventBlock";
+          title: string | null;
+          day: number | null;
+          startTime: string | null;
+          durationMinutes: number | null;
+          location: string | null;
+          description: string | null;
+          bring: Array<string> | null;
+          host: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "faqBlock";
+          title: string | null;
+          items: Array<{
+            _key: string;
+            question: string | null;
+            answer: string | null;
+          }> | null;
+        }
+      | {
+          _key: string;
           _type: "linkBlock";
           title: string | null;
           url: string | null;
           description: string | null;
+        }
+      | {
+          _key: string;
+          _type: "milestoneBlock";
+          title: string | null;
+          day: number | null;
+          description: string | null;
+          criteria: Array<string> | null;
+          checkInWith: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "quizBlock";
+          title: string | null;
+          intro: string | null;
+          questions: Array<{
+            _key: string;
+            question: string | null;
+            explanation: string | null;
+            options: Array<{
+              _key: string;
+              text: string | null;
+              correct: boolean | null;
+            }> | null;
+          }> | null;
+        }
+      | {
+          _key: string;
+          _type: "quoteBlock";
+          value: string | null;
+          quote: string | null;
+          author: string | null;
+          authorRole: string | null;
+        }
+      | {
+          _key: string;
+          _type: "resourceListBlock";
+          title: string | null;
+          items: Array<{
+            _key: string;
+            title: string | null;
+            url: string | null;
+            description: string | null;
+            kind: "artikel" | "dokument" | "kurs" | "tool" | "video" | null;
+          }> | null;
+        }
+      | {
+          _key: string;
+          _type: "taskBlock";
+          title: string | null;
+          goal: string | null;
+          steps: Array<string> | null;
+          deliverable: string | null;
+          dueDay: number | null;
+          reviewer: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
         }
       | {
           _key: string;
@@ -507,6 +817,224 @@ export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
             _key: string;
           }> | null;
         }
+      | {
+          _key: string;
+          _type: "toolIntroBlock";
+          toolName: string | null;
+          purpose: string | null;
+          access: string | null;
+          firstSteps: Array<string> | null;
+          url: string | null;
+          contact: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "videoBlock";
+          title: string | null;
+          url: string | null;
+          durationMinutes: number | null;
+          description: string | null;
+          transcript: string | null;
+        }
+    > | null;
+  }> | null;
+}>;
+
+// Source: ../frontend/src/sanity/lib/queries.ts
+// Variable: VISIBLE_ONBOARDING_BY_SLUG_QUERY
+// Query: *[_type == "onboarding" && status == "aktiv" && (    audience == "all" ||    (audience == "roles" && $roleId in roles[]._ref) ||    (audience == "persons" && $personId in persons[]._ref)  ) && slug.current == $slug][0] {    _id,    title,    "slug": slug.current,    summary,    startDate,    "contactPerson": contactPerson->{_id, name, email, "roleName": role->name},    sources[] {_key, title, url},    modules[] {    _key,    title,    timing,    goal,    blocks[] {      _key,      _type,      _type == "textBlock" => {heading, body},      _type == "checklistBlock" => {title, items},      _type == "linkBlock" => {title, url, description},      _type == "contactBlock" => {reason, relation, "person": person->{_id, name, email, "roleName": role->name}},      _type == "videoBlock" => {title, url, durationMinutes, description, transcript},      _type == "toolIntroBlock" => {toolName, purpose, access, firstSteps, url, "contact": contact->{_id, name, email, "roleName": role->name}},      _type == "quizBlock" => {title, intro, questions[] {_key, question, explanation, options[] {_key, text, correct}}},      _type == "taskBlock" => {title, goal, steps, deliverable, dueDay, "reviewer": reviewer->{_id, name, email, "roleName": role->name}},      _type == "milestoneBlock" => {title, day, description, criteria, "checkInWith": checkInWith->{_id, name, email, "roleName": role->name}},      _type == "eventBlock" => {title, day, startTime, durationMinutes, location, description, bring, "host": host->{_id, name, email, "roleName": role->name}},      _type == "faqBlock" => {title, items[] {_key, question, answer}},      _type == "quoteBlock" => {value, quote, author, authorRole},      _type == "resourceListBlock" => {title, items[] {_key, title, url, description, kind}}    }  }  }
+export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  summary: string | null;
+  startDate: string | null;
+  contactPerson: {
+    _id: string;
+    name: string | null;
+    email: string | null;
+    roleName: string | null;
+  } | null;
+  sources: Array<{
+    _key: string;
+    title: string | null;
+    url: string | null;
+  }> | null;
+  modules: Array<{
+    _key: string;
+    title: string | null;
+    timing: "monat-1" | "monat-2-3" | "tag-1" | "vor-start" | "woche-1" | null;
+    goal: string | null;
+    blocks: Array<
+      | {
+          _key: string;
+          _type: "checklistBlock";
+          title: string | null;
+          items: Array<string> | null;
+        }
+      | {
+          _key: string;
+          _type: "contactBlock";
+          reason: string | null;
+          relation: "buddy" | "fachlich" | "fuehrung" | "support" | null;
+          person: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "eventBlock";
+          title: string | null;
+          day: number | null;
+          startTime: string | null;
+          durationMinutes: number | null;
+          location: string | null;
+          description: string | null;
+          bring: Array<string> | null;
+          host: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "faqBlock";
+          title: string | null;
+          items: Array<{
+            _key: string;
+            question: string | null;
+            answer: string | null;
+          }> | null;
+        }
+      | {
+          _key: string;
+          _type: "linkBlock";
+          title: string | null;
+          url: string | null;
+          description: string | null;
+        }
+      | {
+          _key: string;
+          _type: "milestoneBlock";
+          title: string | null;
+          day: number | null;
+          description: string | null;
+          criteria: Array<string> | null;
+          checkInWith: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "quizBlock";
+          title: string | null;
+          intro: string | null;
+          questions: Array<{
+            _key: string;
+            question: string | null;
+            explanation: string | null;
+            options: Array<{
+              _key: string;
+              text: string | null;
+              correct: boolean | null;
+            }> | null;
+          }> | null;
+        }
+      | {
+          _key: string;
+          _type: "quoteBlock";
+          value: string | null;
+          quote: string | null;
+          author: string | null;
+          authorRole: string | null;
+        }
+      | {
+          _key: string;
+          _type: "resourceListBlock";
+          title: string | null;
+          items: Array<{
+            _key: string;
+            title: string | null;
+            url: string | null;
+            description: string | null;
+            kind: "artikel" | "dokument" | "kurs" | "tool" | "video" | null;
+          }> | null;
+        }
+      | {
+          _key: string;
+          _type: "taskBlock";
+          title: string | null;
+          goal: string | null;
+          steps: Array<string> | null;
+          deliverable: string | null;
+          dueDay: number | null;
+          reviewer: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "textBlock";
+          heading: string | null;
+          body: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "h3" | "normal";
+            listItem?: "bullet" | "number";
+            markDefs?: Array<{
+              href?: string;
+              _type: "link";
+              _key: string;
+            }>;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+        }
+      | {
+          _key: string;
+          _type: "toolIntroBlock";
+          toolName: string | null;
+          purpose: string | null;
+          access: string | null;
+          firstSteps: Array<string> | null;
+          url: string | null;
+          contact: {
+            _id: string;
+            name: string | null;
+            email: string | null;
+            roleName: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
+          _type: "videoBlock";
+          title: string | null;
+          url: string | null;
+          durationMinutes: number | null;
+          description: string | null;
+          transcript: string | null;
+        }
     > | null;
   }> | null;
 } | null;
@@ -521,7 +1049,8 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "person" && lower(email) == $email] | order(_createdAt asc)[0] {\n    _id,\n    name,\n    "roleId": role._ref,\n    "roleName": role->name\n  }\n': PERSON_BY_EMAIL_QUERY_RESULT;
     '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  )] | order(coalesce(startDate, "9999-12-31") asc, title asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    startDate,\n    "moduleCount": count(modules)\n  }\n': VISIBLE_ONBOARDINGS_QUERY_RESULT;
-    '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  ) && slug.current == $slug][0] {\n    _id,\n    title,\n    summary,\n    startDate,\n    "contactPerson": contactPerson->{name, email, "roleName": role->name},\n    modules[] {\n      _key,\n      title,\n      timing,\n      goal,\n      blocks[] {\n        _key,\n        _type,\n        _type == "textBlock" => {heading, body},\n        _type == "checklistBlock" => {title, items},\n        _type == "linkBlock" => {title, url, description},\n        _type == "contactBlock" => {reason, "person": person->{name, email, "roleName": role->name}}\n      }\n    }\n  }\n': VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  )] | order(coalesce(startDate, "9999-12-31") asc, title asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    startDate,\n    "contactPerson": contactPerson->{_id, name, email, "roleName": role->name},\n    sources[] {_key, title, url},\n    modules[] {\n    _key,\n    title,\n    timing,\n    goal,\n    blocks[] {\n      _key,\n      _type,\n      _type == "textBlock" => {heading, body},\n      _type == "checklistBlock" => {title, items},\n      _type == "linkBlock" => {title, url, description},\n      _type == "contactBlock" => {reason, relation, "person": person->{_id, name, email, "roleName": role->name}},\n      _type == "videoBlock" => {title, url, durationMinutes, description, transcript},\n      _type == "toolIntroBlock" => {toolName, purpose, access, firstSteps, url, "contact": contact->{_id, name, email, "roleName": role->name}},\n      _type == "quizBlock" => {title, intro, questions[] {_key, question, explanation, options[] {_key, text, correct}}},\n      _type == "taskBlock" => {title, goal, steps, deliverable, dueDay, "reviewer": reviewer->{_id, name, email, "roleName": role->name}},\n      _type == "milestoneBlock" => {title, day, description, criteria, "checkInWith": checkInWith->{_id, name, email, "roleName": role->name}},\n      _type == "eventBlock" => {title, day, startTime, durationMinutes, location, description, bring, "host": host->{_id, name, email, "roleName": role->name}},\n      _type == "faqBlock" => {title, items[] {_key, question, answer}},\n      _type == "quoteBlock" => {value, quote, author, authorRole},\n      _type == "resourceListBlock" => {title, items[] {_key, title, url, description, kind}}\n    }\n  }\n  }\n': VISIBLE_ONBOARDINGS_FULL_QUERY_RESULT;
+    '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  ) && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    startDate,\n    "contactPerson": contactPerson->{_id, name, email, "roleName": role->name},\n    sources[] {_key, title, url},\n    modules[] {\n    _key,\n    title,\n    timing,\n    goal,\n    blocks[] {\n      _key,\n      _type,\n      _type == "textBlock" => {heading, body},\n      _type == "checklistBlock" => {title, items},\n      _type == "linkBlock" => {title, url, description},\n      _type == "contactBlock" => {reason, relation, "person": person->{_id, name, email, "roleName": role->name}},\n      _type == "videoBlock" => {title, url, durationMinutes, description, transcript},\n      _type == "toolIntroBlock" => {toolName, purpose, access, firstSteps, url, "contact": contact->{_id, name, email, "roleName": role->name}},\n      _type == "quizBlock" => {title, intro, questions[] {_key, question, explanation, options[] {_key, text, correct}}},\n      _type == "taskBlock" => {title, goal, steps, deliverable, dueDay, "reviewer": reviewer->{_id, name, email, "roleName": role->name}},\n      _type == "milestoneBlock" => {title, day, description, criteria, "checkInWith": checkInWith->{_id, name, email, "roleName": role->name}},\n      _type == "eventBlock" => {title, day, startTime, durationMinutes, location, description, bring, "host": host->{_id, name, email, "roleName": role->name}},\n      _type == "faqBlock" => {title, items[] {_key, question, answer}},\n      _type == "quoteBlock" => {value, quote, author, authorRole},\n      _type == "resourceListBlock" => {title, items[] {_key, title, url, description, kind}}\n    }\n  }\n  }\n': VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "person" && lower(email) == $email] | order(_createdAt asc)[0] {\n    "allowed": count(*[_type == "onboarding" && slug.current == $slug && status == "aktiv" && (\n      audience == "all" ||\n      (audience == "roles" && ^.role._ref in roles[]._ref) ||\n      (audience == "persons" && ^._id in persons[]._ref)\n    )]) > 0\n  }.allowed\n': CAN_VIEW_ONBOARDING_QUERY_RESULT;
   }
 }
