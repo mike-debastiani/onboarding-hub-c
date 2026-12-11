@@ -31,6 +31,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-21 | Knowledge Base: vier Notion-Datenbanken, Wiki-Seiten mit gefilterten Ansichten | Wissensbasis | 11.12.2026 | gilt | KB-01, KB-02, KB-04 bis KB-06, Entscheidung 7 |
 | ENT-22 | Knowledge Base als private Seite bis zur Freigabe | Wissensbasis | 11.12.2026 | gilt, vorläufig | AST-04, Sicherheitsregeln 5 und 6 |
 | ENT-23 | Login per E-Mail-Code statt Passwort, Testdomain `nordvik.example.com` | Security | 11.12.2026 | gilt, ändert ENT-18 und ENT-13 | APP-01, PRI-02 |
+| ENT-24 | Pflichtfeld `category` mit 6 festen Werten pro Modul | Datenmodell | 11.12.2026 | gilt | CMS-09, BLD-05 |
 
 ## Repo und Werkzeuge
 
@@ -97,6 +98,16 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - `person.role` ist Pflicht.
 - **Begründung:** `text` ist ein reservierter Sanity-Typ. Feste Zeitpunkte lassen sich sortieren und verhindern, dass der Agent eigene Werte erfindet. Ohne Rolle funktioniert `audience=roles` nicht.
 - **Details:** [04-datenmodell-und-zugriff.md](04-datenmodell-und-zugriff.md#sanity-schema-umgesetzt-cms-01)
+
+### ENT-24 · Kategorie pro Modul mit festen Werten
+
+- **Kontext:** Die Zeitachse (`timing`) sagt, *wann* etwas kommt, aber nicht, *worum* es geht. Das Team hat Onboarding-Kategorien festgelegt; die Recherche hat sie ergänzt ([research/06-onboarding-kategorien.md](../research/06-onboarding-kategorien.md)). Der Builder-Agent soll erkennen, wenn ein Thema wie die KI-Richtlinie fehlt (BLD-05).
+- **Entscheid:**
+  - Neues Pflichtfeld `category` an Modul und Modulvorlage mit den festen Werten `unternehmen`, `fachlich`, `team`, `sicherheit`, `organisation` und `entwicklung`.
+  - Die Kategorie hängt am **Modul**, nicht am Block: Module sind thematische Einheiten (z. B. «Den KI-Planungsassistenten kennenlernen»).
+  - Welche Kategorien Pflicht sind, prüft der Agent (BLD-05), nicht das Studio. Die Liste der Pflichtkategorien ist noch offen.
+- **Begründung:** Feste Werte wie bei `timing` (ENT-07): Der Agent kann keine eigenen Kategorien erfinden, Webapp und Agent können filtern und Lücken zählen.
+- **Konsequenzen:** Bestehende Module ohne Kategorie zeigen im Studio einen Validierungsfehler und lassen sich erst nach dem Nachtragen wieder publizieren. Die Webapp zeigt Module ohne Kategorie weiterhin an. Das Schema muss mit `npm run schema:deploy` deployt werden, damit der Sanity MCP das Feld kennt.
 
 ### ENT-08 · Vorlagen werden kopiert, nicht referenziert
 

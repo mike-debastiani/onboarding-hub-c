@@ -507,6 +507,39 @@
           },
           "optional": true
         },
+        "category": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "unternehmen"
+              },
+              {
+                "type": "string",
+                "value": "fachlich"
+              },
+              {
+                "type": "string",
+                "value": "team"
+              },
+              {
+                "type": "string",
+                "value": "sicherheit"
+              },
+              {
+                "type": "string",
+                "value": "organisation"
+              },
+              {
+                "type": "string",
+                "value": "entwicklung"
+              }
+            ]
+          },
+          "optional": true
+        },
         "goal": {
           "type": "objectAttribute",
           "value": {
@@ -823,6 +856,39 @@
             {
               "type": "string",
               "value": "monat-2-3"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "category": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "unternehmen"
+            },
+            {
+              "type": "string",
+              "value": "fachlich"
+            },
+            {
+              "type": "string",
+              "value": "team"
+            },
+            {
+              "type": "string",
+              "value": "sicherheit"
+            },
+            {
+              "type": "string",
+              "value": "organisation"
+            },
+            {
+              "type": "string",
+              "value": "entwicklung"
             }
           ]
         },

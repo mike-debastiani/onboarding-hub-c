@@ -50,7 +50,7 @@ docs = [
                 "reason": "Fragen zum KI-Planungsassistenten"}]},
     # Modulvorlagen
     {"_id": "moduleTemplate-erster-tag", "_type": "moduleTemplate", "title": "Erster Tag im Haus",
-     "timing": "tag-1", "goal": "Ankommen, das Team kennenlernen und alle Zugänge haben.",
+     "timing": "tag-1", "category": "team", "goal": "Ankommen, das Team kennenlernen und alle Zugänge haben.",
      "description": "Standardmodul für den ersten Arbeitstag in allen Häusern.",
      "blocks": [
          {"_type": "textBlock", "_key": "b1", "heading": "Willkommen bei Nordvik",
@@ -63,7 +63,7 @@ docs = [
           "basedOn": ref("blockTemplate-kontakt-it-support"), "adapted": False},
      ]},
     {"_id": "moduleTemplate-planungsassistent", "_type": "moduleTemplate",
-     "title": "Den KI-Planungsassistenten kennenlernen", "timing": "woche-1",
+     "title": "Den KI-Planungsassistenten kennenlernen", "timing": "woche-1", "category": "fachlich",
      "goal": "Eine einfache Küchenplanung mit dem Assistenten vorbereiten und mit Kundschaft besprechen können.",
      "description": "Für Rollen, die im Verkauf mit dem Planungsassistenten arbeiten.",
      "roles": [ref("role-verkauf-kueche-bad", "r1")],

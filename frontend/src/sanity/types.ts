@@ -96,6 +96,13 @@ export type Module = {
   _type: "module";
   title?: string;
   timing?: "vor-start" | "tag-1" | "woche-1" | "monat-1" | "monat-2-3";
+  category?:
+    | "unternehmen"
+    | "fachlich"
+    | "team"
+    | "sicherheit"
+    | "organisation"
+    | "entwicklung";
   goal?: string;
   blocks?: Array<
     | ({
@@ -154,6 +161,13 @@ export type ModuleTemplate = {
   _rev: string;
   title?: string;
   timing?: "vor-start" | "tag-1" | "woche-1" | "monat-1" | "monat-2-3";
+  category?:
+    | "unternehmen"
+    | "fachlich"
+    | "team"
+    | "sicherheit"
+    | "organisation"
+    | "entwicklung";
   goal?: string;
   blocks?: Array<
     | ({
@@ -444,7 +458,7 @@ export type VISIBLE_ONBOARDINGS_QUERY_RESULT = Array<{
 
 // Source: ../frontend/src/sanity/lib/queries.ts
 // Variable: VISIBLE_ONBOARDING_BY_SLUG_QUERY
-// Query: *[_type == "onboarding" && status == "aktiv" && (    audience == "all" ||    (audience == "roles" && $roleId in roles[]._ref) ||    (audience == "persons" && $personId in persons[]._ref)  ) && slug.current == $slug][0] {    _id,    title,    summary,    startDate,    "contactPerson": contactPerson->{name, email, "roleName": role->name},    modules[] {      _key,      title,      timing,      goal,      blocks[] {        _key,        _type,        _type == "textBlock" => {heading, body},        _type == "checklistBlock" => {title, items},        _type == "linkBlock" => {title, url, description},        _type == "contactBlock" => {reason, "person": person->{name, email, "roleName": role->name}}      }    }  }
+// Query: *[_type == "onboarding" && status == "aktiv" && (    audience == "all" ||    (audience == "roles" && $roleId in roles[]._ref) ||    (audience == "persons" && $personId in persons[]._ref)  ) && slug.current == $slug][0] {    _id,    title,    summary,    startDate,    "contactPerson": contactPerson->{name, email, "roleName": role->name},    modules[] {      _key,      title,      timing,      category,      goal,      blocks[] {        _key,        _type,        _type == "textBlock" => {heading, body},        _type == "checklistBlock" => {title, items},        _type == "linkBlock" => {title, url, description},        _type == "contactBlock" => {reason, "person": person->{name, email, "roleName": role->name}}      }    }  }
 export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
   _id: string;
   title: string | null;
@@ -459,6 +473,14 @@ export type VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT = {
     _key: string;
     title: string | null;
     timing: "monat-1" | "monat-2-3" | "tag-1" | "vor-start" | "woche-1" | null;
+    category:
+      | "entwicklung"
+      | "fachlich"
+      | "organisation"
+      | "sicherheit"
+      | "team"
+      | "unternehmen"
+      | null;
     goal: string | null;
     blocks: Array<
       | {
@@ -516,7 +538,7 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "person" && lower(email) == $email] | order(_createdAt asc)[0] {\n    _id,\n    name,\n    "roleId": role._ref,\n    "roleName": role->name\n  }\n': PERSON_BY_EMAIL_QUERY_RESULT;
     '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  )] | order(coalesce(startDate, "9999-12-31") asc, title asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    summary,\n    startDate,\n    "moduleCount": count(modules)\n  }\n': VISIBLE_ONBOARDINGS_QUERY_RESULT;
-    '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  ) && slug.current == $slug][0] {\n    _id,\n    title,\n    summary,\n    startDate,\n    "contactPerson": contactPerson->{name, email, "roleName": role->name},\n    modules[] {\n      _key,\n      title,\n      timing,\n      goal,\n      blocks[] {\n        _key,\n        _type,\n        _type == "textBlock" => {heading, body},\n        _type == "checklistBlock" => {title, items},\n        _type == "linkBlock" => {title, url, description},\n        _type == "contactBlock" => {reason, "person": person->{name, email, "roleName": role->name}}\n      }\n    }\n  }\n': VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "onboarding" && status == "aktiv" && (\n    audience == "all" ||\n    (audience == "roles" && $roleId in roles[]._ref) ||\n    (audience == "persons" && $personId in persons[]._ref)\n  ) && slug.current == $slug][0] {\n    _id,\n    title,\n    summary,\n    startDate,\n    "contactPerson": contactPerson->{name, email, "roleName": role->name},\n    modules[] {\n      _key,\n      title,\n      timing,\n      category,\n      goal,\n      blocks[] {\n        _key,\n        _type,\n        _type == "textBlock" => {heading, body},\n        _type == "checklistBlock" => {title, items},\n        _type == "linkBlock" => {title, url, description},\n        _type == "contactBlock" => {reason, "person": person->{name, email, "roleName": role->name}}\n      }\n    }\n  }\n': VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

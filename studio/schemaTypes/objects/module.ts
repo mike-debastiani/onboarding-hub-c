@@ -11,6 +11,20 @@ export const timingOptions = [
   {title: 'Monat 2–3', value: 'monat-2-3'},
 ]
 
+/**
+ * Themen-Kategorien (CMS-09, ENT-24, docs/research/06-onboarding-kategorien.md).
+ * Zweite Achse neben dem Zeitpunkt. Fixe Liste, damit der Builder-Agent
+ * fehlende Kategorien erkennen kann und keine eigenen Werte erfindet.
+ */
+export const categoryOptions = [
+  {title: 'Unternehmen', value: 'unternehmen'},
+  {title: 'Fachlich / Rollenspezifisch', value: 'fachlich'},
+  {title: 'Mein Team', value: 'team'},
+  {title: 'Sicherheit & Compliance', value: 'sicherheit'},
+  {title: 'Organisation & Administration', value: 'organisation'},
+  {title: 'Entwicklung & Feedback', value: 'entwicklung'},
+]
+
 /** Inhaltsfelder eines Moduls, gemeinsam für Modul im Onboarding und Modulvorlage. */
 export const moduleContentFields = [
   defineField({
@@ -24,6 +38,14 @@ export const moduleContentFields = [
     title: 'Zeitpunkt',
     type: 'string',
     options: {list: timingOptions, layout: 'dropdown'},
+    validation: (rule) => rule.required(),
+  }),
+  defineField({
+    name: 'category',
+    title: 'Kategorie',
+    type: 'string',
+    description: 'Worum geht es in diesem Modul? Ein Modul hat genau eine Kategorie.',
+    options: {list: categoryOptions, layout: 'dropdown'},
     validation: (rule) => rule.required(),
   }),
   defineField({name: 'goal', title: 'Ziel des Moduls', type: 'text', rows: 2}),
@@ -63,11 +85,12 @@ export const module = defineType({
     }),
   ],
   preview: {
-    select: {title: 'title', timing: 'timing', template: 'basedOn.title'},
-    prepare: ({title, timing, template}) => ({
+    select: {title: 'title', timing: 'timing', category: 'category', template: 'basedOn.title'},
+    prepare: ({title, timing, category, template}) => ({
       title,
       subtitle: [
         timingOptions.find((option) => option.value === timing)?.title,
+        categoryOptions.find((option) => option.value === category)?.title,
         template ? `aus Vorlage «${template}»` : null,
       ]
         .filter(Boolean)

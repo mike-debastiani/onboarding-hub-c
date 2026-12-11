@@ -5,7 +5,7 @@ import {PortableText} from 'next-sanity'
 import {AppHeader, PageShell} from '@/components/app-header'
 import {UnassignedNotice} from '@/components/states'
 import {getViewer} from '@/lib/auth/viewer'
-import {formatDate, safeUrl, TIMINGS} from '@/lib/format'
+import {CATEGORIES, formatDate, safeUrl, TIMINGS} from '@/lib/format'
 import {getMyOnboarding} from '@/sanity/lib/onboardings'
 import type {VISIBLE_ONBOARDING_BY_SLUG_QUERY_RESULT} from '@/sanity/types'
 
@@ -98,8 +98,12 @@ export default async function OnboardingPage({params}: PageProps<'/onboardings/[
 }
 
 function ModuleCard({module}: {module: Module}) {
+  const category = module.category ? CATEGORIES[module.category] : undefined
   return (
     <article className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm sm:p-5">
+      {category && (
+        <p className="mb-1 text-xs font-medium uppercase tracking-wide text-emerald-800">{category}</p>
+      )}
       <h3 className="text-lg font-semibold text-zinc-900">{module.title}</h3>
       {module.goal && (
         <p className="mt-1 text-zinc-700">

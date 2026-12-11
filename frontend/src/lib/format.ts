@@ -16,6 +16,16 @@ export const TIMINGS = [
   {value: 'monat-2-3', label: 'Monat 2–3'},
 ] as const
 
+/** Bezeichnungen der Modul-Kategorien (CMS-09, ENT-24), gleiche Werte wie im Studio */
+export const CATEGORIES: Record<string, string> = {
+  unternehmen: 'Unternehmen',
+  fachlich: 'Fachlich',
+  team: 'Mein Team',
+  sicherheit: 'Sicherheit & Compliance',
+  organisation: 'Organisation & Administration',
+  entwicklung: 'Entwicklung & Feedback',
+}
+
 /** Nur http(s)-Links ausgeben, alles andere verwerfen */
 export function safeUrl(value: string | null | undefined): string | null {
   if (!value) return null

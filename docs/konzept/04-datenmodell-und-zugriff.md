@@ -33,6 +33,7 @@ erDiagram
     MODULE {
         string title "Pflicht"
         string timing "vor-start | tag-1 | woche-1 | monat-1 | monat-2-3"
+        string category "unternehmen | fachlich | team | sicherheit | organisation | entwicklung, Pflicht"
         text goal
         array blocks "mind. 1"
         reference basedOn "moduleTemplate, nur lesen"
@@ -78,6 +79,7 @@ Module, Blöcke und Quellen sind im MVP **eingebettete Arrays** im Onboarding-Do
 | `timing` als freier Text | feste Werte `vor-start`, `tag-1`, `woche-1`, `monat-1`, `monat-2-3` | Webapp kann sortieren, Agent kann keine eigenen Werte erfinden |
 | Person ohne Rollenpflicht | `person.role` ist Pflicht | Sichtbarkeit `audience=roles` braucht die Rolle |
 | keine Vorlagen | Dokumenttypen `moduleTemplate` und `blockTemplate` | Vordefinierte Module und Blöcke, Grundlage für BLD-08 |
+| keine Kategorie | `category` mit 6 festen Werten an Modul und Modulvorlage | Agent erkennt fehlende Themen, Webapp zeigt das Thema (CMS-09, ENT-24) |
 
 ### Vorlagen (Datenmodell für BLD-08)
 

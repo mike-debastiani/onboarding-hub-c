@@ -48,6 +48,7 @@ export const VISIBLE_ONBOARDING_BY_SLUG_QUERY = defineQuery(`
       _key,
       title,
       timing,
+      category,
       goal,
       blocks[] {
         _key,
