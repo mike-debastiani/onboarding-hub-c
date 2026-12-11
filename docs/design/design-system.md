@@ -1,6 +1,6 @@
 # Design-System Nordvik Onboarding (verbindlich)
 
-> Stand 11.12.2026 · **Status: verbindliche Styling-Guidelines** ([ENT-31](../konzept/06-entscheidungen.md#ent-31--design-system-als-verbindliche-styling-guidelines)) · Bezug: UX-01, UX-04, A11Y-03, A11Y-07, [ENT-27](../konzept/06-entscheidungen.md#ent-27--gestaltung-angelehnt-an-eine-framer-vorlage), [ENT-30](../konzept/06-entscheidungen.md#ent-30--logo-von-pia-in-webapp-und-studio), [ENT-32](../konzept/06-entscheidungen.md#ent-32--hell-und-dunkel-mit-umschalter)
+> Stand 11.12.2026 · **Status: verbindliche Styling-Guidelines** ([ENT-31](../konzept/06-entscheidungen.md#ent-31--design-system-als-verbindliche-styling-guidelines)) · Bezug: UX-01, UX-04, A11Y-03, A11Y-07, [ENT-27](../konzept/06-entscheidungen.md#ent-27--gestaltung-angelehnt-an-eine-framer-vorlage), [ENT-30](../konzept/06-entscheidungen.md#ent-30--logo-von-pia-in-webapp-und-studio), [ENT-32](../konzept/06-entscheidungen.md#ent-32--hell-und-dunkel-mit-umschalter), [ENT-33](../konzept/06-entscheidungen.md#ent-33--abschnittsnavigation-im-onboarding-vertikal-links)
 > Umsetzung: `frontend/src/app/globals.css` (Tokens als Tailwind-Theme) und `frontend/src/components/ui/`
 
 ## Verbindlichkeit und Änderungen
@@ -145,6 +145,7 @@ Schriftgrössen in `rem`, damit Zoom bis 200 % funktioniert (A11Y-05).
 |---|---|---|
 | `AppHeader`, `PageShell`, `AppFooter` | `components/app-header.tsx` | schlanke Kopfzeile, Pillen-Aktionen, mobil Menü |
 | `DesktopNav`, `MobileNav` | `components/nav-links.tsx` | Navigation mit `aria-current`, mobil `<details>` |
+| `SectionNav` | `components/section-nav.tsx` | Abschnitte im Onboarding: ab 1024 px vertikal links und mitlaufend, darunter waagrechte Leiste; aktiver Abschnitt per Scrollspy mit `aria-current`, weiches Scrollen (ENT-33) |
 | `BrandMark`, `NordvikSignet` | `components/ui/brand.tsx` | eigenes Logo (ENT-30) |
 | `ButtonLink`, `buttonClass` | `components/ui/primitives.tsx` | schwarze Pille mit Schatten, weisse Pille mit Linie, ghost, inverse |
 | `Eyebrow`, `PageTitle`, `SectionTitle` | `components/ui/primitives.tsx` | Icon-Label über Serif-Headline, zweite Zeile grau |
@@ -165,5 +166,5 @@ Schriftgrössen in `rem`, damit Zoom bis 200 % funktioniert (A11Y-05).
 - Checklisten sind echte `<input type="checkbox">` mit `<label>`, der Speicherstatus wird über eine `aria-live`-Region angesagt.
 - Fortschritt: `role="progressbar"` mit `aria-valuenow`, `aria-valuemin`, `aria-valuemax` und sichtbarem Text («3 von 8»).
 - Quiz: `fieldset`/`legend`, Radio-Buttons, Rückmeldung als Text und Icon, nicht nur Farbe.
-- Bewegung: Übergänge nur bei `prefers-reduced-motion: no-preference`.
+- Bewegung: Übergänge und weiches Scrollen nur bei `prefers-reduced-motion: no-preference`.
 - Videos: nur Link zum Player plus Transkript im Block (A11Y-08).
