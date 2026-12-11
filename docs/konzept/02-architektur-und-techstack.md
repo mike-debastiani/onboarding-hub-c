@@ -55,7 +55,7 @@ Beide Agenten nutzen **dieselbe Knowledge Base**. Der Agent der Manager:innen da
 | Agent | **Claude Code** mit `CLAUDE.md`, Skills und Subagents | Läuft im Abo der Erstellenden, kein API-Key nötig |
 | Agent ↔ Sanity | **Sanity MCP** (remote, OAuth) | Lesen, Drafts anlegen und patchen, Schema abfragen |
 | Agent ↔ Wissen | **Notion MCP** (remote, OAuth) | Seiten suchen und lesen |
-| Knowledge Base | **Notion** (freigegebener Teamspace «Onboarding-Wissen») | Bekanntes Tool, Firmenwissen ist dort ohnehin oft |
+| Knowledge Base | **Notion**: vier Datenbanken mit Wiki-Seiten, vorerst private Seite, Freigabe offen ([knowledge-base.md](../knowledge-base.md), ENT-21, ENT-22) | Bekanntes Tool, Firmenwissen ist dort ohnehin oft |
 | Login | **offen**: Clerk, Auth.js oder Supabase Auth | Siehe [offene Entscheidungen](05-roadmap-und-offene-punkte.md) |
 | Aktualisierung | **Sanity Webhook → `revalidateTag`** | Publiziertes erscheint ohne Redeploy |
 | Agent für Mitarbeitende | **Claude** mit eigenem Harness pro Rolle, **Notion MCP** nur lesen | Kein eigenes LLM und kein API-Key in der Webapp nötig |

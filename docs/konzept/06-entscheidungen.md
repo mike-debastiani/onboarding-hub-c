@@ -28,7 +28,9 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 | ENT-18 | Auth-Provider Clerk, Login mit E-Mail und Passwort, keine Registrierung | Security | 11.12.2026 | gilt | APP-01, SEC-01, SEC-03, Entscheidung 1 |
 | ENT-19 | Zuordnung Login → Person über verifizierte Haupt-E-Mail | Security | 11.12.2026 | gilt | APP-01, SEC-02 |
 | ENT-20 | Sichtbarkeit in der Query, Cache pro Person und Rolle | Security | 11.12.2026 | gilt | SEC-02, CMS-05 |
-| ENT-21 | Login per E-Mail-Code statt Passwort, Testdomain `nordvik.example.com` | Security | 11.12.2026 | gilt, ändert ENT-18 und ENT-13 | APP-01, PRI-02 |
+| ENT-21 | Knowledge Base: vier Notion-Datenbanken, Wiki-Seiten mit gefilterten Ansichten | Wissensbasis | 11.12.2026 | gilt | KB-01, KB-02, KB-04 bis KB-06, Entscheidung 7 |
+| ENT-22 | Knowledge Base als private Seite bis zur Freigabe | Wissensbasis | 11.12.2026 | gilt, vorläufig | AST-04, Sicherheitsregeln 5 und 6 |
+| ENT-23 | Login per E-Mail-Code statt Passwort, Testdomain `nordvik.example.com` | Security | 11.12.2026 | gilt, ändert ENT-18 und ENT-13 | APP-01, PRI-02 |
 
 ## Repo und Werkzeuge
 
@@ -204,7 +206,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
 ### ENT-18 · Auth-Provider Clerk
 
 - **Kontext:** Offene Entscheidung 1 blockierte APP-01, SEC-01 und SEC-03. Zur Wahl standen Clerk, Auth.js mit Magic Link und Supabase Auth.
-- **Entscheid:** Clerk (`@clerk/nextjs` 7) mit E-Mail (Anmeldeart siehe ENT-21). Registrierung ist gesperrt (Sign-up mode «Restricted»), Konten legt ein Mensch im Clerk-Dashboard an. Login-Seite `/sign-in` mit der Clerk-Komponente auf Deutsch, Logout im Header.
+- **Entscheid:** Clerk (`@clerk/nextjs` 7) mit E-Mail (Anmeldeart siehe ENT-23). Registrierung ist gesperrt (Sign-up mode «Restricted»), Konten legt ein Mensch im Clerk-Dashboard an. Login-Seite `/sign-in` mit der Clerk-Komponente auf Deutsch, Logout im Header.
 - **Begründung:**
   - Schnellste Integration in Next.js, Gratis-Tier, kein eigener Mail-Versand nötig.
   - Fiktive Adressen `@nordvik.example.com` können keine Mails empfangen. Magic Link fällt damit für die Demo weg, Passwort funktioniert.
@@ -234,7 +236,7 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Die Detailseite ist eine blockierende Route (`export const instant = false`). Mit Streaming wäre die Antwort schon mit Status 200 unterwegs, bevor `notFound()` greift (E, 11.12.2026). Blockierend kommt ein echter HTTP-Status 404.
 - **Begründung:** Next.js empfiehlt für Cache Components genau dieses Muster (Session ausserhalb lesen, ID in `use cache` übergeben). Ein Cache nur pro Rolle wäre bei `audience=persons` falsch.
 
-### ENT-21 · E-Mail-Code statt Passwort, Testdomain `nordvik.example.com`
+### ENT-23 · E-Mail-Code statt Passwort, Testdomain `nordvik.example.com`
 
 - **Kontext:** Clerk lehnt Adressen mit der Endung `.example` als ungültig ab (E, 11.12.2026). Der Agent darf zudem keine Passwörter setzen.
 - **Entscheid:**
@@ -242,3 +244,23 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Login per E-Mail-Code, Passwort ist optional. Testkonten haben die Adresse `vorname.nachname+clerk_test@nordvik.example.com` und melden sich in der Development-Instanz mit dem festen Code **424242** an. Es wird kein Mail verschickt.
 - **Clerk-Einstellungen (per Clerk MCP gesetzt, 11.12.2026):** Sign-up mode «restricted», Passwort nicht Pflicht, User Lockout nach 10 Fehlversuchen für 60 Minuten (Standard), Inaktivitäts-Timeout 8 Stunden, maximale Session-Dauer 7 Tage. Organisationen und GitHub-Login sind ausgeschaltet. Die Clerk-Vorlage hatte nach dem Login eine Organisation verlangt (E, 11.12.2026).
 - **Testkonten in Clerk:** Luca Meier, Lea Brunner und «Test Unbekannt» (ohne Person in Sanity, für den Hinweis aus ENT-19).
+## Wissensbasis
+
+### ENT-21 · Knowledge Base mit vier Notion-Datenbanken
+
+- **Kontext:** Offene Entscheidung 7 (Teamspace oder Datenbank mit Tags). Die Wissensbasis soll für Menschen navigierbar und für zwei Agenten per Notion MCP filterbar sein.
+- **Entscheid:** Vier Datenbanken (Wissensartikel, Ansprechpersonen, Standorte, Trainings) mit Relationen. Startseite, «Neu hier?», 6 Bereichsseiten und «Für Abteilungsleitende» zeigen nur gefilterte Ansichten, Inhalte liegen einmal in der Datenbank. Aufbau und Werte in [knowledge-base.md](../knowledge-base.md).
+- **Begründung:**
+  - Eigenschaften wie Rollen, Haus, Status und «Für Agenten geeignet» lassen sich per MCP abfragen. Der Agent findet rollenpassende Artikel, ohne jede Seite zu lesen.
+  - Zusätzliche Felder für Agenten: Artikel-ID zum Zitieren, Kurzantwort, Stichworte (die Notion-Suche arbeitet mit Schlüsselwörtern) und «Ersetzt durch» für veraltete Artikel.
+  - Ansprechpersonen als eigene Datenbank, damit der Agent bei Lücken weiterleiten kann (AST-03).
+  - Der Notion MCP kann Datenbanken, Relationen, Ansichten und eingebettete Ansichten anlegen (E, 11.12.2026). Eingebettete Ansichten landen immer am Seitenende, darum steht der Text oben.
+- **Konsequenzen:** Umfang der ersten Version 60 Artikel statt rund 10 (KB-01 angepasst). Pflegeregeln und Agentenregeln stehen in [knowledge-base.md](../knowledge-base.md).
+
+### ENT-22 · Knowledge Base als private Seite bis zur Freigabe
+
+- **Kontext:** Das verbundene Notion-Konto enthält viele private Seiten. Der Agent soll nichts ausserhalb der Wissensbasis anlegen oder verändern.
+- **Entscheid:** Genau eine private Seite auf oberster Ebene, «Nordvik Wissensbasis (fiktiv)», alles Weitere darunter. Der Agent hat sie angelegt, die Freigabe macht ein Mensch.
+- **Konsequenzen:**
+  - Konzept 02 nennt einen freigegebenen Teamspace «Onboarding-Wissen». Bis zur Freigabe sehen nur die Kontoinhaberin bzw. der Kontoinhaber und deren MCP-Verbindungen die Seite.
+  - Vor dem Test der Agenten (AST-04, QA-04) Seite teilen oder in einen Teamspace verschieben, der Onboarding-Agent nur mit Leserechten.
