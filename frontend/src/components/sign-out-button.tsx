@@ -7,7 +7,7 @@ import {useState} from 'react'
  * Abmelden (SEC-03). Beendet die Clerk-Session und lädt die Login-Seite komplett neu,
  * damit keine geschützte Ansicht im Client-Router-Cache bleibt.
  */
-export function SignOutButton() {
+export function SignOutButton({block = false}: {block?: boolean}) {
   const {signOut} = useClerk()
   const [pending, setPending] = useState(false)
 
@@ -20,7 +20,11 @@ export function SignOutButton() {
         await signOut({redirectUrl: '/sign-in'})
         window.location.replace('/sign-in')
       }}
-      className="min-h-11 rounded-md px-3 text-sm font-medium text-zinc-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-60"
+      className={
+        block
+          ? 'flex min-h-12 w-full items-center rounded-2xl px-4 text-left text-base text-ink hover:bg-surface disabled:opacity-60'
+          : 'nv-transition inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-ink disabled:opacity-60'
+      }
     >
       {pending ? 'Abmelden …' : 'Abmelden'}
     </button>
