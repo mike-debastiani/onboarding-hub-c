@@ -25,5 +25,20 @@ export async function sanityFetch<T>(query: string, params: QueryParams = {}): P
   if (!token) {
     throw new Error('SANITY_API_READ_TOKEN fehlt. Siehe frontend/.env.example.')
   }
-  return client.withConfig({token}).fetch<T>(query, params)
+  try {
+    return await client.withConfig({token}).fetch<T>(query, params)
+  } catch (error) {
+    // Der Sanity-Client hängt die Anfrage-URL samt Parametern (z. B. E-Mail) an den Fehler.
+    // Weiter geht nur der Statuscode, damit keine Personendaten ins Log gelangen (REL-01, PRI).
+    const status = (error as {statusCode?: number})?.statusCode
+    throw new SanityFetchError(status)
+  }
+}
+
+/** Bereinigter Fehler ohne URL, Parameter oder Token */
+export class SanityFetchError extends Error {
+  constructor(readonly statusCode: number | undefined) {
+    super(`Sanity-Abfrage fehlgeschlagen${statusCode ? ` (HTTP ${statusCode})` : ''}`)
+    this.name = 'SanityFetchError'
+  }
 }

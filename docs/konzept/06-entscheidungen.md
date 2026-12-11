@@ -245,6 +245,9 @@ Jede Entscheidung hat eine feste ID (`ENT-xx`), die nie wiederverwendet wird. Ä
   - Login per E-Mail-Code, Passwort ist optional. Testkonten haben die Adresse `vorname.nachname+clerk_test@nordvik.example.com` und melden sich in der Development-Instanz mit dem festen Code **424242** an. Es wird kein Mail verschickt.
 - **Clerk-Einstellungen (per Clerk MCP gesetzt, 11.12.2026):** Sign-up mode «restricted», Passwort nicht Pflicht, User Lockout nach 10 Fehlversuchen für 60 Minuten (Standard), Inaktivitäts-Timeout 8 Stunden, maximale Session-Dauer 7 Tage. Organisationen und GitHub-Login sind ausgeschaltet. Die Clerk-Vorlage hatte nach dem Login eine Organisation verlangt (E, 11.12.2026).
 - **Testkonten in Clerk:** Luca Meier, Lea Brunner und «Test Unbekannt» (ohne Person in Sanity, für den Hinweis aus ENT-19).
+- **Enumeration-Schutz «strict»** (11.12.2026): Mit der Standardeinstellung meldete Clerk bei einer unbekannten Adresse «kein Konto gefunden» (E). Seit «strict» läuft eine unbekannte Adresse durch denselben Ablauf wie eine bekannte und endet mit «Code falsch» (E, SEC-01).
+- **Throttling:** Nach 5 schnellen Fehlversuchen meldet Clerk «Too many requests» (E, 11.12.2026). Zusätzlich sperrt User Lockout das Konto nach 10 Fehlversuchen für 60 Minuten.
+- **Inaktivitäts-Timeout ist eine Pro-Funktion:** In der Development-Instanz ist er gratis, darum greift er auch in Production, solange dort die Development-Instanz läuft. Beim Wechsel auf eine Production-Instanz: Pro-Plan oder Timeout weglassen und SEC-03 neu bewerten.
 ### ENT-24 · Echter HTTP-404 über Vorprüfung im Proxy
 
 - **Kontext:** Mit Cache Components schickt Next.js die vorgerenderte Seitenhülle sofort mit Status 200. Ein `notFound()` in der Seite zeigt zwar die 404-Ansicht ohne Inhalt, der Status bleibt aber 200, auch mit `instant = false` (E, Production 11.12.2026, und Next.js-Doku zu «Status codes»). SEC-02 verlangt 404.
