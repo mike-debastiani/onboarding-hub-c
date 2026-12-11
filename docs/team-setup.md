@@ -90,7 +90,9 @@ Die Webapp zeigt Onboardings nur nach dem Login (Clerk, siehe ENT-18 und ENT-23)
 2. Als Code **424242** eingeben. Es wird kein Mail verschickt.
 3. Abmelden oben rechts.
 
-Neue Konten legt Mike in Clerk an, eine Registrierung gibt es nicht. Nach zu vielen falschen Codes sperrt Clerk das Konto für 60 Minuten.
+Neue Konten legt Mike in Clerk an, eine Registrierung gibt es nicht. Abgehakter Fortschritt hängt am Clerk-Konto und lässt sich unter `/profil` löschen.
+
+**Drafts lokal ansehen (ENT-28):** Die Beispiel-Onboardings aus Sanity liegen oft erst als Draft vor. Mit `SANITY_LOCAL_DRAFTS=1 npm run dev --workspace frontend` zeigt die lokale App auch Drafts, sonst nur Publiziertes. Das wirkt nur lokal mit `next dev`, nie auf Vercel. Mit Drafts sieht Luca zusätzlich «Deine ersten 90 Tage: Verkauf Küche & Bad», «Luca: Dein Plan für den KI-Planungsassistenten», «Nordvik-Grundlagen» und den «Einführungstag für Neue im Dezember». Nach zu vielen falschen Codes sperrt Clerk das Konto für 60 Minuten.
 
 ## Hinweise
 

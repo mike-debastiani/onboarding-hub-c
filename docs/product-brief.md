@@ -77,7 +77,7 @@ Dazu gehört eine **Demo-Wissensbasis** mit rund 10 fiktiven Nordvik-Seiten (Ver
 
 ### Out of Scope
 
-1. Fortschritts-Tracking und Kompetenz-Check
+1. Fortschritts-Tracking und Kompetenz-Check (Nachtrag 11.12.2026: Abhaken mit gespeichertem Fortschritt und Quiz ohne Auswertung nach dem MVP umgesetzt, APP-13, CMS-09)
 2. Team-Übersicht und Dashboard für Führungskräfte
 3. Workshop-Empfehlungen und Auswertung von Sorgen und Lernbedürfnissen
 4. Anbindung an HR-System, Firmen-Login (SSO) oder Personalstammdaten
